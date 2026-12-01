@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge : ton SaaS prêt à lancer, pour ta niche</title>
+<meta name="description" content="Choisis ta niche, vois l'aperçu de ton SaaS et commande-le : code complet et guide de mise en ligne livrés sous 7 jours.">
+<meta property="og:title" content="Forge : ton SaaS prêt à lancer, pour ta niche"><meta property="og:description" content="Tape ta niche, vois ton SaaS, commande-le. Code complet livré."><meta name="theme-color" content="#060606">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23ff8a3d%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2738%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%231a0f05%27 font-family=%27Arial%27%3EF%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#060606;color:#f5f3f0;font:16px/1.5 Inter,"SF Pro Display",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;overflow:hidden}
+button,input{font:inherit;color:inherit}
+/* ---------- FORGE ---------- */
+#forge{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#forge canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.fnav{position:fixed;top:0;left:0;right:0;z-index:5;background:rgba(6,6,6,.88);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+#forge h1{position:relative;font-size:clamp(2.6rem,8.2vw,7rem);line-height:.94;letter-spacing:-.055em;font-weight:600}
+.g{color:#3d3b38}.m{color:#7f7c78}
+.panel{position:relative;max-width:600px;margin:30px 0 0;background:rgba(14,13,12,.78);backdrop-filter:blur(14px);border:1px solid #1e1d1b;border-radius:16px;overflow:hidden;flex:none}
+.tabs{display:flex;gap:20px;padding:13px 18px;border-bottom:1px solid #1e1d1b;font-size:.8rem;color:#8d8a86}.tabs .on{color:#fff}
+.lbl{padding:14px 18px 6px;font-size:.78rem;color:#8d8a86}
+#niche{display:block;width:calc(100% - 36px);margin:0 18px;padding:14px 16px;border:1px solid #2f2d2a;border-radius:10px;background:transparent;font-size:1rem;color:#fff;outline:none}
+#niche:focus{border-color:#ff8a3d;box-shadow:0 0 0 3px rgba(255,138,61,.16)}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 18px 16px;flex-wrap:wrap}
+.chip{font-size:.78rem;border:1px solid #2a2927;border-radius:8px;padding:6px 11px;color:#b3afaa;background:transparent;cursor:pointer}
+.chip:hover{border-color:#ff8a3d;color:#fff}
+.gen{margin-left:auto;background:#f5f3f0;color:#000;font-weight:700;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;transition:transform .12s}
+.gen:hover{background:#ff8a3d}.gen:active{transform:scale(.95)}
+#steps{display:none;padding:8px 18px 4px}
+#steps div{display:flex;align-items:center;gap:10px;padding:7px 0;color:#6b6865;font-size:.95rem;transition:color .3s}
+#steps div.on{color:#fff}
+#steps b{width:18px;height:18px;border-radius:50%;border:1.5px solid #3a3835;display:grid;place-items:center;font-size:.7rem;color:transparent;flex:none}
+#steps div.on b{background:#ff8a3d;border-color:#ff8a3d;color:#000}
+#pg{display:none;height:4px;background:#232120;border-radius:3px;margin:10px 18px 18px;overflow:hidden}
+#pg i{display:block;height:100%;width:0;background:#ff8a3d}
+.hint{position:relative;margin-top:16px;color:#6f6c68;font-size:.85rem}
+/* ---------- APP ---------- */
+#app{position:fixed;inset:0;z-index:50;display:none;opacity:0;transition:opacity .7s;background:var(--bg);color:var(--ink);font-family:var(--sans);letter-spacing:0}
+#app.show{opacity:1}
+.layout{display:grid;grid-template-columns:236px 1fr;height:100%}
+.sb{background:var(--sb);color:var(--sbi);padding:22px 16px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;font:600 1.25rem var(--serif);margin:2px 8px 22px}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--a);display:grid;place-items:center;font-style:normal;font:700 1rem var(--sans);color:#fff}
+.nv{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;color:inherit;opacity:.68;cursor:pointer;border:0;background:transparent;text-align:left;font-size:.95rem}
+.nv:hover{opacity:1;background:rgba(255,255,255,.07)}
+.nv.on{opacity:1;background:rgba(255,255,255,.12)}
+.nv svg{width:18px;height:18px;flex:none}
+.sbf{margin-top:auto;padding:14px;border-radius:14px;background:rgba(255,255,255,.08);font-size:.85rem}
+.sbf b{display:block;margin-bottom:2px}
+.main{overflow:auto;padding:0 34px 40px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:14px;padding:22px 0 16px}
+.top h2{font:500 1.9rem var(--serif);letter-spacing:-.01em;margin-right:auto}
+.search{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;color:var(--mut);font-size:.88rem;min-width:200px}
+.btn{background:var(--a);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:600;font-size:.9rem;cursor:pointer;box-shadow:0 6px 16px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn:hover{filter:brightness(1.08)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ad);color:var(--a);display:grid;place-items:center;font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.kp .card small{color:var(--mut);font-size:.82rem}
+.kp .card b{display:block;font:500 2.2rem var(--serif);margin:4px 0 2px;letter-spacing:-.02em}
+.dl{font-size:.8rem;color:#2f8f5b;font-weight:600}.dl.dn{color:#c2492d}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}
+.card h3{font-size:1.02rem;margin-bottom:2px;font-weight:600}.card .sub{color:var(--mut);font-size:.82rem;margin-bottom:14px}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.78rem;padding:5px 9px;border-radius:8px;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s;white-space:nowrap}
+.td{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.93rem;cursor:pointer}
+.td:last-child{border:0}
+.ck{width:20px;height:20px;border-radius:7px;border:1.8px solid var(--mut);flex:none;display:grid;place-items:center;color:transparent;font-size:.75rem}
+.td.done .ck{background:var(--a);border-color:var(--a);color:#fff}
+.td.done span{text-decoration:line-through;opacity:.5}
+.td small{margin-left:auto;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{text-align:left;color:var(--mut);font-weight:500;font-size:.78rem;padding:0 10px 10px;text-transform:uppercase;letter-spacing:.06em}
+td{padding:13px 10px;border-top:1px solid var(--line)}
+tbody tr:hover{background:color-mix(in srgb,var(--a) 6%,transparent)}
+.pill{display:inline-block;padding:4px 11px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--ad);color:var(--a)}
+.pill.ok{background:#dcf1e3;color:#237a49}.pill.wa{background:#fbe9c7;color:#946413}
+.pb{width:110px;height:8px;border-radius:5px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;background:var(--a);border-radius:5px}
+.avs{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ad);color:var(--a);font-weight:700;font-size:.8rem;margin-right:10px;vertical-align:middle}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pc{cursor:pointer;transition:transform .15s,box-shadow .15s}.pc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.pc .tg{display:inline-block;font-size:.74rem;font-weight:600;color:var(--a);background:var(--ad);padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.pc h3{font:500 1.3rem var(--serif);margin-bottom:6px}.pc p{color:var(--mut);font-size:.9rem}
+.ai{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+#aiout{white-space:pre-wrap;min-height:130px;font-size:.95rem;line-height:1.7;color:var(--ink)}
+.mod{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:20}
+.mod.show{display:grid}
+.mod form{background:var(--card);padding:26px;border-radius:22px;width:min(380px,90vw);display:flex;flex-direction:column;gap:12px}
+.mod h3{font:500 1.4rem var(--serif)}
+.mod input{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);outline:none}
+.mod input:focus{border-color:var(--a)}
+.mod .r{display:flex;gap:10px;justify-content:flex-end}
+.mod .gh{background:transparent;color:var(--mut);border:0;cursor:pointer}
+#back{position:fixed;z-index:70;right:16px;bottom:16px;background:rgba(6,6,6,.9);color:#fff;border:1px solid #ff8a3d;border-radius:99px;padding:9px 15px;font-size:.8rem;font-weight:600;cursor:pointer;display:none}
+#back i{color:#ff8a3d;font-style:normal}
+
+.main{background:radial-gradient(900px 380px at 88% -8%,color-mix(in srgb,var(--a) 13%,transparent),transparent 70%),var(--bg)}
+.top{backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 14px 30px -18px rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s,border-color .2s}
+.kp .card:hover,.row2 .card:hover,.row3 .card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--a) 40%,var(--line))}
+.rise{animation:up .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.kp .card{position:relative;overflow:hidden}
+.kp .card::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%)}
+.sp{position:absolute;right:16px;top:20px;width:84px;height:32px;z-index:1}
+.dl{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;background:#2f8f5b1f}.dl.dn{background:#c2492d1f}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.5s .35s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ar{opacity:0;animation:fd 1s .9s forwards}@keyframes fd{to{opacity:1}}
+.row3{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:14px}
+.dn-w{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.dn-w svg{width:132px;height:132px;flex:none}
+.dn-w circle{transition:stroke-width .2s;cursor:pointer}
+.dn-w circle:hover{stroke-width:20}
+.dn-c{font:500 1.5rem var(--serif);fill:var(--ink)}.dn-s{font-size:8px;fill:var(--mut)}
+.lg{display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.lg div{display:flex;align-items:center;gap:9px}.lg i{width:10px;height:10px;border-radius:50%;flex:none}.lg b{margin-left:auto;padding-left:14px;font-weight:600}
+.fd{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}.fd:last-child{border:0}
+.fd small{margin-left:auto;color:var(--mut);white-space:nowrap}
+.fd .avs{margin:0}
+.avs{background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 45%,#fff));color:#fff}
+.nv{position:relative}
+.nv.on::before{content:"";position:absolute;left:-16px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--a)}
+.nv.on{background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+.sbf{display:flex;gap:10px;align-items:center}
+.sbf .av{width:34px;height:34px;flex:none;background:var(--a);color:#fff}
+.search{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 14px;min-width:230px;outline:none;font-size:.88rem}
+.search:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 18%,transparent)}
+.kbd{margin-left:-48px;margin-right:10px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.7rem;color:var(--mut);pointer-events:none}
+.bell{position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.bell svg{width:18px;height:18px}.bell i{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--a);border:2px solid var(--card)}
+#nt{position:absolute;right:56px;top:66px;width:300px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 14px;box-shadow:0 24px 50px -12px rgba(0,0,0,.4);display:none;z-index:30}
+#nt.on{display:block;animation:up .25s both}
+#nt h4{font-size:.85rem;color:var(--mut);padding:8px 0;font-weight:600}
+#toast{position:absolute;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-size:.92rem;font-weight:600;opacity:0;transition:all .3s;z-index:60;pointer-events:none;box-shadow:0 18px 40px -10px rgba(0,0,0,.45)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.pc{position:relative;overflow:hidden}
+.pc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--a),transparent)}
+.btn{transition:transform .12s,filter .15s}.btn:active{transform:scale(.96)}
+
+#app{--bt:#fff;--at:var(--a)}
+.btn{color:var(--bt)}
+.logo i{color:var(--bt)}
+.pill{color:var(--at)}.pill.ok{color:#237a49}.pill.wa{color:#946413}
+.av{color:var(--at)}.sbf .av{color:var(--bt)}
+.avs{color:var(--bt)}
+.pc .tg{color:var(--at)}
+.hid{display:none}
+/* sidebar claire */
+#app[data-sb=light] .sb{border-right:1px solid var(--line)}
+#app[data-sb=light] .nv:hover{background:rgba(0,0,0,.04)}
+#app[data-sb=light] .nv.on{background:color-mix(in srgb,var(--a) 13%,transparent)}
+#app[data-sb=light] .sbf{background:rgba(0,0,0,.04)}
+/* thèmes sombres : pastilles lisibles */
+#app[data-dk] .pill.ok{background:rgba(60,200,120,.18);color:#7be0a8}
+#app[data-dk] .pill.wa{background:rgba(255,190,70,.18);color:#ffcd6b}
+#app[data-dk] .dl{background:rgba(60,200,120,.16);color:#7be0a8}#app[data-dk] .dl.dn{background:rgba(255,90,70,.16);color:#ff8a78}
+/* style : sharp (éditorial, ombres franches) */
+#app[data-st=sharp] .card,#app[data-st=sharp] .mod form{border-radius:4px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+#app[data-st=sharp] .card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);border-color:var(--ink)}
+#app[data-st=sharp] .kp .card::after{display:none}
+#app[data-st=sharp] .btn{border-radius:3px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+#app[data-st=sharp] .search,#app[data-st=sharp] .bell,#app[data-st=sharp] .mod input{border-radius:3px;border:1.5px solid var(--ink)}
+#app[data-st=sharp] .pill,#app[data-st=sharp] .dl,#app[data-st=sharp] .ck,#app[data-st=sharp] .nv,#app[data-st=sharp] .logo i,#app[data-st=sharp] .av,#app[data-st=sharp] .avs{border-radius:3px}
+#app[data-st=sharp] .pb,#app[data-st=sharp] .pb i{border-radius:0}
+#app[data-st=sharp] .top h2{text-transform:uppercase;letter-spacing:.05em;font-weight:800;font-size:1.5rem}
+#app[data-st=sharp] .pc::before{height:6px;background:var(--a)}
+/* style : glass (sombre, verre, lueurs) */
+#app[data-st=glass] .main{background:radial-gradient(720px 380px at 92% -6%,color-mix(in srgb,var(--a) 24%,transparent),transparent 70%),radial-gradient(620px 420px at 0% 100%,color-mix(in srgb,var(--a) 13%,transparent),transparent 70%),var(--bg)}
+#app[data-st=glass] .card{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)}
+#app[data-st=glass] .kp .card::after{background:radial-gradient(circle,color-mix(in srgb,var(--a) 38%,transparent),transparent 70%)}
+/* style : pill (arrondi, doux) */
+#app[data-st=pill] .card,#app[data-st=pill] .mod form,#app[data-st=pill] .pc{border-radius:28px}
+#app[data-st=pill] .btn,#app[data-st=pill] .search,#app[data-st=pill] .bell,#app[data-st=pill] .mod input{border-radius:99px}
+#app[data-st=pill] .nv{border-radius:99px}
+#app[data-st=pill] .top h2{font-style:italic}
+
+
+
+
+@media(max-width:820px){.row3{grid-template-columns:1fr}.search{min-width:0;flex:1}.kbd{display:none}#nt{right:12px}.sp{display:none}}
+@media(max-width:820px){#forge h1{font-size:clamp(2.4rem,11vw,4rem)}.gen{margin-left:0;width:100%}.layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}.sb{flex-direction:row;overflow:auto;padding:12px;gap:6px;align-items:center}.logo{margin:0 10px 0 0}.sbf{display:none}.nv span{display:none}.row2{grid-template-columns:1fr}.main{padding:0 16px 30px}.search{display:none}.top h2{font-size:1.4rem}}
+/* ===== navigation, sections, bibliothèque, dock, modales ===== */
+.fnav b{font-size:1.15rem;letter-spacing:-.03em;cursor:pointer}
+.fnav .nl{color:#8d8a86;font-size:.9rem}.fnav .nl a{cursor:pointer;color:#b3afaa}.fnav .nl a:hover{color:#fff}
+.nr{display:flex;align-items:center;gap:10px}
+.ghb{background:transparent;color:#d8d5d1;border:1px solid #2f2d2a;border-radius:99px;padding:7px 14px;font-size:.82rem;font-weight:600;cursor:pointer}
+.ghb:hover{border-color:#ff8a3d;color:#fff}
+.ghb i,.cnt{font-style:normal;background:#ff8a3d;color:#1a0f05;border-radius:99px;padding:1px 7px;font-size:.72rem;margin-left:4px}
+.ess{background:#f5f3f0;color:#000;border:0;padding:8px 16px;border-radius:99px;font-size:.85rem;font-weight:600;cursor:pointer}
+.ess:hover{background:#ff8a3d}
+#forge{display:block;padding:0 5vw}
+#hero{position:relative;min-height:100vh;padding:96px 0 40px;display:flex;flex-direction:column;justify-content:center}
+.sec{position:relative;max-width:1080px;margin:0 auto;padding:100px 0 0;scroll-margin-top:30px}
+.sec h2{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.05;letter-spacing:-.045em;font-weight:600;margin-bottom:12px}
+.sec .lead{color:#8d8a86;max-width:600px;margin-bottom:32px}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sc{background:rgba(14,13,12,.82);border:1px solid #1e1d1b;border-radius:16px;padding:22px}
+.sc em{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ff8a3d;color:#1a0f05;font-style:normal;font-weight:800;margin-bottom:14px}
+.sc b{display:block;font-size:1.1rem;margin-bottom:6px}.sc p{color:#9a9792;font-size:.93rem}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.et{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:rgba(14,13,12,.82);border:1px solid #1e1d1b;border-radius:14px;padding:16px;cursor:pointer;color:#fff}
+.et:hover{border-color:#ff8a3d;transform:translateY(-2px)}.et i{width:12px;height:12px;border-radius:50%}.et b{font-size:1rem}.et span{color:#8d8a86;font-size:.8rem}
+.plg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:780px}
+.plc{position:relative;background:rgba(14,13,12,.86);border:1px solid #26241f;border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.plc.best{border-color:#ff8a3d;box-shadow:0 0 0 1px #ff8a3d inset}
+.plc .bd{position:absolute;top:-11px;left:22px;background:#ff8a3d;color:#1a0f05;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px}
+.plc h3{font-size:1.2rem;margin-bottom:6px}.plc .pr{font-size:2.6rem;font-weight:700;letter-spacing:-.04em;margin-bottom:14px}.plc .pr small{font-size:.9rem;font-weight:500;color:#8d8a86;letter-spacing:0}
+.plc ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px;flex:1}.plc li{color:#c9c6c1;font-size:.93rem;padding-left:24px;position:relative}.plc li::before{content:"✓";position:absolute;left:0;color:#ff8a3d;font-weight:800}
+.tp{border:1px solid #3a3835;background:transparent;color:#fff;border-radius:12px;padding:13px;font-weight:700;cursor:pointer}
+.tp:hover{border-color:#ff8a3d}.tp.pri{background:#ff8a3d;color:#1a0f05;border-color:#ff8a3d}.tp.pri:hover{filter:brightness(1.08)}
+.note{color:#7d7a76;font-size:.85rem;margin-top:16px;max-width:620px}
+details{background:rgba(14,13,12,.82);border:1px solid #1e1d1b;border-radius:14px;padding:16px 18px;margin-bottom:10px;max-width:780px}
+summary{cursor:pointer;font-weight:600}details p{color:#9a9792;margin-top:10px;font-size:.94rem}details a,.ftr a,.note a{color:#ff8a3d}
+.ftr{position:relative;max-width:1080px;margin:90px auto 0;padding:28px 0 60px;border-top:1px solid #1e1d1b;display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-between;color:#6f6c68;font-size:.85rem}
+.ftr nav{display:flex;gap:18px;flex-wrap:wrap}
+#lib{position:fixed;inset:0;z-index:66;background:#060606;color:#f5f3f0;overflow:auto;display:none;padding:0 5vw 60px;font-family:system-ui,sans-serif}
+#lib .lh{position:sticky;top:0;background:#060606;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:26px 0 18px;border-bottom:1px solid #1e1d1b;margin-bottom:22px}
+#lib h2{font-size:1.8rem;letter-spacing:-.04em}#lib .lh p{color:#8d8a86;font-size:.88rem;margin-top:2px}#lib .lb{display:flex;gap:8px}
+#lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;max-width:1080px}
+.lc{background:#0f0f0e;border:1px solid #1e1d1b;border-radius:16px;padding:16px;display:grid;grid-template-columns:52px 1fr;gap:6px 14px;align-items:center}
+.lt{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.4rem}
+.lbd b{display:block}.lbd span{display:block;color:#b3afaa;font-size:.85rem}.lbd small{color:#6f6c68;font-size:.75rem}
+.la{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.la button{background:#171715;color:#e8e5e1;border:1px solid #2a2927;border-radius:9px;padding:8px 12px;font-size:.8rem;font-weight:600;cursor:pointer}
+.la button:hover{border-color:#ff8a3d}.la button[data-a=open]{background:#ff8a3d;color:#1a0f05;border-color:#ff8a3d}.la button.sure{background:#7a1f1f;border-color:#c33}
+.le{grid-column:1/-1;color:#8d8a86;padding:40px 0}.le button{margin-top:14px}
+#dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:65;display:none;gap:4px;align-items:center;background:rgba(8,16,20,.95);backdrop-filter:blur(12px);border:1px solid rgba(255,138,61,.45);border-radius:99px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:600 .84rem system-ui,sans-serif;max-width:calc(100vw - 12px)}
+#dock button{background:transparent;color:#fff;border:0;border-radius:99px;padding:10px 13px;cursor:pointer;font:inherit;white-space:nowrap}
+#dock button:hover{background:rgba(255,255,255,.1)}#dock .pri{background:#ff8a3d;color:#1a0f05;font-weight:700}#dock .pri:hover{background:#ff9d5c}
+.dsm{display:none}
+#xm{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px;font-family:system-ui,sans-serif}
+#xm .bx{background:#0b171c;color:#fff;border-radius:18px;padding:24px;max-width:440px;width:100%;max-height:94vh;overflow:auto;border:1px solid rgba(255,138,61,.4)}
+#xm h3{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.02em}#xm p{margin:0 0 14px;color:#b6c4ca;font-size:.92rem;line-height:1.45}
+#xm [hidden]{display:none!important}
+#xm .x{float:right;background:none;border:0;color:#8ea0a7;font-size:1.5rem;cursor:pointer;line-height:1}
+#xm .go{width:100%;padding:14px;border-radius:12px;border:0;font:700 1rem system-ui,sans-serif;cursor:pointer;background:#ff8a3d;color:#1a0f05;margin-bottom:8px}
+#xm .zip{background:#14262d;border:1px solid #2a3f47;border-radius:12px;padding:14px;margin-bottom:14px}
+#xm .zip b{display:block;margin-bottom:6px}#xm .zip div{font:.8rem ui-monospace,monospace;color:#8ea0a7;line-height:1.7}
+#xm .zb{height:6px;background:#22363e;border-radius:9px;margin-top:10px;overflow:hidden}#xm .zb i{display:block;height:100%;width:0;background:#ff8a3d;transition:width 1.6s}
+#ft{position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);background:#f5f3f0;color:#111;padding:11px 18px;border-radius:12px;font:600 .88rem system-ui,sans-serif;opacity:0;transition:all .3s;z-index:90;pointer-events:none}
+#ft.on{opacity:1;transform:translate(-50%,0)}
+#app .main{padding-bottom:110px!important}
+@media(max-width:820px){.fnav .nl{display:none}.st3,.plg{grid-template-columns:1fr}#hero{padding-top:84px}.sec{padding-top:70px}.ghb{padding:7px 11px}}
+@media(max-width:560px){#dock button{padding:9px 9px;font-size:.78rem}.dlg{display:none}.dsm{display:inline}.fnav{padding:14px 4vw}}
+
+#om{position:fixed;inset:0;z-index:80;background:#060606;color:#f5f3f0;overflow:auto;display:none;padding:0 5vw 60px;font-family:system-ui,sans-serif}
+#om .ofh{position:sticky;top:0;z-index:2;background:rgba(6,6,6,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+#om .ofh b{font-size:1.15rem;letter-spacing:-.03em;cursor:pointer}
+#om .ofc{max-width:860px;margin:0 auto;padding-top:34px}
+#om h2{font-size:clamp(2.2rem,6vw,4rem);line-height:1;letter-spacing:-.05em;font-weight:700;margin-bottom:14px}
+#om .lead{color:#9a9792;font-size:1.05rem;margin-bottom:28px;max-width:560px}
+#om .why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:34px}
+#om .why div{background:#0f0f0e;border:1px solid #1e1d1b;border-radius:14px;padding:16px}#om .why b{display:block;margin-bottom:4px}#om .why span{color:#9a9792;font-size:.88rem}
+#om .plg{max-width:none}#om .note{margin-top:22px}
+#xm{z-index:85}
+@media(max-width:820px){#om .why{grid-template-columns:1fr}}
+</style></head><body>
+
+<div id="forge">
+ <canvas id="c"></canvas>
+ <div class="fnav"><b id="lg" role="button" tabindex="0">Forge</b><span class="nl"><a data-go="how">Comment ça marche</a> · <a data-go="ex">Exemples</a> · <a data-go="tar">Tarifs</a></span><div class="nr"><button class="ghb" id="nlib">Bibliothèque<i id="nc">0</i></button><button class="ess" id="ess">Essayer</button></div></div>
+ <div id="hero">
+  <h1><span class="g">Choisis ta niche.</span><br><span class="m">L'IA construit</span> ton SaaS</h1>
+  <div class="panel">
+   <div class="tabs"><span class="on">Niche</span><span>Fonctionnalités</span><span>Design</span><span>Paiement</span></div>
+   <div class="lbl" id="lbl">Décris ta niche</div>
+   <input id="niche" value="suivi d'abonnés pour coachs sportifs" autocomplete="off" spellcheck="false">
+   <div class="bar" id="bar"><span id="chips" style="display:contents"></span><button class="gen" id="gen">Générer →</button></div>
+   <div id="steps"><div><b>✓</b>Analyse de la niche</div><div><b>✓</b>Création des pages</div><div><b>✓</b>Comptes et tableau de bord</div><div><b>✓</b>Paiement en ligne</div></div>
+   <div id="pg"><i></i></div>
+  </div>
+  <div class="hint">Écris ta niche (ou choisis-en une), puis appuie sur Entrée.</div>
+ </div>
+
+ <section class="sec" id="how">
+  <h2>Comment ça marche</h2>
+  <p class="lead">Trois étapes, sans rien installer.</p>
+  <div class="st3">
+   <div class="sc"><em>1</em><b>Tu choisis ta niche</b><p>Tape ton idée ou prends un exemple : coachs, restaurants, photographes, artisans…</p></div>
+   <div class="sc"><em>2</em><b>Tu vois l'aperçu</b><p>Forge te montre à quoi ressemble ton SaaS : couleurs, tableau de bord, clients, paiements. C'est une démonstration pour te projeter.</p></div>
+   <div class="sc"><em>3</em><b>On te le prépare</b><p>Tu commandes. On prépare ton SaaS avec l'IA, on le vérifie, et on te livre le code complet avec un guide de mise en ligne sous <b class="dlai" style="display:inline"></b>.</p></div>
+  </div>
+ </section>
+
+ <section class="sec" id="ex">
+  <h2>Exemples</h2>
+  <p class="lead">Clique sur une niche pour voir l'aperçu de son SaaS.</p>
+  <div class="exg" id="exg"></div>
+ </section>
+
+ <section class="sec" id="tar">
+  <h2>Deux formules. Rien de caché.</h2>
+  <p class="lead">Tu paies en ligne, en toute sécurité, et tu reçois ton SaaS sous <b class="dlai" style="display:inline"></b>.</p>
+  <div class="plg">
+   <div class="plc"><h3>Départ</h3><div class="pr">19 €<small> par mois</small></div>
+    <ul><li>Jusqu'à 5 SaaS en même temps</li><li>Code complet livré : il t'appartient</li><li>Guide de mise en ligne pas à pas</li><li>Livraison sous <span class="dlai"></span></li><li>Résiliable à tout moment</li></ul>
+    <button class="tp" data-p="19">Payer 19 € / mois</button></div>
+   <div class="plc best"><i class="bd">LE PLUS COMPLET</i><h3>Illimité</h3><div class="pr">29 €<small> par mois</small></div>
+    <ul><li>Tout ce qu'il y a dans Départ</li><li>SaaS illimités (usage raisonnable : 10 nouveaux par mois)</li><li>Support par email</li><li>Résiliable à tout moment</li></ul>
+    <button class="tp pri" data-p="29">Payer 29 € / mois</button></div>
+  </div>
+  <p class="note">Prix en euros, TVA non applicable (art. 293 B du CGI). Voir les <a href="cgv.html">conditions générales de vente</a>.</p>
+ </section>
+
+ <section class="sec" id="faq">
+  <h2>Questions fréquentes</h2><p class="lead"></p>
+  <details><summary>Forge génère le SaaS en direct ?</summary><p>L'aperçu est une démonstration. Ton vrai SaaS est préparé avec l'IA, vérifié à la main, puis livré sous <span class="dlai"></span>.</p></details>
+  <details><summary>Qu'est-ce que je reçois exactement ?</summary><p>Le code de ton application (pages, tableau de bord, interface clients) adaptée à ta niche, et un guide pour la mettre en ligne.</p></details>
+  <details><summary>Je dois savoir coder ?</summary><p>Non pour la mise en ligne : le guide te mène étape par étape. Pour modifier le code en profondeur, un peu de technique aide.</p></details>
+  <details><summary>Est-ce que je vais gagner de l'argent ?</summary><p>Forge te donne l'outil, pas les clients. Aucun revenu n'est garanti : trouver tes clients reste ton travail.</p></details>
+  <details><summary>Et si je change d'avis ?</summary><p>Les conditions de rétractation et de résiliation sont dans les <a href="cgv.html">CGV</a>.</p></details>
+ </section>
+
+ <div class="ftr"><span>Forge · 2026</span><nav><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a id="fmail" href="#">Contact</a></nav></div>
+</div>
+
+<div id="app"><div class="layout"><aside class="sb" id="sb"></aside><div class="main" id="main"></div></div>
+ <div id="toast"></div><div class="mod" id="mod"><form id="mf"><h3 id="mt"></h3><input id="mi" placeholder="Nom" required><div class="r"><button type="button" class="gh" id="mc">Annuler</button><button class="btn">Ajouter</button></div></form></div>
+</div>
+<div id="lib"><div class="lh"><div><h2>Ma bibliothèque</h2><p id="lsub"></p></div><div class="lb"><button class="ghb" id="lmenu">← Menu</button><button class="ghb" id="lclose">Fermer</button></div></div><div id="lgrid"></div></div>
+<div id="dock"><button id="dMenu">← Menu</button><button id="dLib"><span class="dlg">Bibliothèque</span><span class="dsm">Biblio</span><span class="cnt" id="dn">0</span></button><button id="dEx">⬇ Code</button><button class="pri" id="dBuy">Je veux le mien</button></div>
+<div id="xm"><div class="bx"><button class="x" id="xx" aria-label="Fermer">×</button><h3>Ton SaaS est prêt à partir</h3><p>Le code t'appartient : tu l'héberges où tu veux et tu le revends à tes clients.</p>
+<div class="zip"><b id="xn">mon-saas.zip</b><div>index.html<br>app.js<br>styles.css<br>README (mise en ligne en 5 min)</div><div class="zb"><i id="xb"></i></div></div>
+<button class="go" id="xg">Commander mon SaaS</button></div></div>
+<div id="om"><div class="ofh"><b id="olg" role="button" tabindex="0">Forge</b><button class="ghb" id="ox">← Retour</button></div>
+<div class="ofc">
+ <h2 id="o1t">Deux formules. Sans engagement.</h2>
+ <p class="lead" id="o1p">Ton SaaS prêt à lancer pour ta niche. Tu paies en ligne, en toute sécurité.</p>
+ <div class="why">
+  <div><b>Tu ne pars pas de zéro</b><span>Design, tableau de bord et pages adaptés à ta niche, dès le départ.</span></div>
+  <div><b>Le code est à toi</b><span>Tu l'héberges où tu veux et tu le revends à tes propres clients.</span></div>
+  <div><b>Livré avec un guide</b><span>Mise en ligne pas à pas, sous <span class="dlai"></span>.</span></div>
+ </div>
+ <div class="plg">
+  <div class="plc"><h3>Départ</h3><div class="pr">19 €<small> par mois</small></div>
+   <ul><li>Jusqu'à 5 SaaS en même temps</li><li>Code complet livré : il t'appartient</li><li>Guide de mise en ligne pas à pas</li><li>Livraison sous <span class="dlai"></span></li><li>Résiliable à tout moment</li></ul>
+   <button class="tp" data-p="19">Payer 19 € / mois</button></div>
+  <div class="plc best"><i class="bd">LE PLUS COMPLET</i><h3>Illimité</h3><div class="pr">29 €<small> par mois</small></div>
+   <ul><li>Tout ce qu'il y a dans Départ</li><li>SaaS illimités (usage raisonnable : 10 nouveaux par mois)</li><li>Support par email</li><li>Résiliable à tout moment</li></ul>
+   <button class="tp pri" data-p="29">Payer 29 € / mois</button></div>
+ </div>
+ <p class="note">Paiement sécurisé par Stripe. En payant, tu confirmes avoir 18 ans ou plus et accepter les <a href="cgv.html" target="_blank">CGV</a>. Prix en euros, TVA non applicable (art. 293 B du CGI). <a href="mentions-legales.html" target="_blank">Mentions légales</a>.</p>
+</div></div>
+<div id="ft"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+/* ---------- fond de particules ---------- */
+(function(){var c=$('c'),x=c.getContext('2d'),W,H,N=1500,pts=[];
+function size(){var r=c.getBoundingClientRect();W=c.width=r.width*devicePixelRatio;H=c.height=r.height*devicePixelRatio}
+size();addEventListener('resize',size);
+for(var i=0;i<N;i++)pts.push([Math.random()*6.283,Math.random()*6.283,Math.random()]);
+function f(ms){x.clearRect(0,0,W,H);var s=Math.min(W,H)*.34,cx=W*.74,cy=H*.5,a=ms/4200;
+for(var i=0;i<N;i++){var p=pts[i],R=1.5+.55*Math.cos(p[1]*3+a),X=(R+.5*Math.cos(p[1]))*Math.cos(p[0]+a*.5),Y=(R+.5*Math.cos(p[1]))*Math.sin(p[0]+a*.5),Z=.5*Math.sin(p[1]);
+var yy=Y*Math.cos(.8)-Z*Math.sin(.8),zz=Y*Math.sin(.8)+Z*Math.cos(.8),k=.6+.4*(zz+2)/4;
+x.fillStyle='rgba(255,138,61,'+(.3+.7*p[2]*k)+')';x.fillRect(cx+X*s*.62,cy+yy*s*.62,2.2*devicePixelRatio,2.2*devicePixelRatio)}
+requestAnimationFrame(f)}requestAnimationFrame(f)})();
+
+/* ---------- les SaaS que Forge « génère » ---------- */
+var SANS='Inter,"Segoe UI",system-ui,sans-serif',SERIF='"Iowan Old Style","Palatino Linotype",Georgia,serif';
+var P={
+coach:{name:"Cadence",sub:"Pour les coachs sportifs",th:{a:"#c2552d",ad:"#f3e0cf",bg:"#f6f1e9",sb:"#2b2118",sbi:"#f6f1e9",card:"#fffaf3",ink:"#2b2118",mut:"#7a6b5d",line:"#e6dccd",serif:SERIF,sans:SANS},
+ nav:["Tableau de bord","Clients","Programmes","Paiements"],add:"Ajouter un client",who:"Clients",
+ kpis:[["Clients actifs","12","+2 ce mois"],["Séances cette semaine","48","+6"],["Encaissé ce mois","1 240 €","+18 %"],["Taux de présence","87 %","-3 %",1]],
+ chart:{t:"Encaissements",s:"Par semaine, ce mois-ci",d:[220,310,280,430,390,520],l:["S1","S2","S3","S4","S5","S6"],u:" €"},
+ today:{t:"Aujourd'hui",i:[["Séance de Léa","9:00"],["Envoyer le programme de Tom","11:30"],["Bilan de Maya","14:00"],["Relancer Hugo (paiement)","17:00"]]},
+ tab:{t:"Mes clients",c:["Client","Programme","Avancement","Statut"],r:[["Léa","Perte de poids · 8 sem.",100,"À jour"],["Tom","Prise de masse",66,"À jour"],["Maya","Remise en forme",33,"En retard"],["Hugo","Running 10 km",50,"À jour"],["Inès","Souplesse",80,"À jour"]]},
+ cards:{t:"Mes programmes",i:[["Perte de poids","8 semaines, 3 séances par semaine, sans matériel.","8 sem."],["Prise de masse","Haut du corps et jambes, avec suivi des charges.","12 sem."],["Remise en forme","Reprise en douceur, 20 minutes par séance.","4 sem."]],ai:"Générer un programme avec l'IA",txt:"Programme · Perte de poids · 4 semaines\n\nSemaine 1 — Reprendre le rythme\n• Lun : marche rapide 30 min + gainage 3×30 s\n• Mer : circuit corps entier 20 min\n• Ven : mobilité + marche 40 min\n\nSemaine 2 — Monter d'un cran\n• Lun : squats 3×12 + pompes sur genoux 3×8\n• Mer : intervalles 1 min vite / 2 min lent × 8\n• Ven : circuit corps entier 25 min\n\nSemaines 3-4 : même structure, +10 % de volume."},
+ pay:[["Léa · abonnement","60 €","Payé"],["Tom · abonnement","60 €","Payé"],["Maya · abonnement","60 €","En attente"],["Hugo · pack 10 séances","250 €","En attente"]]},
+resto:{name:"Tablée",sub:"Pour les restaurants",th:{a:"#e0b24c",ad:"rgba(224,178,76,.16)",bg:"#0e1712",sb:"#0a110d",sbi:"#e9efe9",card:"#15221a",ink:"#eef3ee",mut:"#8da093",line:"#243629",serif:SERIF,sans:SANS,st:"glass",dk:1,bt:"#1a1305"},
+ nav:["Tableau de bord","Réservations","Menus","Paiements"],add:"Ajouter une réservation",who:"Réservations",
+ kpis:[["Couverts ce soir","42","+8"],["Réservations","18","+3"],["Tables libres","6","-2",1],["No-show ce mois","2","-1"]],
+ chart:{t:"Couverts",s:"Cette semaine",d:[38,44,41,52,76,92,64],l:["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],u:" couverts"},
+ today:{t:"Service du soir",i:[["Table 4 · M. Durand","19:00"],["Anniversaire · Table 7","19:30"],["Table 2 · Mme Weber","20:00"],["Groupe de 8 · Table 10","20:30"]]},
+ tab:{t:"Réservations",c:["Nom","Détail","Acompte","Statut"],r:[["Durand","19:00 · 2 pers.",100,"Confirmée"],["Weber","20:00 · 4 pers.",50,"Confirmée"],["Martin","20:30 · 8 pers.",100,"Confirmée"],["Keller","21:00 · 2 pers.",0,"En attente"],["Roth","21:15 · 3 pers.",50,"Confirmée"]]},
+ cards:{t:"Mes menus",i:[["Menu du midi","Entrée + plat ou plat + dessert.","19 €"],["Menu du soir","Trois services, produits de saison.","34 €"],["Menu enfant","Plat, dessert et boisson.","12 €"]],ai:"Proposer un menu du jour avec l'IA",txt:"Menu du jour · Automne\n\nEntrée — Velouté de potimarron, éclats de noisette\nPlat — Suprême de volaille, jus au thym, purée maison\nDessert — Poire pochée, crème vanillée\n\nPrix conseillé : 22 €\nAllergènes à indiquer : fruits à coque, lait, gluten."},
+ pay:[["Acompte · Durand","20 €","Payé"],["Acompte · Weber","40 €","Payé"],["Acompte · Martin","80 €","Payé"],["Acompte · Keller","20 €","En attente"]]},
+profs:{name:"Leçon+",sub:"Pour les profs particuliers",th:{a:"#9b8cff",ad:"rgba(155,140,255,.18)",bg:"#12102b",sb:"#0d0b22",sbi:"#ecebff",card:"#1c1a3d",ink:"#f2f1ff",mut:"#9a98c4",line:"#2c2a57",serif:SANS,sans:SANS,st:"glass",dk:1,bt:"#12102b"},
+ nav:["Tableau de bord","Élèves","Cours","Paiements"],add:"Ajouter un élève",who:"Élèves",
+ kpis:[["Élèves","9","+1"],["Cours cette semaine","14","+2"],["À encaisser","180 €","-40 €"],["Prochain cours","17 h","Léo"]],
+ chart:{t:"Heures de cours",s:"Par semaine",d:[9,11,10,13,14,12],l:["S1","S2","S3","S4","S5","S6"],u:" h"},
+ today:{t:"Cette semaine",i:[["Léo · Maths 3e","Lun 17:00"],["Sarah · Anglais","Mar 18:30"],["Noah · Physique","Mer 16:00"],["Emma · Français","Jeu 17:30"]]},
+ tab:{t:"Mes élèves",c:["Élève","Matière","Progression","Statut"],r:[["Léo","Maths · 3e",70,"À jour"],["Sarah","Anglais · Terminale",85,"À jour"],["Noah","Physique · 1re",40,"À payer"],["Emma","Français · 2nde",55,"À jour"],["Lucas","Maths · 6e",30,"À jour"]]},
+ cards:{t:"Mes cours",i:[["Maths · Brevet","12 séances de révision ciblée.","12 h"],["Anglais · Oral","Conversation et vocabulaire.","8 h"],["Méthodo","Organiser ses révisions.","4 h"]],ai:"Créer une fiche de révision avec l'IA",txt:"Fiche · Théorème de Pythagore (3e)\n\nÀ retenir\nDans un triangle rectangle : hypoténuse² = côté² + côté².\n\nMéthode\n1. Repérer l'angle droit et l'hypoténuse\n2. Écrire l'égalité\n3. Remplacer, calculer, conclure\n\nExercice\nUn triangle rectangle a pour côtés 3 cm et 4 cm. Calcule l'hypoténuse.\n(Réponse : 5 cm)"},
+ pay:[["Léo · 4 cours","120 €","Payé"],["Sarah · 4 cours","120 €","Payé"],["Noah · 4 cours","120 €","En attente"],["Emma · 2 cours","60 €","En attente"]]},
+coiff:{name:"Ciseau",sub:"Pour les salons de coiffure",th:{a:"#e0457b",ad:"#fde3ec",bg:"#fbf6f4",sb:"#1b1b1d",sbi:"#f4f4f5",card:"#ffffff",ink:"#1b1b1d",mut:"#77757a",line:"#ece4e1",serif:SERIF,sans:SANS,st:"pill"},
+ nav:["Tableau de bord","Rendez-vous","Prestations","Paiements"],add:"Ajouter un rendez-vous",who:"Rendez-vous",
+ kpis:[["Rendez-vous aujourd'hui","11","+2"],["Clients cette semaine","46","+9"],["Encaissé ce mois","3 480 €","+14 %"],["Annulations","2","-1"]],
+ chart:{t:"Chiffre d'affaires",s:"Cette semaine",d:[180,260,240,420,610,780],l:["Lun","Mar","Mer","Jeu","Ven","Sam"],u:" €"},
+ today:{t:"Planning du jour",i:[["Coupe · Léa","9:30"],["Couleur · Sarah","10:30"],["Barbe · Tom","14:00"],["Brushing · Inès","16:00"]]},
+ tab:{t:"Rendez-vous",c:["Client","Prestation","Acompte","Statut"],r:[["Léa","Coupe + brushing",100,"Confirmé"],["Sarah","Couleur",50,"Confirmé"],["Tom","Barbe",0,"Confirmé"],["Inès","Brushing",100,"Confirmé"],["Hugo","Coupe homme",0,"En attente"]]},
+ cards:{t:"Mes prestations",i:[["Coupe femme","Shampoing, coupe et coiffage.","35 €"],["Coupe homme","Coupe aux ciseaux ou tondeuse.","22 €"],["Couleur","Diagnostic, application et soin.","65 €"]],ai:"Écrire un message de rappel avec l'IA",txt:"Message de rappel · SMS\n\nBonjour Léa, un petit rappel pour votre rendez-vous demain à 9 h 30 au salon (coupe + brushing).\nBesoin de décaler ? Répondez à ce message, on trouve un autre créneau.\nÀ demain !\n\nOption : envoyé automatiquement la veille à 18 h."},
+ pay:[["Léa · coupe + brushing","52 €","Payé"],["Sarah · couleur","65 €","Payé"],["Tom · barbe","18 €","En attente"],["Hugo · coupe homme","22 €","En attente"]]},
+photo:{name:"Focale",sub:"Pour les photographes",th:{a:"#e8452c",ad:"#fde8e3",bg:"#f2f2ef",sb:"#111111",sbi:"#f2f2ef",card:"#ffffff",ink:"#111111",mut:"#6b6b68",line:"#dcdcd8",serif:SANS,sans:SANS,st:"sharp"},
+ nav:["Tableau de bord","Séances","Galeries","Paiements"],add:"Ajouter une séance",
+ kpis:[["Séances ce mois","14","+3"],["Galeries livrées","9","+2"],["Encaissé ce mois","2 860 €","+22 %"],["Retouches en attente","5","-2",1]],
+ chart:{t:"Chiffre d'affaires",s:"Ces 5 derniers mois",d:[1200,1850,1500,2400,2860],l:["Juil","Août","Sept","Oct","Nov"],u:" €"},
+ today:{t:"À faire",i:[["Livrer la galerie de Léa","9:00"],["Séance famille Weber","14:00"],["Retoucher 30 photos","17:00"],["Envoyer le devis mariage","18:30"]]},
+ tab:{t:"Mes séances",c:["Client","Séance","Acompte","Statut"],r:[["Léa & Tom","Mariage · 14 juin",50,"Confirmée"],["Weber","Famille · 2 h",100,"Confirmée"],["Maya","Portrait",0,"En attente"],["Hugo","Produits · 20 photos",100,"Livrée"],["Inès","Portrait pro",100,"Confirmée"]]},
+ cards:{t:"Mes offres",i:[["Portrait","1 h, 15 photos retouchées.","150 €"],["Famille","2 h en extérieur, galerie en ligne.","280 €"],["Mariage","Journée complète, album inclus.","1 800 €"]],ai:"Rédiger un devis avec l'IA",txt:"Devis · Séance famille\n\nInclus\n• 2 h de prise de vue en extérieur\n• 30 photos retouchées\n• Galerie en ligne privée (30 jours)\n\nAcompte : 30 % à la réservation\nTotal : 280 €"},
+ pay:[["Léa & Tom · acompte mariage","900 €","Payé"],["Famille Weber","280 €","Payé"],["Maya · portrait","150 €","En attente"],["Hugo · photos produit","220 €","En attente"]]},
+fleur:{name:"Pétale",sub:"Pour les fleuristes",th:{a:"#d6537f",ad:"#fbe3ec",bg:"#f8f5f0",sb:"#fdfbf7",sbi:"#26382d",card:"#ffffff",ink:"#26382d",mut:"#76827a",line:"#e8e2d8",serif:SERIF,sans:SANS,st:"pill",sbl:1},
+ nav:["Tableau de bord","Commandes","Bouquets","Paiements"],add:"Ajouter une commande",
+ kpis:[["Commandes aujourd'hui","18","+5"],["Bouquets à préparer","7","-1"],["Encaissé ce mois","4 120 €","+16 %"],["Livraisons prévues","6","+2"]],
+ chart:{t:"Ventes",s:"Cette semaine",d:[210,260,340,300,520,780,430],l:["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],u:" €"},
+ today:{t:"Aujourd'hui",i:[["Bouquet anniversaire · Léa","9:00"],["Livraison mariage Weber","11:00"],["Commande entreprise","15:00"],["Inventaire des roses","17:30"]]},
+ tab:{t:"Mes commandes",c:["Client","Commande","Acompte","Statut"],r:[["Léa","Bouquet rond · 35 €",100,"Confirmée"],["Weber","Décoration mariage",50,"Confirmée"],["Hôtel du Lac","Abonnement hebdo",100,"Actif"],["Tom","Plante verte",0,"En attente"],["Inès","Bouquet de saison",100,"Confirmée"]]},
+ cards:{t:"Mes bouquets",i:[["Bouquet de saison","Fleurs fraîches du jour, au choix du fleuriste.","35 €"],["Roses rouges","Douze roses, papier kraft.","42 €"],["Abonnement","Un bouquet par semaine, livré.","29 €/sem."]],ai:"Écrire une carte message avec l'IA",txt:"Carte · Anniversaire\n\nPour Léa,\nQue cette journée soit aussi lumineuse que ce bouquet.\nDe tout cœur, joyeux anniversaire !\n\nVariante courte : « Joyeux anniversaire, avec toute mon affection. »"},
+ pay:[["Léa · bouquet","35 €","Payé"],["Weber · décoration","600 €","Payé"],["Hôtel du Lac · abonnement","116 €","En attente"],["Tom · plante","24 €","En attente"]]},
+artisan:{name:"Chantier",sub:"Pour les artisans du bâtiment",th:{a:"#f28c28",ad:"#fde9d2",bg:"#eff3f8",sb:"#0e2a47",sbi:"#eaf1fa",card:"#ffffff",ink:"#0e2a47",mut:"#5f7288",line:"#d8e1ec",serif:SANS,sans:SANS,st:"sharp",bt:"#0e2a47",at:"#b35f0a"},
+ nav:["Tableau de bord","Chantiers","Devis","Paiements"],add:"Ajouter un chantier",
+ kpis:[["Chantiers en cours","5","+1"],["Devis envoyés","12","+4"],["Encaissé ce mois","6 840 €","+11 %"],["Factures en retard","2","-1",1]],
+ chart:{t:"Chiffre d'affaires",s:"Ces 5 derniers mois",d:[3200,4100,3800,5600,6840],l:["Juil","Août","Sept","Oct","Nov"],u:" €"},
+ today:{t:"Cette semaine",i:[["Visite de chantier · Dupont","Lun 8:00"],["Envoyer le devis cuisine","Mar 11:00"],["Commander les matériaux","Mer 9:00"],["Relancer la facture Keller","Jeu 16:00"]]},
+ tab:{t:"Mes chantiers",c:["Client","Chantier","Avancement","Statut"],r:[["Dupont","Salle de bain",70,"En cours"],["Keller","Rénovation cuisine",40,"En cours"],["Martin","Fuite à réparer",100,"Terminé"],["Weber","Chauffage",15,"Devis envoyé"],["Roth","Pose de carrelage",90,"En cours"]]},
+ cards:{t:"Mes prestations",i:[["Dépannage","Intervention rapide sous 24 h.","80 €/h"],["Rénovation","Devis détaillé et suivi de chantier.","Sur devis"],["Entretien","Contrat annuel, passage régulier.","180 €/an"]],ai:"Rédiger un devis avec l'IA",txt:"Devis · Remplacement de chauffe-eau\n\nFourniture : chauffe-eau 200 L\nMain-d'œuvre : 3 h\nMise en service et contrôle\n\nTotal HT : 780 €\nValidité du devis : 30 jours\nAcompte : 30 % à la commande"},
+ pay:[["Dupont · acompte","1 200 €","Payé"],["Martin · intervention","240 €","Payé"],["Keller · facture","2 400 €","En attente"],["Roth · solde","900 €","En attente"]]},
+auto:{name:"Volant",sub:"Pour les auto-écoles",th:{a:"#ffc400",ad:"#fff3c2",bg:"#f5f5f2",sb:"#1b1d21",sbi:"#f5f5f2",card:"#ffffff",ink:"#1b1d21",mut:"#6e7076",line:"#e2e2dc",serif:SANS,sans:SANS,st:"sharp",bt:"#1b1d21",at:"#8a6a00"},
+ nav:["Tableau de bord","Élèves","Plannings","Paiements"],add:"Ajouter un élève",
+ kpis:[["Élèves actifs","38","+6"],["Heures de conduite","64","+9"],["Encaissé ce mois","5 200 €","+8 %"],["Examens prévus","7","+2"]],
+ chart:{t:"Heures de conduite",s:"Cette semaine",d:[8,11,12,10,13,10],l:["Lun","Mar","Mer","Jeu","Ven","Sam"],u:" h"},
+ today:{t:"Planning du jour",i:[["Léo · conduite","9:00"],["Sarah · code","10:30"],["Noah · conduite","14:00"],["Emma · examen blanc","16:30"]]},
+ tab:{t:"Mes élèves",c:["Élève","Formation","Progression","Statut"],r:[["Léo","Permis B · 20 h",65,"À jour"],["Sarah","Permis B · code",80,"À jour"],["Noah","Conduite accompagnée",30,"À jour"],["Emma","Permis B · 20 h",90,"Examen prévu"],["Lucas","Permis B · code",15,"En attente"]]},
+ cards:{t:"Mes forfaits",i:[["Forfait code","Accès en ligne et 3 séances.","220 €"],["Forfait 20 h","20 heures de conduite.","1 100 €"],["Heure en plus","À la carte.","55 €"]],ai:"Écrire un SMS de rappel avec l'IA",txt:"SMS · Rappel de conduite\n\nBonjour Léo, rappel : leçon de conduite demain à 9 h devant l'auto-école.\nN'oublie pas ta pièce d'identité et ton livret.\nBesoin de décaler ? Réponds à ce message au plus vite."},
+ pay:[["Léo · forfait 20 h","1 100 €","Payé"],["Sarah · forfait code","220 €","Payé"],["Noah · 5 h","275 €","En attente"],["Lucas · forfait code","220 €","En attente"]]},
+animal:{name:"Pattes",sub:"Pour les toiletteurs canins",th:{a:"#1fa38c",ad:"#d9f3ee",bg:"#f1f9f7",sb:"#12392f",sbi:"#e6f5f1",card:"#ffffff",ink:"#12392f",mut:"#648078",line:"#d6e8e3",serif:SANS,sans:SANS,st:"pill"},
+ nav:["Tableau de bord","Rendez-vous","Soins","Paiements"],add:"Ajouter un rendez-vous",
+ kpis:[["Rendez-vous aujourd'hui","9","+2"],["Animaux suivis","124","+11"],["Encaissé ce mois","3 150 €","+13 %"],["Annulations","1","-2"]],
+ chart:{t:"Chiffre d'affaires",s:"Cette semaine",d:[220,340,300,460,520,610],l:["Lun","Mar","Mer","Jeu","Ven","Sam"],u:" €"},
+ today:{t:"Planning du jour",i:[["Toilettage · Rex","9:00"],["Bain + coupe · Milo","10:30"],["Pension · Luna","14:00"],["Brossage · Nala","16:00"]]},
+ tab:{t:"Mes rendez-vous",c:["Propriétaire","Animal","Acompte","Statut"],r:[["Léa","Rex · Labrador",100,"Confirmé"],["Tom","Milo · Caniche",50,"Confirmé"],["Maya","Luna · Chat",0,"En attente"],["Hugo","Nala · Berger",100,"Confirmé"],["Inès","Pixel · Chat",100,"Confirmé"]]},
+ cards:{t:"Mes prestations",i:[["Bain + brossage","Bain, séchage et brossage soigné.","35 €"],["Toilettage complet","Coupe, bain et finitions.","55 €"],["Pension à la journée","Garde et promenades.","25 €"]],ai:"Écrire un message de suivi avec l'IA",txt:"Message · Après le toilettage\n\nBonjour Léa, Rex est prêt à être récupéré. Il a été très sage !\nPetit conseil : un brossage rapide deux fois par semaine garde son poil en forme.\nÀ bientôt !"},
+ pay:[["Léa · toilettage","55 €","Payé"],["Tom · bain + coupe","45 €","Payé"],["Maya · pension","25 €","En attente"],["Hugo · toilettage","60 €","En attente"]]},
+immo:{name:"Pierre",sub:"Pour les agents immobiliers",th:{a:"#c9a227",ad:"#f6edcf",bg:"#f5f5f1",sb:"#14213d",sbi:"#eef0f6",card:"#ffffff",ink:"#14213d",mut:"#69708a",line:"#e1e3ea",serif:SERIF,sans:SANS,st:"soft",bt:"#14213d",at:"#8a6d10"},
+ nav:["Tableau de bord","Biens","Visites","Paiements"],add:"Ajouter un bien",
+ kpis:[["Biens en portefeuille","23","+4"],["Visites cette semaine","17","+5"],["Honoraires du mois","8 400 €","+9 %"],["Mandats à renouveler","3","-1",1]],
+ chart:{t:"Honoraires",s:"Ces 5 derniers mois",d:[4200,5600,3900,7200,8400],l:["Juil","Août","Sept","Oct","Nov"],u:" €"},
+ today:{t:"Aujourd'hui",i:[["Visite · T3 centre-ville","10:00"],["Estimation · maison Saverne","14:00"],["Appeler M. Keller","16:00"],["Envoyer le compte rendu de visite","17:30"]]},
+ tab:{t:"Mes biens",c:["Bien","Détail","Avancement","Statut"],r:[["T3 centre-ville","Strasbourg · 215 000 €",60,"En vente"],["Maison avec jardin","Saverne · 340 000 €",30,"En vente"],["Studio meublé","Haguenau · 520 €/mois",100,"Loué"],["T2 neuf","Strasbourg · 189 000 €",85,"Offre reçue"],["Local commercial","Saverne · 1 100 €/mois",20,"En attente"]]},
+ cards:{t:"Mes services",i:[["Estimation","Avis de valeur sous 48 h.","Offert"],["Vente","Mandat, annonces et visites.","4 %"],["Gestion locative","Loyers, quittances, état des lieux.","7 %"]],ai:"Rédiger une annonce avec l'IA",txt:"Annonce · T3 lumineux, centre-ville\n\nAu cœur du centre, ce T3 de 64 m² offre un séjour traversant, deux chambres et un balcon plein sud.\nProche tram, commerces et écoles.\n\nPrix : 215 000 €\nVisites sur rendez-vous."},
+ pay:[["Honoraires · T2 neuf","7 560 €","Payé"],["Honoraires · studio","520 €","Payé"],["Honoraires · T3","8 600 €","En attente"],["Gestion · local","77 €","En attente"]]},
+boul:{name:"Fournil",sub:"Pour les boulangeries",th:{a:"#c77d2e",ad:"#f6e3cc",bg:"#faf4ea",sb:"#3b2314",sbi:"#f8eee2",card:"#fffdf8",ink:"#3b2314",mut:"#8a7260",line:"#eadfcf",serif:SERIF,sans:SANS,st:"soft",at:"#a2611c"},
+ nav:["Tableau de bord","Commandes","Produits","Paiements"],add:"Ajouter une commande",
+ kpis:[["Commandes du jour","26","+6"],["Pains vendus","312","+28"],["Encaissé aujourd'hui","1 140 €","+12 %"],["Précommandes demain","9","+3"]],
+ chart:{t:"Ventes",s:"Cette semaine",d:[820,760,790,880,1020,1380,1240],l:["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],u:" €"},
+ today:{t:"Fournée du jour",i:[["Baguettes tradition","5:00"],["Croissants","6:00"],["Commande mariage · 40 pièces","11:00"],["Tartes du soir","15:00"]]},
+ tab:{t:"Mes commandes",c:["Client","Commande","Acompte","Statut"],r:[["Léa","Gâteau d'anniversaire",100,"Confirmée"],["Weber","Pièces salées × 40",50,"Confirmée"],["Café du Centre","Viennoiseries · quotidien",100,"Actif"],["Tom","Pain de campagne × 2",0,"En attente"],["Inès","Tarte aux pommes",100,"Confirmée"]]},
+ cards:{t:"Mes produits",i:[["Baguette tradition","Cuite au four à pierre.","1,30 €"],["Croissant beurre","Pur beurre, feuilletage maison.","1,40 €"],["Gâteau sur commande","Choisis la taille et la saveur.","dès 28 €"]],ai:"Écrire un post pour les réseaux avec l'IA",txt:"Post · Week-end au fournil\n\nCe week-end, le fournil est en fête.\nNouveau : tarte aux pommes caramélisées, cuite à la commande.\nPrécommande jusqu'à vendredi 18 h, retrait samedi dès 7 h.\n\nÀ très vite !"},
+ pay:[["Léa · gâteau","28 €","Payé"],["Weber · pièces salées","120 €","Payé"],["Café du Centre · semaine","84 €","En attente"],["Tom · pain","7 €","En attente"]]},
+spa:{name:"Souffle",sub:"Pour le bien-être et les massages",th:{a:"#6f8f78",ad:"#e2ece4",bg:"#f6f3ee",sb:"#fffdf9",sbi:"#2f3e36",card:"#ffffff",ink:"#2f3e36",mut:"#7d8b81",line:"#e6e1d7",serif:SERIF,sans:SANS,st:"pill",sbl:1,at:"#4f7059"},
+ nav:["Tableau de bord","Réservations","Soins","Paiements"],add:"Ajouter une réservation",
+ kpis:[["Séances aujourd'hui","8","+2"],["Clients fidèles","64","+7"],["Encaissé ce mois","4 560 €","+15 %"],["Cartes cadeaux vendues","6","+3"]],
+ chart:{t:"Réservations",s:"Cette semaine",d:[6,7,8,9,12,15],l:["Lun","Mar","Mer","Jeu","Ven","Sam"],u:" séances"},
+ today:{t:"Planning",i:[["Massage relaxant · Léa","10:00"],["Soin du visage · Sarah","11:30"],["Massage · Tom","14:30"],["Préparer les huiles","17:00"]]},
+ tab:{t:"Mes réservations",c:["Client","Soin","Séance","Statut"],r:[["Léa","Massage relaxant · 60 min",100,"Confirmée"],["Sarah","Soin du visage",100,"Confirmée"],["Tom","Massage sportif",50,"En attente"],["Maya","Carte cadeau · 3 soins",33,"Actif"],["Inès","Massage duo",100,"Confirmée"]]},
+ cards:{t:"Mes soins",i:[["Massage relaxant","60 minutes, huiles chaudes.","70 €"],["Soin du visage","Nettoyage et hydratation.","55 €"],["Massage duo","À deux, dans la même cabine.","130 €"]],ai:"Écrire une offre de fidélité avec l'IA",txt:"Offre · Carte 5 soins\n\nAchète 5 massages, le 6e est offert.\nValable 12 mois, partageable avec un proche.\n\nMessage à envoyer : « Prenez un moment pour vous : notre carte 5 soins est disponible, réservez dès maintenant. »"},
+ pay:[["Léa · massage","70 €","Payé"],["Sarah · soin visage","55 €","Payé"],["Maya · carte cadeau","180 €","En attente"],["Tom · massage","70 €","En attente"]]},
+mar:{name:"Jour J",sub:"Pour les organisateurs de mariage",th:{a:"#c98a6b",ad:"#f7e6dc",bg:"#fdf7f4",sb:"#fffaf7",sbi:"#4a2e2a",card:"#ffffff",ink:"#4a2e2a",mut:"#9a8077",line:"#efe1da",serif:SERIF,sans:SANS,st:"pill",sbl:1,at:"#a8613f"},
+ nav:["Tableau de bord","Événements","Prestataires","Paiements"],add:"Ajouter un événement",
+ kpis:[["Événements à venir","6","+1"],["Prestataires réservés","23","+5"],["Acomptes encaissés","9 200 €","+18 %"],["Tâches en retard","3","-2",1]],
+ chart:{t:"Acomptes",s:"Ces 5 derniers mois",d:[1800,2400,3100,4700,9200],l:["Juil","Août","Sept","Oct","Nov"],u:" €"},
+ today:{t:"À faire",i:[["Visite du domaine · Léa & Tom","10:00"],["Valider le traiteur","11:30"],["Envoyer le planning du jour J","15:00"],["Appeler le photographe","17:00"]]},
+ tab:{t:"Mes événements",c:["Client","Événement","Préparation","Statut"],r:[["Léa & Tom","Mariage · 14 juin",70,"En préparation"],["Sarah & Max","Mariage · 6 sept.",35,"En préparation"],["Famille Weber","Anniversaire 50 ans",90,"Confirmé"],["Maya & Hugo","Mariage · 20 mai",15,"Devis envoyé"],["Entreprise Keller","Soirée d'équipe",100,"Terminé"]]},
+ cards:{t:"Mes formules",i:[["Jour J","Coordination le jour même.","900 €"],["Sérénité","Organisation partielle, 3 mois.","2 400 €"],["Sur mesure","Organisation complète.","dès 4 500 €"]],ai:"Écrire un rétroplanning avec l'IA",txt:"Rétroplanning · Mariage dans 6 mois\n\nJ-6 mois : lieu, date, traiteur\nJ-4 mois : photographe, décoration, faire-part\nJ-2 mois : plan de table, essayages, musique\nJ-1 mois : confirmations des prestataires\nJ-1 semaine : planning détaillé du jour J\nJour J : coordination sur place"},
+ pay:[["Léa & Tom · acompte","1 200 €","Payé"],["Sarah & Max · acompte","900 €","Payé"],["Weber · solde","1 500 €","En attente"],["Maya & Hugo · acompte","1 200 €","En attente"]]},
+tatou:{name:"Encre",sub:"Pour les tatoueurs",th:{a:"#ff3b3b",ad:"rgba(255,59,59,.16)",bg:"#0b0b0c",sb:"#000000",sbi:"#f2f2f2",card:"#141415",ink:"#f2f2f2",mut:"#8d8d92",line:"#26262a",serif:SANS,sans:SANS,st:"glass",dk:1},
+ nav:["Tableau de bord","Rendez-vous","Projets","Paiements"],add:"Ajouter un rendez-vous",
+ kpis:[["Rendez-vous cette semaine","12","+3"],["Projets en cours","7","+2"],["Acomptes encaissés","1 850 €","+21 %"],["Créneaux libres","4","-3",1]],
+ chart:{t:"Chiffre d'affaires",s:"Ces 5 derniers mois",d:[2400,3100,2800,4200,4900],l:["Juil","Août","Sept","Oct","Nov"],u:" €"},
+ today:{t:"Planning",i:[["Séance · Léa","10:00"],["Validation du dessin · Tom","13:00"],["Séance · Hugo (retouche)","15:00"],["Répondre aux demandes","18:00"]]},
+ tab:{t:"Mes rendez-vous",c:["Client","Projet","Acompte","Statut"],r:[["Léa","Avant-bras · fleurs",100,"Confirmé"],["Tom","Dessin à valider",50,"En attente"],["Hugo","Retouche",100,"Confirmé"],["Maya","Épaule · géométrique",100,"Confirmé"],["Inès","Petit motif",0,"En attente"]]},
+ cards:{t:"Mes prestations",i:[["Petit motif","Jusqu'à 1 h, dessin inclus.","dès 80 €"],["Pièce moyenne","Séance de 2 à 3 h.","dès 250 €"],["Grande pièce","Plusieurs séances.","Sur devis"]],ai:"Écrire un message de suivi avec l'IA",txt:"Message · Après la séance\n\nMerci pour ta confiance !\nLaisse le film protecteur quelques heures, puis suis les conseils de soin que je t'ai remis.\nUn doute ? Écris-moi ici.\n\nSi tu veux une retouche, on en reparle dans 6 semaines."},
+ pay:[["Léa · séance","280 €","Payé"],["Hugo · retouche","90 €","Payé"],["Tom · acompte","60 €","En attente"],["Inès · acompte","40 €","En attente"]]},
+gen:{name:"Nova",sub:"",th:{a:"#2f6bff",ad:"#dde7ff",bg:"#f5f7fb",sb:"#101828",sbi:"#eef2ff",card:"#ffffff",ink:"#101828",mut:"#667085",line:"#e4e7ec",serif:SANS,sans:SANS},
+ nav:["Tableau de bord","Clients","Offres","Paiements"],add:"Ajouter un client",who:"Clients",
+ kpis:[["Clients","24","+4"],["Demandes ouvertes","7","-2"],["Encaissé ce mois","2 180 €","+12 %"],["Satisfaction","4,8","+0,1"]],
+ chart:{t:"Activité",s:"Par semaine",d:[12,18,15,24,22,31],l:["S1","S2","S3","S4","S5","S6"],u:""},
+ today:{t:"À faire",i:[["Répondre aux nouvelles demandes","9:00"],["Envoyer 3 devis","11:00"],["Relancer un paiement","15:00"]]},
+ tab:{t:"Mes clients",c:["Client","Détail","Avancement","Statut"],r:[["Client A","Offre de base",100,"À jour"],["Client B","Offre complète",60,"À jour"],["Client C","Offre de base",20,"En attente"]]},
+ cards:{t:"Mes offres",i:[["Offre de base","L'essentiel pour démarrer.","29 €"],["Offre complète","Tout inclus, avec suivi.","79 €"],["Sur mesure","Adaptée à chaque client.","Devis"]],ai:"Rédiger une offre avec l'IA",txt:"Offre · Pack Découverte\n\nCe qui est inclus\n• Un premier rendez-vous de cadrage\n• Un plan d'action personnalisé\n• Un suivi par message pendant 30 jours\n\nPrix conseillé : 79 €"},
+ pay:[["Client A","29 €","Payé"],["Client B","79 €","Payé"],["Client C","29 €","En attente"]]}
+};
+var IC=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.900 6.500 5.500"/><path d="M16 4.500a3.500 3.500 0 010 7M21.500 20c-.3-2.300-1.500-3.900-3.300-4.700"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5" width="19" height="14" rx="3"/><path d="M2.500 10h19"/></svg>'];
+
+var DN={photo:["Types de séances",[["Mariage",40],["Famille",35],["Portrait",25]]],fleur:["Types de commandes",[["Bouquets",50],["Événements",30],["Abonnements",20]]],artisan:["Types d'interventions",[["Dépannage",45],["Rénovation",35],["Entretien",20]]],auto:["Types de leçons",[["Conduite",55],["Code",30],["Examens",15]]],animal:["Types de prestations",[["Toilettage",55],["Bains",30],["Pension",15]]],immo:["Types de mandats",[["Vente",55],["Location",30],["Gestion",15]]],boul:["Origine des ventes",[["Boutique",60],["Commandes",25],["Professionnels",15]]],spa:["Types de soins",[["Massages",55],["Visage",25],["Duo",20]]],mar:["Types d'événements",[["Mariages",60],["Anniversaires",25],["Entreprises",15]]],tatou:["Types de projets",[["Moyens",45],["Petits",35],["Grands",20]]],coach:["Types de séances",[["Musculation",45],["Cardio",30],["Mobilité",25]]],resto:["Origine des réservations",[["Téléphone",40],["Site web",35],["Sur place",25]]],profs:["Cours par matière",[["Maths",40],["Anglais",30],["Physique",30]]],coiff:["Prestations",[["Coupes",45],["Couleurs",35],["Soins",20]]],gen:["Répartition des offres",[["De base",50],["Complète",35],["Sur mesure",15]]]};
+var qv="";
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2200)}
+function spark(a,dn){var w=84,hh=32,mx=Math.max.apply(null,a),mn=Math.min.apply(null,a),pts=a.map(function(v,i){return[i*w/(a.length-1),hh-3-((v-mn)/(mx-mn||1))*(hh-8)]});var d="M"+pts.map(function(q){return q[0].toFixed(1)+" "+q[1].toFixed(1)}).join(" L");return'<svg class="sp" viewBox="0 0 '+w+' '+hh+'"><path d="'+d+' L'+w+' '+hh+' L0 '+hh+'Z" fill="'+(dn?'#c2492d':'var(--a)')+'" opacity=".12"/><path d="'+d+'" fill="none" stroke="'+(dn?'#c2492d':'var(--a)')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function donut(key){var d=DN[key],tot=0,C=2*Math.PI*42,off=0,arcs='',leg='',cols=['var(--a)','color-mix(in srgb,var(--a) 50%,var(--ink))','var(--mut)'];d[1].forEach(function(x){tot+=x[1]});
+ d[1].forEach(function(x,i){var len=x[1]/tot*C;arcs+='<circle r="42" cx="60" cy="60" fill="none" stroke="'+cols[i]+'" stroke-width="16" stroke-dasharray="'+len.toFixed(1)+' '+(C-len).toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 60 60)"><title>'+esc(x[0])+' : '+x[1]+' %</title></circle>';off+=len;leg+='<div><i style="background:'+cols[i]+'"></i>'+esc(x[0])+'<b>'+x[1]+' %</b></div>'});
+ return'<div class="dn-w"><svg viewBox="0 0 120 120">'+arcs+'<text x="60" y="63" text-anchor="middle" class="dn-c">'+d[1][0][1]+'%</text><text x="60" y="75" text-anchor="middle" class="dn-s">'+esc(d[1][0][0])+'</text></svg><div class="lg">'+leg+'</div></div>'}
+function countUp(el){var t=el.dataset.cu,m=t.match(/^(\d{1,3}(?:[\s ]\d{3})*)(.*)$/);if(!m)return;var n=parseInt(m[1].replace(/[\s ]/g,'')),suf=m[2],s=null;function f(v){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+ (function st(ts){if(!s)s=ts;var k=Math.min(1,(ts-s)/900),e=1-Math.pow(1-k,3);el.textContent=f(n*e)+suf;if(k<1)requestAnimationFrame(st)})(performance.now())}
+var TIMES=["À l'instant","Il y a 12 min","Il y a 1 h","Hier"];
+function feed(n){return data.rows.slice(0,n).map(function(r,i){return'<div class="fd"><span class="avs">'+esc(r[0][0])+'</span><div><b>'+esc(r[0])+'</b> · '+esc(r[1])+'</div><small>'+TIMES[i]+'</small></div>'}).join('')}
+function pick(t){t=t.toLowerCase();
+ var R=[["tatou",/tatou|tattoo/],["photo",/photo|vidéast|videast/],["fleur",/fleur|bouquet/],["artisan",/plomb|électric|electric|artisan|chantier|maçon|macon|peintre|bâtiment|batiment|menuis|couvreur|chauffag/],["auto",/auto-?école|auto-?ecole|permis|moniteur/],["animal",/vét|veto|chiens?\b|\bchats?\b|animal|animaux|toilett|pension|canin/],["immo",/immo|\bagent|locat|syndic/],["boul",/boulang|pâtiss|patiss|viennois|boucher|fournil/],["spa",/\bspa\b|massage|bien-?être|bien-?etre|sophro|relax|esthé|esthe|ongle/],["mar",/mariage|wedding|événement|evenement|organisat/],["resto",/resto|restaur|café|cafe|\bbar\b|brasserie|pizz|traiteur|cuisin/],["profs",/prof|cours|élève|eleve|soutien|leçon|lecon|tuteur|école|ecole/],["coiff",/coiff|barber|salon/],["coach",/coach|sport|fit|yoga|muscu|pilates|entraîn|entrain/]];
+ for(var i=0;i<R.length;i++)if(R[i][1].test(t))return R[i][0];
+ return"gen"}
+var cur,view=0,data;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function build(key,niche){
+ var p=JSON.parse(JSON.stringify(P[key]));p.key=key;
+ if(key==="gen"){var w=niche.trim().split(/\s+/).slice(-1)[0]||"SaaS";p.sub=niche?"Pour : "+niche:"";p.name="Nova"}
+ qv='';cur=p;data={rows:p.tab.r.slice(),pay:p.pay.map(function(a){return a.slice()}),done:{}};view=0;
+ var th=p.th,s=$('app').style;
+ s.setProperty('--a',th.a);s.setProperty('--ad',th.ad);s.setProperty('--bg',th.bg);s.setProperty('--sb',th.sb);s.setProperty('--sbi',th.sbi);s.setProperty('--card',th.card);s.setProperty('--ink',th.ink);s.setProperty('--mut',th.mut);s.setProperty('--line',th.line);s.setProperty('--serif',th.serif);s.setProperty('--sans',th.sans);s.setProperty('--bt',th.bt||'#fff');s.setProperty('--at',th.at||th.a);var A=$('app');A.setAttribute('data-st',th.st||'soft');A.setAttribute('data-sb',th.sbl?'light':'dark');if(th.dk)A.setAttribute('data-dk','1');else A.removeAttribute('data-dk');
+ render()}
+function render(){var p=cur;
+ $('sb').innerHTML='<div class="logo"><i>'+esc(p.name[0])+'</i>'+esc(p.name)+'</div>'+p.nav.map(function(n,i){return'<button class="nv'+(i===view?' on':'')+'" data-v="'+i+'">'+IC[i]+'<span>'+esc(n)+'</span></button>'}).join('')+'<div class="sbf"><div class="av">'+esc(p.name[0])+'</div><div><b>'+esc(p.name)+' Pro</b><small style="opacity:.7">'+esc(p.sub||'Ton espace de travail')+'</small></div></div>';
+ var body=[dash,clients,cards,pays][view]();
+ $('main').innerHTML='<div class="top"><h2>'+esc(p.nav[view])+'</h2><input class="search" id="q" placeholder="Rechercher un client…" value="'+esc(qv)+'" autocomplete="off"><span class="kbd">⌘K</span><button class="bell" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><i></i></button><button class="btn" id="add">+ '+esc(p.add)+'</button><div class="av">'+esc(p.name[0])+'</div></div><div id="nt"><h4>Notifications</h4>'+feed(3)+'</div>'+body;
+ bind();bind2()}
+function chart(c){var W=620,H=210,pad=26,m=Math.max.apply(null,c.d)*1.15,n=c.d.length,xs=[],ys=[];
+ for(var i=0;i<n;i++){xs.push(pad+i*(W-2*pad)/(n-1));ys.push(H-28-(c.d[i]/m)*(H-50))}
+ var d="M"+xs[0]+" "+ys[0];for(i=1;i<n;i++){var cx=(xs[i-1]+xs[i])/2;d+=" C"+cx+" "+ys[i-1]+" "+cx+" "+ys[i]+" "+xs[i]+" "+ys[i]}
+ var area=d+" L"+xs[n-1]+" "+(H-28)+" L"+xs[0]+" "+(H-28)+" Z",g="";
+ for(i=0;i<4;i++){var gy=H-28-i*(H-50)/3;g+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)" stroke-dasharray="3 5"/>'}
+ var dots=xs.map(function(x,i){return'<circle class="dot" data-i="'+i+'" cx="'+x+'" cy="'+ys[i]+'" r="5" fill="var(--card)" stroke="var(--a)" stroke-width="2.500"/><rect class="hit" data-i="'+i+'" x="'+(x-30)+'" y="0" width="60" height="'+H+'" fill="transparent"/><text x="'+x+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="var(--mut)">'+c.l[i]+'</text>'}).join('');
+ return'<div class="chart" id="ch" data-xs="'+xs.join(',')+'" data-ys="'+ys.join(',')+'" data-w="'+W+'"><svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a)" stop-opacity=".3"/><stop offset="1" stop-color="var(--a)" stop-opacity="0"/></linearGradient></defs>'+g+'<path class="ar" d="'+area+'" fill="url(#gr)"/><path class="ln" pathLength="1" d="'+d+'" fill="none" stroke="var(--a)" stroke-width="3" stroke-linecap="round"/>'+dots+'</svg><div class="tip" id="tip"></div></div>'}
+function dash(){var p=cur;
+ var SP=[[4,5,4,6,7,6,9],[3,4,6,5,7,8,9],[5,4,6,7,6,8,10],[9,8,8,6,7,5,4]];
+ var k='<div class="kp">'+p.kpis.map(function(x,i){return'<div class="card rise" style="--i:'+i+'">'+spark(SP[i],x[3])+'<small>'+esc(x[0])+'</small><b data-cu="'+esc(x[1])+'">'+esc(x[1])+'</b><span class="dl'+(x[3]?' dn':'')+'">'+(x[3]?'↘ ':'↗ ')+esc(x[2])+'</span></div>'}).join('')+'</div>';
+ var t=p.today.i.map(function(x,i){return'<div class="td'+(data.done[i]?' done':'')+'" data-t="'+i+'"><div class="ck">✓</div><span>'+esc(x[0])+'</span><small>'+esc(x[1])+'</small></div>'}).join('');
+ return k+'<div class="row2"><div class="card rise" style="--i:4"><h3>'+esc(p.chart.t)+'</h3><div class="sub">'+esc(p.chart.s)+'</div>'+chart(p.chart)+'</div><div class="card rise" style="--i:5"><h3>'+esc(p.today.t)+'</h3><div class="sub">Clique pour cocher</div>'+t+'</div></div>'
+ +'<div class="row3"><div class="card rise" style="--i:6"><h3>'+esc(DN[p.key][0])+'</h3><div class="sub">Répartition du mois</div>'+donut(p.key)+'</div><div class="card rise" style="--i:7"><h3>Activité récente</h3><div class="sub">Ce qui vient de se passer</div>'+feed(4)+'</div></div>'}
+function clients(){var p=cur;
+ var rows=data.rows.filter(function(r){return !qv||r.join(' ').toLowerCase().indexOf(qv.toLowerCase())>-1}).map(function(r){var ok=/jour|Confirm|Nouveau|Livr|Payé|Actif|Termin|En cours|prépar|En vente|Loué|Offre|Examen/.test(r[3]);return'<tr><td><span class="avs">'+esc(r[0][0])+'</span>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><div class="pb"><i style="width:'+r[2]+'%"></i></div></td><td><span class="pill'+(ok?' ok':' wa')+'">'+esc(r[3])+'</span></td></tr>'}).join('');
+ return'<div class="card"><h3>'+esc(p.tab.t)+'</h3><div class="sub">'+data.rows.length+' au total'+(qv?' · filtre : « '+esc(qv)+' »':'')+'</div><table><thead><tr>'+p.tab.c.map(function(c){return'<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'}
+function cards(){var p=cur;
+ return'<div class="cards3">'+p.cards.i.map(function(c){return'<div class="card pc"><span class="tg">'+esc(c[2])+'</span><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div>'}).join('')+'</div><div class="card ai"><div><h3>Assistant IA</h3><div class="sub">Un brouillon en quelques secondes, à ajuster.</div></div><div id="aiout"></div><div><button class="btn" id="aib">✦ '+esc(p.cards.ai)+'</button></div></div>'}
+function pays(){var tot=0;
+ var rows=data.pay.map(function(r,i){var ok=r[2]==="Payé";return'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><span class="pill'+(ok?' ok':' wa')+'">'+esc(r[2])+'</span></td><td style="text-align:right">'+(ok?'':'<button class="btn pay" data-p="'+i+'" style="padding:6px 12px;font-size:.8rem">Marquer payé</button>')+'</td></tr>'}).join('');
+ return'<div class="card"><h3>Paiements</h3><div class="sub">Suivi des encaissements</div><table><thead><tr><th>Désignation</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'}
+
+function bind2(){
+ [].forEach.call(document.querySelectorAll('[data-cu]'),countUp);
+ var q=$('q');if(q){q.oninput=function(){qv=q.value;var pos=q.selectionStart;if(view!==1){view=1}render();var n=$('q');n.focus();n.setSelectionRange(pos,pos)}}
+ var b=$('bell');if(b)b.onclick=function(e){e.stopPropagation();$('nt').classList.toggle('on');var i=b.querySelector('i');if(i)i.style.display='none'};
+}
+document.addEventListener('click',function(){var n=$('nt');if(n)n.classList.remove('on')});
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){var q=$('q');if(q){e.preventDefault();q.focus()}}});
+function bind(){
+ [].forEach.call(document.querySelectorAll('.nv'),function(b){b.onclick=function(){view=+b.dataset.v;render()}});
+ $('add').onclick=function(){$('mt').textContent=cur.add;$('mi').value='';$('mod').classList.add('show');setTimeout(function(){$('mi').focus()},50)};
+ [].forEach.call(document.querySelectorAll('.td'),function(t){t.onclick=function(){var i=t.dataset.t;data.done[i]=!data.done[i];t.classList.toggle('done')}});
+ [].forEach.call(document.querySelectorAll('.pay'),function(b){b.onclick=function(){data.pay[+b.dataset.p][2]="Payé";render();toast("Paiement enregistré ✓")}});
+ var ab=$('aib');if(ab)ab.onclick=function(){var o=$('aiout'),t=cur.cards.txt,i=0;o.textContent='';ab.disabled=true;(function ty(){i+=3;o.textContent=t.slice(0,i);if(i<t.length)setTimeout(ty,18);else{ab.disabled=false;toast('Brouillon généré ✦')}})()};
+ var ch=$('ch');if(ch){var xs=ch.dataset.xs.split(',').map(Number),ys=ch.dataset.ys.split(',').map(Number),W=+ch.dataset.w,tip=$('tip');
+  [].forEach.call(ch.querySelectorAll('.hit'),function(h){h.onmouseenter=function(){var i=+h.dataset.i;tip.textContent=cur.chart.l[i]+" : "+cur.chart.d[i]+cur.chart.u;tip.style.left=(xs[i]/W*100)+'%';tip.style.top=(ys[i]/210*ch.querySelector('svg').getBoundingClientRect().height)+'px';tip.style.opacity=1};h.onmouseleave=function(){tip.style.opacity=0}})}}
+$('mc').onclick=function(){$('mod').classList.remove('show')};
+$('mf').onsubmit=function(e){e.preventDefault();var n=$('mi').value.trim();if(!n)return;data.rows.unshift([n,"Nouveau",0,"Nouveau"]);$('mod').classList.remove('show');view=1;qv='';render();toast(n+' ajouté ✓')};
+
+/* ---------- séquence Forge → app, bibliothèque, offre ---------- */
+var CFG={mail:"vogeljules7@gmail.com",ep:"https://formspree.io/f/xaeoglle",delai:"7 jours",max:5,pay:{"19":"","29":""}};
+var DEF="suivi d'abonnés pour coachs sportifs";
+var QS=new URLSearchParams(location.search);
+var META={idee:"forge",video:QS.get("v")||"direct",source:QS.get("utm_source")||"direct"};
+var steps=document.querySelectorAll('#steps div');
+var busy=false,tok=0,lastNiche=DEF,mem=null;
+var CH=[["Coachs","suivi d'abonnés pour coachs sportifs"],["Restaurants","réservations pour restaurants"],["Profs","planning pour profs particuliers"],["Coiffeurs","rendez-vous pour salons de coiffure"],["Photographes","séances et galeries pour photographes"],["Fleuristes","commandes pour fleuristes"],["Artisans","devis et chantiers pour artisans"],["Auto-écoles","planning pour auto-écoles"],["Toiletteurs","rendez-vous pour toiletteurs canins"],["Immobilier","suivi de biens pour agents immobiliers"],["Boulangeries","précommandes pour boulangeries"],["Bien-être","réservations pour spas et massages"],["Mariages","organisation de mariages"],["Tatoueurs","rendez-vous pour tatoueurs"]];
+
+function ft(m){var t=$('ft');t.textContent=m;t.classList.add('on');clearTimeout(ft.h);ft.h=setTimeout(function(){t.classList.remove('on')},2200)}
+
+/* --- stockage de la bibliothèque (navigateur) --- */
+function load(){try{var v=JSON.parse(localStorage.getItem('forge_lib')||'[]');return Array.isArray(v)?v.filter(function(x){return x&&P[x.k]&&typeof x.nich==='string'}):[]}catch(e){return mem||[]}}
+var lib=load();
+function save(){try{localStorage.setItem('forge_lib',JSON.stringify(lib))}catch(e){mem=lib.slice()}}
+function find(n){n=n.toLowerCase();for(var i=0;i<lib.length;i++)if(lib[i].nich.toLowerCase()===n)return lib[i];return null}
+function count(){$('nc').textContent=lib.length;$('dn').textContent=lib.length}
+function addLib(k,n){if(find(n))return;lib.push({id:Date.now().toString(36)+lib.length,k:k,nich:n,t:Date.now()});save();count()}
+
+/* --- affichage app / menu --- */
+function showApp(){var a=$('app');a.style.display='block';void a.offsetWidth;a.classList.add('show');$('dock').style.display='flex'}
+function hideApp(){var a=$('app');a.classList.remove('show');$('dock').style.display='none';setTimeout(function(){if(!a.classList.contains('show'))a.style.display='none'},700)}
+function resetGen(){$('niche').style.display='block';$('lbl').textContent='Décris ta niche';$('bar').style.display='flex';$('steps').style.display='none';$('pg').style.display='none';[].forEach.call(steps,function(d){d.classList.remove('on')})}
+function closeLib(){$('lib').style.display='none'}
+function closeOm(){$('om').style.display='none'}
+function goMenu(){tok++;busy=false;closeLib();closeOm();$('xm').style.display='none';$('mod').classList.remove('show');hideApp();resetGen();$('forge').scrollTo({top:0,behavior:'instant'})}
+function openSaaS(x){lastNiche=x.nich;build(x.k,x.nich);closeLib();showApp()}
+
+/* --- génération --- */
+function start(){if(busy)return;
+ var niche=$('niche').value.trim()||DEF,ex=find(niche);
+ if(ex){openSaaS(ex);return}
+ if(lib.length>=CFG.max){openOffer('Tu as '+CFG.max+' SaaS',"La formule Départ est limitée à "+CFG.max+" SaaS en même temps. Passe à l'Illimité pour en créer autant que tu veux.");return}
+ busy=true;var my=++tok;
+ $('niche').style.display='none';$('lbl').textContent='Génération pour : '+niche;$('bar').style.display='none';$('steps').style.display='block';$('pg').style.display='block';
+ var p=$('pg').firstElementChild;p.style.transition='none';p.style.width='0';void p.offsetWidth;p.style.transition='width 4s linear';p.style.width='100%';
+ [].forEach.call(steps,function(d,k){setTimeout(function(){if(my===tok)d.classList.add('on')},400+k*950)});
+ setTimeout(function(){if(my!==tok)return;var k=pick(niche);lastNiche=niche;build(k,niche);addLib(k,niche);busy=false;showApp();setTimeout(function(){if(my===tok)resetGen()},900)},4600)}
+
+/* --- bibliothèque --- */
+function fmt(t){try{return new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}catch(e){return''}}
+function shareUrl(x){return location.href.split('?')[0].split('#')[0]+'?s='+encodeURIComponent(x.k)+'&n='+encodeURIComponent(x.nich)}
+function fb(t){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');document.body.removeChild(a);return ok}catch(e){return false}}
+function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).then(function(){return true},function(){return fb(t)})}return Promise.resolve(fb(t))}
+function libR(){var g=$('lgrid');$('lsub').textContent=lib.length+' / '+CFG.max+' SaaS · formule Départ · illimité avec l\'abonnement';
+ if(!lib.length){g.innerHTML='<div class="le">Ta bibliothèque est vide. Génère ton premier SaaS depuis le menu.<br><button class="ess" id="lnew">Générer un SaaS</button></div>';$('lnew').onclick=function(){goMenu();$('niche').focus()};return}
+ g.innerHTML=lib.map(function(x,i){var p=P[x.k];return'<div class="lc"><div class="lt" style="background:'+p.th.a+';color:'+(p.th.bt||'#fff')+'">'+esc(p.name.charAt(0))+'</div><div class="lbd"><b>'+esc(p.name)+'</b><span>'+esc(x.nich)+'</span><small>Créé le '+fmt(x.t)+'</small></div><div class="la"><button data-a="open" data-i="'+i+'">Ouvrir</button><button data-a="link" data-i="'+i+'">Copier le lien</button><button data-a="zip" data-i="'+i+'">Code</button><button data-a="del" data-i="'+i+'">Supprimer</button></div></div>'}).join('')}
+function openLib(){libR();$('lib').style.display='block'}
+$('lgrid').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var x=lib[+b.dataset.i];if(!x)return;var a=b.dataset.a;
+ if(a==='open')openSaaS(x);
+ else if(a==='link')copy(shareUrl(x)).then(function(ok){ft(ok?'Lien copié ✓':'Copie impossible : sélectionne le lien dans la barre d\'adresse')});
+ else if(a==='zip')openZip(x.k);
+ else if(a==='del'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Confirmer ?';setTimeout(function(){if(b.isConnected){b.classList.remove('sure');b.textContent='Supprimer'}},3000);return}
+  lib.splice(+b.dataset.i,1);save();count();libR();ft('SaaS supprimé')}});
+$('nlib').onclick=openLib;$('dLib').onclick=openLib;$('lclose').onclick=closeLib;$('lmenu').onclick=goMenu;
+
+/* --- export (aperçu du moment « aha ») --- */
+function openZip(k){var nm=(P[k]?P[k].name:'mon-saas').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')+'.zip';$('xn').textContent=nm;$('xb').style.width='0';$('xm').style.display='flex';setTimeout(function(){$('xb').style.width='100%'},60)}
+$('dEx').onclick=function(){openZip(cur?cur.key:'gen')};
+$('xx').onclick=function(){$('xm').style.display='none'};
+$('xg').onclick=function(){$('xm').style.display='none';openOffer('Reçois le code de ton SaaS','Choisis ta formule et paie en ligne : le code et le guide te sont livrés.')};
+
+/* --- offre et paiement (Stripe) --- */
+function openOffer(t,p){$('o1t').textContent=t||'Deux formules. Sans engagement.';$('o1p').textContent=p||'Ton SaaS prêt à lancer pour ta niche. Tu paies en ligne, en toute sécurité.';$('om').style.display='block';$('om').scrollTop=0}
+function buy(p){var u=CFG.pay[p];if(!u){ft('Paiement bientôt disponible');return}
+ var v=(META.video||'direct').replace(/[^a-zA-Z0-9_-]/g,'');window.location.href=u+(u.indexOf('?')>-1?'&':'?')+'client_reference_id='+encodeURIComponent('v'+v)}
+[].forEach.call(document.querySelectorAll('.tp'),function(b){b.onclick=function(){buy(b.dataset.p)}});
+$('ess').onclick=function(){openOffer()};$('dBuy').onclick=function(){openOffer()};
+$('ox').onclick=closeOm;$('olg').onclick=goMenu;
+/* --- navigation --- */
+$('lg').onclick=goMenu;$('lg').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();goMenu()}};
+$('dMenu').onclick=goMenu;
+[].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.onclick=function(){var t=$(a.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if($('om').style.display==='block')closeOm();else if($('xm').style.display==='flex')$('xm').style.display='none';else if($('lib').style.display==='block')closeLib()});
+$('gen').onclick=start;
+$('niche').addEventListener('keydown',function(e){if(e.key==='Enter')start()});
+
+/* --- puces et exemples --- */
+var chW=$('chips'),more=false;
+function chips(){chW.innerHTML=CH.map(function(c,i){return'<button class="chip'+(i>3&&!more?' hid':'')+'" data-n="'+esc(c[1])+'">'+esc(c[0])+'</button>'}).join('')+'<button class="chip" id="mo">'+(more?'Moins −':'Plus +')+'</button>';
+ [].forEach.call(chW.querySelectorAll('.chip[data-n]'),function(c){c.onclick=function(){$('niche').value=c.dataset.n;$('niche').focus()}});$('mo').onclick=function(){more=!more;chips()}}
+chips();
+$('exg').innerHTML=CH.map(function(c){var p=P[pick(c[1])];return'<button class="et" data-n="'+esc(c[1])+'"><i style="background:'+p.th.a+'"></i><b>'+esc(c[0])+'</b><span>Aperçu : '+esc(p.name)+'</span></button>'}).join('');
+$('exg').addEventListener('click',function(e){var b=e.target.closest('.et');if(!b)return;$('niche').value=b.dataset.n;$('forge').scrollTo({top:0,behavior:'smooth'});setTimeout(start,450)});
+[].forEach.call(document.querySelectorAll('.dlai'),function(s){s.textContent=CFG.delai});
+$('fmail').href='mailto:'+CFG.mail;
+count();
+
+/* --- ouverture directe : lien partagé (?s=clé&n=niche) ou test (?demo=clé&view=n) --- */
+(function(){var s=QS.get('s'),d=QS.get('demo'),k=(s&&P[s])?s:((d&&P[d])?d:null);if(!k)return;
+ lastNiche=QS.get('n')||'';build(k,lastNiche);if(d&&QS.get('view')){view=+QS.get('view');render()}
+ var a=$('app');a.style.transition='none';showApp();setTimeout(function(){a.style.transition=''},80);if(QS.get('modal'))$('add').click()})();
+</script></body></html>

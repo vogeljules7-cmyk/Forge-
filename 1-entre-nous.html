@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entre Nous — le jeu pour couples et soirées</title>
+<meta name="description" content="Questions, défis et gages sur un seul téléphone. 2 à 8 joueurs. On ouvre, on joue, c'est tout.">
+<style>
+:root{--bg:#1a0f1f;--fg:#fff4f8;--ac:#ff5c8a;--acfg:#1a0f1f;--card:#2a1a31}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:28px 20px 40px}
+.brand{font-weight:800;font-size:1.1rem;margin:0 0 22px}
+.eyebrow{color:var(--ac);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;margin:0 0 10px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+h2{font-size:1.25rem;margin:0 0 8px}
+.sub{opacity:.85;margin:0 0 20px}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:0 0 22px}
+.card small{opacity:.6;display:block;margin-top:8px}
+.card p{margin:0 0 8px}
+.card ul{margin:0;padding-left:20px}
+input[type=email]{width:100%;padding:14px;border-radius:12px;border:2px solid transparent;font-size:1rem}
+input[type=email]:focus{outline:none;border-color:var(--ac)}
+button{font:inherit;cursor:pointer}
+button.cta,button.opt{width:100%;padding:15px;border:0;border-radius:12px;background:var(--ac);color:var(--acfg);font-weight:700;font-size:1.05rem;margin-top:10px}
+button.opt{background:var(--card);color:var(--fg);border:2px solid var(--ac);font-weight:600}
+button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.9rem}
+.legal,.err{font-size:.8rem;opacity:.65;margin:10px 0 0}
+.err{color:#ff6b6b;opacity:1}
+ul.feat{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+ul.feat li{background:var(--card);border-radius:14px;padding:14px 16px}
+ul.feat b{display:block}
+ul.feat span{opacity:.8;font-size:.95rem}
+footer{margin-top:30px;font-size:.78rem;opacity:.55}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">Entre Nous</p>
+<p class="eyebrow">Jeu en français · bientôt disponible</p>
+<h1>Le jeu qui fait parler les couples (et réveille les soirées)</h1>
+<p class="sub">Questions, défis et gages sur un seul téléphone. 2 à 8 joueurs. On ouvre, on joue, c'est tout.</p>
+<div class="card"><p><b>Mode Couple</b></p><p>« Quelle petite habitude de l'autre te fait craquer en secret ? »</p><p><b>Mode Soirée</b></p><p>« Imite quelqu'un du groupe : les autres devinent qui. »</p><small>Exemples du jeu</small></div>
+
+<form id="f" novalidate>
+<label for="email" class="eyebrow" style="display:block">Sois prévenu(e) au lancement</label>
+<input id="email" type="email" required placeholder="ton@email.fr" autocomplete="email" inputmode="email">
+
+<button class="cta" id="btn" type="submit">Me prévenir</button>
+<p class="err" id="err" hidden>Oups, ça n'a pas marché. Réessaie dans un instant.</p>
+<p class="legal">Ton email sert uniquement à te prévenir du lancement. Aucun spam, désinscription sur simple demande à vogeljules7@gmail.com.</p>
+</form>
+
+<section id="step2" hidden>
+<h2>C'est noté, tu es sur la liste ✅</h2>
+<p>Dernière question (5 secondes) : tu paierais pour le jeu complet ?</p>
+<button class="opt" data-a="oui_abo">Oui, environ 3 € / mois</button><button class="opt" data-a="oui_unique">Oui, environ 20 € une fois</button><button class="opt" data-a="non">Non, seulement gratuit</button>
+</section>
+
+<section id="done" hidden>
+<h2>Merci, c'est tout bon 🙌</h2>
+<p>On te prévient dès que c'est prêt.</p>
+</section>
+
+<ul class="feat"><li><b>💞 Mode Couple</b><span>Des questions qui rapprochent, pas des questions bateau.</span></li><li><b>🎉 Mode Soirée</b><span>Défis et gages pour relancer l'ambiance en 10 secondes.</span></li><li><b>📱 Un seul téléphone</b><span>Pas de compte, pas de cartes à acheter, ça marche tout de suite.</span></li></ul>
+<footer><a href="mentions-legales.html" style="color:inherit">Mentions légales</a></footer>
+</main>
+
+<script>
+// 1) Crée un formulaire sur formspree.io (gratuit) et colle son URL ici.
+var ENDPOINT = "https://formspree.io/f/xaeoglle";
+var IDEE = "entre-nous";
+var q = new URLSearchParams(location.search);
+var META = {idee: IDEE, video: q.get("v") || "direct", source: q.get("utm_source") || "direct"};
+var DEMO = ENDPOINT.indexOf("REMPLACER") !== -1;
+var $ = function(id){return document.getElementById(id)};
+var emailSaved = "";
+
+function send(d){
+  var body = Object.assign({}, META, d);
+  if (DEMO) { console.warn("MODE DÉMO : rien n'est envoyé", body); return Promise.resolve(true); }
+  return fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(body)})
+    .then(function(r){return r.ok}).catch(function(){return false});
+}
+
+$("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  var em = $("email");
+  if (!em.checkValidity()) { em.reportValidity(); return; }
+  var age = $("age");
+  if (age && !age.checked) { age.reportValidity(); return; }
+  $("btn").disabled = true; $("err").hidden = true;
+  emailSaved = em.value.trim();
+  send({type:"inscription", email: emailSaved}).then(function(ok){
+    if (ok) { $("f").hidden = true; $("step2").hidden = false; }
+    else { $("err").hidden = false; $("btn").disabled = false; }
+  });
+});
+
+document.querySelectorAll("button.opt").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("button.opt").forEach(function(x){x.disabled = true});
+    send({type:"prix", email: emailSaved, reponse: b.dataset.a}).then(function(){
+      $("step2").hidden = true; $("done").hidden = false;
+    });
+  });
+});
+</script>
+</body>
+</html>
