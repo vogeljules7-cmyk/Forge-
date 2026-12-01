@@ -55,7 +55,7 @@ button,input{font:inherit;color:inherit}
 .av{width:38px;height:38px;border-radius:50%;background:var(--ad);color:var(--a);display:grid;place-items:center;font-weight:700}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.kp .card small{color:var(--mut);font-size:.82rem}
+.kp .card small{color:var(--mut);font-size:.82rem;display:block;padding-right:62px;line-height:1.25}@media(min-width:700px){.kp .card small{min-height:2.5em}}
 .kp .card b{display:block;font:500 2.2rem var(--serif);margin:4px 0 2px;letter-spacing:-.02em}
 .dl{font-size:.8rem;color:#2f8f5b;font-weight:600}.dl.dn{color:#c2492d}
 .row2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}
@@ -255,6 +255,129 @@ summary{cursor:pointer;font-weight:600}details p{color:#9a9792;margin-top:10px;f
 #om .plg{max-width:none}#om .note{margin-top:22px}
 #xm{z-index:85}
 @media(max-width:820px){#om .why{grid-template-columns:1fr}}
+
+/* ===== v9 : niches riches, transitions, édition ===== */
+#app{--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.main{background:var(--deco,none) no-repeat right -70px bottom -70px/400px,radial-gradient(900px 380px at 88% -8%,color-mix(in srgb,var(--a) 13%,transparent),transparent 70%),var(--bg);background-attachment:fixed,scroll,scroll}
+#app[data-st=glass] .main{background:var(--deco,none) no-repeat right -70px bottom -70px/400px,radial-gradient(720px 380px at 92% -6%,color-mix(in srgb,var(--a) 24%,transparent),transparent 70%),radial-gradient(620px 420px at 0% 100%,color-mix(in srgb,var(--a) 13%,transparent),transparent 70%),var(--bg);background-attachment:fixed,scroll,scroll,scroll}
+.logo i svg{width:20px;height:20px;display:block}
+.lt svg{width:58%;height:58%}
+.rise{animation-fill-mode:backwards}
+.vw.go{animation:vin .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes vin{from{opacity:0;transform:translateX(var(--dx,24px))}}
+.sw{animation:hin .45s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes hin{from{opacity:0;transform:translateY(-8px)}}
+.vw.na .rise,.vw.na .ln,.vw.na .ar{animation:none!important}
+.vw.na .ln{stroke-dashoffset:0}.vw.na .ar{opacity:1}
+.bump b{animation:bmp .6s}
+@keyframes bmp{30%{transform:scale(1.07);color:var(--a)}}
+.nv{transition:background .2s,opacity .2s,transform .2s}.nv:active{transform:scale(.97)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ib{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font:600 .78rem var(--sans);transition:all .15s}
+.ib:hover{color:var(--ink);border-color:var(--a)}
+.ib svg{width:15px;height:15px}
+.ib.sure,.ib.sure:hover{background:#c2492d;border-color:#c2492d;color:#fff;font-size:.72rem}
+.ib.txt{white-space:nowrap;display:inline-flex;align-items:center}
+.ac{text-align:right;white-space:nowrap}.ac .ib,.ac .btn{margin-left:6px;vertical-align:middle}
+.pill.st{border:0;cursor:pointer;font-family:inherit;transition:transform .15s,filter .15s}.pill.st:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.pb[data-pb]{cursor:pointer}.pb[data-pb]:hover{outline:2px solid color-mix(in srgb,var(--a) 40%,transparent);outline-offset:2px}
+.pb i{transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.tw{overflow-x:auto}.tw table{min-width:520px}
+.td .ib.x{border:0;min-width:24px;height:24px;font-size:1.1rem;padding:0;opacity:0;margin-left:8px}.td:hover .ib.x{opacity:1}
+@media(hover:none){.td .ib.x{opacity:.6}.pc .pe{opacity:.5!important}}
+.tadd{display:flex;gap:8px;margin-top:12px}
+.tadd input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);outline:none;font-size:.9rem;font-family:inherit}
+.tadd input:focus{border-style:solid;border-color:var(--a)}
+.emp{text-align:center;color:var(--mut);padding:28px 10px}
+.pc .pe{position:absolute;right:16px;top:16px;color:var(--mut);opacity:0;transition:opacity .15s}.pc:hover .pe{opacity:1}
+.newc{display:grid;place-items:center;min-height:130px;border:1.5px dashed var(--line)!important;background:transparent!important;box-shadow:none!important;color:var(--mut);cursor:pointer;font:600 .95rem var(--sans)}
+.newc:hover{color:var(--a);border-color:var(--a)!important}
+.foot{margin-top:28px;color:var(--mut);font-size:.8rem;text-align:center}
+.foot .lnk{background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;text-decoration:underline;opacity:.8}.foot .lnk.sure{color:#c2492d;opacity:1}
+.mod form{max-height:90vh;overflow:auto}
+.mfl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mfl label{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font-size:.76rem;color:var(--mut);font-weight:600}.mfl label.half{grid-column:auto}
+.mfl input[type=text],.mfl input[type=number],.mfl select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);outline:none;font:400 .95rem var(--sans);width:100%}
+.mfl input:focus,.mfl select:focus{border-color:var(--a)}
+.rg{display:flex;align-items:center;gap:12px}.rg input{flex:1;padding:0;accent-color:var(--a)}.rg output{min-width:44px;text-align:right;color:var(--ink);font-size:.9rem}
+.mod .gh.dl2{color:#c2492d;font-weight:600}.mod .gh.dl2.sure{background:#c2492d;color:#fff;border-radius:8px;padding:6px 12px}
+.plate{display:inline-block;margin-left:6px;background:#f2f1ea;color:#121212;border:1px solid #121212;border-radius:4px;padding:0 7px 0 20px;font:700 .72rem var(--mono);letter-spacing:.07em;position:relative;white-space:nowrap;vertical-align:middle}
+.plate::before{content:"F";position:absolute;left:0;top:0;bottom:0;width:15px;background:#1d4fd8;color:#fff;font-size:.5rem;display:grid;place-items:center;border-radius:3px 0 0 3px}
+/* style « atelier » (mécaniciens) */
+#app[data-st=tech] .main{background:var(--deco,none) no-repeat right -70px bottom -70px/400px,repeating-linear-gradient(0deg,color-mix(in srgb,var(--line) 55%,transparent) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--line) 55%,transparent) 0 1px,transparent 1px 44px),radial-gradient(900px 380px at 88% -8%,color-mix(in srgb,var(--a) 14%,transparent),transparent 70%),var(--bg);background-attachment:fixed,scroll,scroll,scroll,scroll}
+#app[data-st=tech] .card,#app[data-st=tech] .mod form{border-radius:6px;border:1px solid var(--line);box-shadow:none;background:linear-gradient(var(--a),var(--a)) left top/18px 2px no-repeat,linear-gradient(var(--a),var(--a)) left top/2px 18px no-repeat,linear-gradient(var(--a),var(--a)) right bottom/18px 2px no-repeat,linear-gradient(var(--a),var(--a)) right bottom/2px 18px no-repeat,var(--card)}
+#app[data-st=tech] .card:hover{border-color:color-mix(in srgb,var(--a) 55%,var(--line))}
+#app[data-st=tech] .kp .card::after{display:none}
+#app[data-st=tech] .kp .card b{font-weight:600;font-size:2rem;letter-spacing:-.04em}
+#app[data-st=tech] .top h2{font:700 1.05rem var(--mono);text-transform:uppercase;letter-spacing:.16em}
+#app[data-st=tech] .top h2::before{content:"// ";color:var(--a)}
+#app[data-st=tech] .btn{border-radius:4px;box-shadow:none;text-transform:uppercase;letter-spacing:.07em;font-size:.76rem;font-weight:800}
+#app[data-st=tech] .search,#app[data-st=tech] .bell,#app[data-st=tech] .mod input,#app[data-st=tech] .mod select,#app[data-st=tech] .ib,#app[data-st=tech] .tadd input{border-radius:4px}
+#app[data-st=tech] .pill,#app[data-st=tech] .dl,#app[data-st=tech] .ck,#app[data-st=tech] .nv,#app[data-st=tech] .logo i,#app[data-st=tech] .av,#app[data-st=tech] .avs,#app[data-st=tech] .pc .tg{border-radius:3px}
+#app[data-st=tech] .pill{text-transform:uppercase;letter-spacing:.07em;font:700 .66rem var(--mono)}
+#app[data-st=tech] .pb,#app[data-st=tech] .pb i{border-radius:0}
+#app[data-st=tech] .pb{background:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 9px)}
+#app[data-st=tech] .pb i{background:repeating-linear-gradient(90deg,var(--a) 0 7px,transparent 7px 9px)}
+#app[data-st=tech] th{font-family:var(--mono);letter-spacing:.1em}
+#app[data-st=tech] .nv{font-size:.9rem;letter-spacing:.02em}
+#app[data-st=tech] .nv.on::before{border-radius:0;width:3px}
+#app[data-st=tech] .pc::before{height:3px;background:var(--a)}
+#app[data-st=tech] .pc h3{font-size:1.05rem}
+#app[data-st=tech] .logo{font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase}
+#app[data-st=tech] .tp-x{display:none}
+
+@media(max-width:820px){
+ .top{gap:10px}.top h2{white-space:nowrap}.top .av,.kbd{display:none}.top #add{flex:none;max-width:150px;padding:9px 12px;font-size:.74rem;line-height:1.2}
+ #app[data-st=tech] .top h2{font-size:.82rem;letter-spacing:.1em}
+ .tw table{min-width:0}.tw thead{display:none}
+ .tw tbody tr{display:grid;grid-template-columns:1fr auto;gap:8px 10px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
+ .tw tbody tr:first-child{border-top:0}
+ .tw td{display:block;border:0;padding:0}
+ .rc td:nth-child(1){grid-area:1/1}.rc td:nth-child(4){grid-area:1/2;text-align:right}.rc td:nth-child(2){grid-area:2/1;color:var(--mut);font-size:.88rem}.rc td:nth-child(5){grid-area:2/2}.rc td:nth-child(3){grid-area:3/1/4/3}.rc .pb{width:100%}
+ .rp td:nth-child(1){grid-area:1/1}.rp td:nth-child(2){grid-area:1/2;font-weight:700;text-align:right}.rp td:nth-child(3){grid-area:2/1}.rp td:nth-child(4){grid-area:2/2}
+ .hd{flex-wrap:wrap}
+}
+
+/* ===== v10 : kanban + badge IA ===== */
+.aib{display:block;margin-top:5px;color:var(--a);opacity:.95;font-weight:600;font-size:.74rem}
+.kb{display:grid;grid-template-columns:repeat(var(--n,3),minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:4px}
+.bc{background:color-mix(in srgb,var(--line) 38%,transparent);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bc h4{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;padding:2px 2px 0}
+.bc h4 i{font-style:normal;color:var(--mut);font-weight:700}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:7px;transition:transform .2s,border-color .2s;animation:up .45s cubic-bezier(.2,.7,.2,1) backwards}
+.bk:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--a) 45%,var(--line))}
+.bk b{font-size:.95rem}.bk span{color:var(--mut);font-size:.84rem}
+.bka{display:flex;gap:6px;align-items:center;margin-top:2px}.bka .txt{margin-right:auto}
+.bke{color:var(--mut);text-align:center;padding:14px 0;opacity:.6}
+.vw.na .bk{animation:none}
+#app[data-st=sharp] .bk{border-radius:3px;border:1.5px solid var(--ink)}#app[data-st=sharp] .bc{border-radius:4px}
+#app[data-st=pill] .bk,#app[data-st=pill] .bc{border-radius:20px}
+#app[data-st=tech] .bk,#app[data-st=tech] .bc{border-radius:4px}#app[data-st=tech] .bk{border-left:3px solid var(--a)}
+#app[data-st=glass] .bk{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-color:rgba(255,255,255,.1)}
+@media(max-width:820px){.kb{grid-template-columns:1fr}}
+
+/* ===== v11 : styles éditorial et affiche ===== */
+#app[data-st=edit] .card,#app[data-st=edit] .mod form,#app[data-st=edit] .bk{border-radius:2px;box-shadow:none;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+#app[data-st=edit] .card:hover,#app[data-st=edit] .kp .card:hover{transform:none;border-color:var(--ink)}
+#app[data-st=edit] .kp .card::after{display:none}
+#app[data-st=edit] .kp .card b{font-weight:400;font-size:2.7rem;letter-spacing:-.03em}
+#app[data-st=edit] .top h2{font-style:italic;font-weight:500;font-size:2.1rem}
+#app[data-st=edit] th{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:.88rem}
+#app[data-st=edit] .btn{border-radius:2px;box-shadow:none;font-weight:600;letter-spacing:.04em}
+#app[data-st=edit] .pill,#app[data-st=edit] .dl,#app[data-st=edit] .ck,#app[data-st=edit] .nv,#app[data-st=edit] .logo i,#app[data-st=edit] .av,#app[data-st=edit] .avs,#app[data-st=edit] .pc .tg,#app[data-st=edit] .search,#app[data-st=edit] .bell,#app[data-st=edit] .ib,#app[data-st=edit] .mod input,#app[data-st=edit] .mod select,#app[data-st=edit] .tadd input{border-radius:2px}
+#app[data-st=edit] .pb,#app[data-st=edit] .pb i{border-radius:0;height:5px}
+#app[data-st=edit] .pc::before{height:1px;background:var(--a)}
+#app[data-st=edit] .nv.on::before{width:2px;border-radius:0}
+#app[data-st=edit] .bc{border-radius:2px;background:transparent;border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+#app[data-st=bold] .card,#app[data-st=bold] .mod form{border-radius:10px;border:1px solid var(--line);border-left:5px solid var(--a);box-shadow:0 10px 22px -16px rgba(0,0,0,.4)}
+#app[data-st=bold] .kp .card::after{display:none}
+#app[data-st=bold] .kp .card b{color:var(--a);font-family:var(--sans);font-weight:800;font-size:2.3rem;letter-spacing:-.04em}
+#app[data-st=bold] .btn{border-radius:10px;font-weight:800;box-shadow:0 4px 0 color-mix(in srgb,var(--a) 62%,#000)}
+#app[data-st=bold] .btn:active{transform:translateY(3px);box-shadow:none}
+#app[data-st=bold] .top h2{font-family:var(--sans);font-weight:800;letter-spacing:-.03em}
+#app[data-st=bold] .pill{border-radius:8px;font-weight:700}
+#app[data-st=bold] .pc::before{height:5px;background:var(--a)}
+#app[data-st=bold] .bk{border-left:4px solid var(--a)}
 </style></head><body>
 
 <div id="forge">
@@ -305,8 +428,9 @@ summary{cursor:pointer;font-weight:600}details p{color:#9a9792;margin-top:10px;f
 
  <section class="sec" id="faq">
   <h2>Questions fréquentes</h2><p class="lead"></p>
-  <details><summary>Forge génère le SaaS en direct ?</summary><p>L'aperçu est une démonstration. Ton vrai SaaS est préparé avec l'IA, vérifié à la main, puis livré sous <span class="dlai"></span>.</p></details>
-  <details><summary>Qu'est-ce que je reçois exactement ?</summary><p>Le code de ton application (pages, tableau de bord, interface clients) adaptée à ta niche, et un guide pour la mettre en ligne.</p></details>
+  <details><summary>Forge génère le SaaS en direct ?</summary><p>L'aperçu s'adapte à ta niche (vocabulaire, couleurs, pages), mais c'est une démonstration, pas le produit final : ton vrai SaaS est préparé avec l'IA, vérifié à la main, puis livré sous <span class="dlai"></span>.</p></details>
+  <details><summary>Qu'est-ce que je reçois exactement ?</summary><p>Le code de ton application (pages, tableau de bord, interface clients) adaptée à ta niche, avec des données d'exemple à remplacer par les tiennes, et un guide pour la mettre en ligne.</p></details>
+  <details><summary>L'aperçu est-il vraiment modifiable ?</summary><p>Oui : dans l'aperçu, tu peux ajouter, modifier et supprimer des lignes, et les chiffres se mettent à jour. C'est pour que tu testes l'idée ; tes changements restent dans ton navigateur. Le SaaS que tu reçois a le code complet, avec des données d'exemple à remplacer par les tiennes.</p></details>
   <details><summary>Je dois savoir coder ?</summary><p>Non pour la mise en ligne : le guide te mène étape par étape. Pour modifier le code en profondeur, un peu de technique aide.</p></details>
   <details><summary>Est-ce que je vais gagner de l'argent ?</summary><p>Forge te donne l'outil, pas les clients. Aucun revenu n'est garanti : trouver tes clients reste ton travail.</p></details>
   <details><summary>Et si je change d'avis ?</summary><p>Les conditions de rétractation et de résiliation sont dans les <a href="cgv.html">CGV</a>.</p></details>
@@ -316,7 +440,7 @@ summary{cursor:pointer;font-weight:600}details p{color:#9a9792;margin-top:10px;f
 </div>
 
 <div id="app"><div class="layout"><aside class="sb" id="sb"></aside><div class="main" id="main"></div></div>
- <div id="toast"></div><div class="mod" id="mod"><form id="mf"><h3 id="mt"></h3><input id="mi" placeholder="Nom" required><div class="r"><button type="button" class="gh" id="mc">Annuler</button><button class="btn">Ajouter</button></div></form></div>
+ <div id="toast"></div><div class="mod" id="mod"><form id="mf"><h3 id="mt"></h3><div class="mfl" id="mfl"></div><div class="r"><button type="button" class="gh dl2" id="mdel" style="display:none;margin-right:auto">Supprimer</button><button type="button" class="gh" id="mc">Annuler</button><button class="btn">Enregistrer</button></div></form></div>
 </div>
 <div id="lib"><div class="lh"><div><h2>Ma bibliothèque</h2><p id="lsub"></p></div><div class="lb"><button class="ghb" id="lmenu">← Menu</button><button class="ghb" id="lclose">Fermer</button></div></div><div id="lgrid"></div></div>
 <div id="dock"><button id="dMenu">← Menu</button><button id="dLib"><span class="dlg">Bibliothèque</span><span class="dsm">Biblio</span><span class="cnt" id="dn">0</span></button><button id="dEx">⬇ Code</button><button class="pri" id="dBuy">Je veux le mien</button></div>
@@ -358,7 +482,7 @@ x.fillStyle='rgba(255,138,61,'+(.3+.7*p[2]*k)+')';x.fillRect(cx+X*s*.62,cy+yy*s*
 requestAnimationFrame(f)}requestAnimationFrame(f)})();
 
 /* ---------- les SaaS que Forge « génère » ---------- */
-var SANS='Inter,"Segoe UI",system-ui,sans-serif',SERIF='"Iowan Old Style","Palatino Linotype",Georgia,serif';
+var MONO='ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace',SANS='Inter,"Segoe UI",system-ui,sans-serif',SERIF='"Iowan Old Style","Palatino Linotype",Georgia,serif';
 var P={
 coach:{name:"Cadence",sub:"Pour les coachs sportifs",th:{a:"#c2552d",ad:"#f3e0cf",bg:"#f6f1e9",sb:"#2b2118",sbi:"#f6f1e9",card:"#fffaf3",ink:"#2b2118",mut:"#7a6b5d",line:"#e6dccd",serif:SERIF,sans:SANS},
  nav:["Tableau de bord","Clients","Programmes","Paiements"],add:"Ajouter un client",who:"Clients",
@@ -408,7 +532,7 @@ fleur:{name:"Pétale",sub:"Pour les fleuristes",th:{a:"#d6537f",ad:"#fbe3ec",bg:
  tab:{t:"Mes commandes",c:["Client","Commande","Acompte","Statut"],r:[["Léa","Bouquet rond · 35 €",100,"Confirmée"],["Weber","Décoration mariage",50,"Confirmée"],["Hôtel du Lac","Abonnement hebdo",100,"Actif"],["Tom","Plante verte",0,"En attente"],["Inès","Bouquet de saison",100,"Confirmée"]]},
  cards:{t:"Mes bouquets",i:[["Bouquet de saison","Fleurs fraîches du jour, au choix du fleuriste.","35 €"],["Roses rouges","Douze roses, papier kraft.","42 €"],["Abonnement","Un bouquet par semaine, livré.","29 €/sem."]],ai:"Écrire une carte message avec l'IA",txt:"Carte · Anniversaire\n\nPour Léa,\nQue cette journée soit aussi lumineuse que ce bouquet.\nDe tout cœur, joyeux anniversaire !\n\nVariante courte : « Joyeux anniversaire, avec toute mon affection. »"},
  pay:[["Léa · bouquet","35 €","Payé"],["Weber · décoration","600 €","Payé"],["Hôtel du Lac · abonnement","116 €","En attente"],["Tom · plante","24 €","En attente"]]},
-artisan:{name:"Chantier",sub:"Pour les artisans du bâtiment",th:{a:"#f28c28",ad:"#fde9d2",bg:"#eff3f8",sb:"#0e2a47",sbi:"#eaf1fa",card:"#ffffff",ink:"#0e2a47",mut:"#5f7288",line:"#d8e1ec",serif:SANS,sans:SANS,st:"sharp",bt:"#0e2a47",at:"#b35f0a"},
+artisan:{list:"board",name:"Chantier",sub:"Pour les artisans du bâtiment",th:{a:"#f28c28",ad:"#fde9d2",bg:"#eff3f8",sb:"#0e2a47",sbi:"#eaf1fa",card:"#ffffff",ink:"#0e2a47",mut:"#5f7288",line:"#d8e1ec",serif:SANS,sans:SANS,st:"sharp",bt:"#0e2a47",at:"#b35f0a"},
  nav:["Tableau de bord","Chantiers","Devis","Paiements"],add:"Ajouter un chantier",
  kpis:[["Chantiers en cours","5","+1"],["Devis envoyés","12","+4"],["Encaissé ce mois","6 840 €","+11 %"],["Factures en retard","2","-1",1]],
  chart:{t:"Chiffre d'affaires",s:"Ces 5 derniers mois",d:[3200,4100,3800,5600,6840],l:["Juil","Août","Sept","Oct","Nov"],u:" €"},
@@ -432,7 +556,7 @@ animal:{name:"Pattes",sub:"Pour les toiletteurs canins",th:{a:"#1fa38c",ad:"#d9f
  tab:{t:"Mes rendez-vous",c:["Propriétaire","Animal","Acompte","Statut"],r:[["Léa","Rex · Labrador",100,"Confirmé"],["Tom","Milo · Caniche",50,"Confirmé"],["Maya","Luna · Chat",0,"En attente"],["Hugo","Nala · Berger",100,"Confirmé"],["Inès","Pixel · Chat",100,"Confirmé"]]},
  cards:{t:"Mes prestations",i:[["Bain + brossage","Bain, séchage et brossage soigné.","35 €"],["Toilettage complet","Coupe, bain et finitions.","55 €"],["Pension à la journée","Garde et promenades.","25 €"]],ai:"Écrire un message de suivi avec l'IA",txt:"Message · Après le toilettage\n\nBonjour Léa, Rex est prêt à être récupéré. Il a été très sage !\nPetit conseil : un brossage rapide deux fois par semaine garde son poil en forme.\nÀ bientôt !"},
  pay:[["Léa · toilettage","55 €","Payé"],["Tom · bain + coupe","45 €","Payé"],["Maya · pension","25 €","En attente"],["Hugo · toilettage","60 €","En attente"]]},
-immo:{name:"Pierre",sub:"Pour les agents immobiliers",th:{a:"#c9a227",ad:"#f6edcf",bg:"#f5f5f1",sb:"#14213d",sbi:"#eef0f6",card:"#ffffff",ink:"#14213d",mut:"#69708a",line:"#e1e3ea",serif:SERIF,sans:SANS,st:"soft",bt:"#14213d",at:"#8a6d10"},
+immo:{list:"board",name:"Pierre",sub:"Pour les agents immobiliers",th:{a:"#c9a227",ad:"#f6edcf",bg:"#f5f5f1",sb:"#14213d",sbi:"#eef0f6",card:"#ffffff",ink:"#14213d",mut:"#69708a",line:"#e1e3ea",serif:SERIF,sans:SANS,st:"soft",bt:"#14213d",at:"#8a6d10"},
  nav:["Tableau de bord","Biens","Visites","Paiements"],add:"Ajouter un bien",
  kpis:[["Biens en portefeuille","23","+4"],["Visites cette semaine","17","+5"],["Honoraires du mois","8 400 €","+9 %"],["Mandats à renouveler","3","-1",1]],
  chart:{t:"Honoraires",s:"Ces 5 derniers mois",d:[4200,5600,3900,7200,8400],l:["Juil","Août","Sept","Oct","Nov"],u:" €"},
@@ -456,7 +580,7 @@ spa:{name:"Souffle",sub:"Pour le bien-être et les massages",th:{a:"#6f8f78",ad:
  tab:{t:"Mes réservations",c:["Client","Soin","Séance","Statut"],r:[["Léa","Massage relaxant · 60 min",100,"Confirmée"],["Sarah","Soin du visage",100,"Confirmée"],["Tom","Massage sportif",50,"En attente"],["Maya","Carte cadeau · 3 soins",33,"Actif"],["Inès","Massage duo",100,"Confirmée"]]},
  cards:{t:"Mes soins",i:[["Massage relaxant","60 minutes, huiles chaudes.","70 €"],["Soin du visage","Nettoyage et hydratation.","55 €"],["Massage duo","À deux, dans la même cabine.","130 €"]],ai:"Écrire une offre de fidélité avec l'IA",txt:"Offre · Carte 5 soins\n\nAchète 5 massages, le 6e est offert.\nValable 12 mois, partageable avec un proche.\n\nMessage à envoyer : « Prenez un moment pour vous : notre carte 5 soins est disponible, réservez dès maintenant. »"},
  pay:[["Léa · massage","70 €","Payé"],["Sarah · soin visage","55 €","Payé"],["Maya · carte cadeau","180 €","En attente"],["Tom · massage","70 €","En attente"]]},
-mar:{name:"Jour J",sub:"Pour les organisateurs de mariage",th:{a:"#c98a6b",ad:"#f7e6dc",bg:"#fdf7f4",sb:"#fffaf7",sbi:"#4a2e2a",card:"#ffffff",ink:"#4a2e2a",mut:"#9a8077",line:"#efe1da",serif:SERIF,sans:SANS,st:"pill",sbl:1,at:"#a8613f"},
+mar:{list:"board",name:"Jour J",sub:"Pour les organisateurs de mariage",th:{a:"#c98a6b",ad:"#f7e6dc",bg:"#fdf7f4",sb:"#fffaf7",sbi:"#4a2e2a",card:"#ffffff",ink:"#4a2e2a",mut:"#9a8077",line:"#efe1da",serif:SERIF,sans:SANS,st:"pill",sbl:1,at:"#a8613f"},
  nav:["Tableau de bord","Événements","Prestataires","Paiements"],add:"Ajouter un événement",
  kpis:[["Événements à venir","6","+1"],["Prestataires réservés","23","+5"],["Acomptes encaissés","9 200 €","+18 %"],["Tâches en retard","3","-2",1]],
  chart:{t:"Acomptes",s:"Ces 5 derniers mois",d:[1800,2400,3100,4700,9200],l:["Juil","Août","Sept","Oct","Nov"],u:" €"},
@@ -472,6 +596,14 @@ tatou:{name:"Encre",sub:"Pour les tatoueurs",th:{a:"#ff3b3b",ad:"rgba(255,59,59,
  tab:{t:"Mes rendez-vous",c:["Client","Projet","Acompte","Statut"],r:[["Léa","Avant-bras · fleurs",100,"Confirmé"],["Tom","Dessin à valider",50,"En attente"],["Hugo","Retouche",100,"Confirmé"],["Maya","Épaule · géométrique",100,"Confirmé"],["Inès","Petit motif",0,"En attente"]]},
  cards:{t:"Mes prestations",i:[["Petit motif","Jusqu'à 1 h, dessin inclus.","dès 80 €"],["Pièce moyenne","Séance de 2 à 3 h.","dès 250 €"],["Grande pièce","Plusieurs séances.","Sur devis"]],ai:"Écrire un message de suivi avec l'IA",txt:"Message · Après la séance\n\nMerci pour ta confiance !\nLaisse le film protecteur quelques heures, puis suis les conseils de soin que je t'ai remis.\nUn doute ? Écris-moi ici.\n\nSi tu veux une retouche, on en reparle dans 6 semaines."},
  pay:[["Léa · séance","280 €","Payé"],["Hugo · retouche","90 €","Payé"],["Tom · acompte","60 €","En attente"],["Inès · acompte","40 €","En attente"]]},
+meca:{name:"Piston",sub:"Pour les garages et mécaniciens",th:{a:"#ff6b1a",ad:"rgba(255,107,26,.16)",bg:"#0f1114",sb:"#0a0b0d",sbi:"#e6e8eb",card:"#171a1e",ink:"#eceef1",mut:"#868d97",line:"#262a30",serif:MONO,sans:SANS,st:"tech",dk:1,bt:"#16110b",at:"#ff8a4a"},
+ nav:["Atelier","Véhicules","Prestations","Facturation"],add:"Ajouter un véhicule",
+ kpis:[["Véhicules à l'atelier","11","+3"],["Heures d'atelier","46","+8"],["Encaissé ce mois","18 400 €","+9 %"],["Pièces en attente","4","-2",1]],
+ chart:{t:"Chiffre d'affaires",s:"Cette semaine",d:[1200,1850,1600,2400,2150,1100],l:["Lun","Mar","Mer","Jeu","Ven","Sam"],u:" €"},
+ today:{t:"Atelier du jour",i:[["Vidange + filtres · Clio","8:30"],["Freins avant · Golf","10:00"],["Diagnostic · 308","13:30"],["Pneus · Kangoo","15:30"]]},
+ tab:{t:"Véhicules à l'atelier",c:["Client","Véhicule","Avancement","Statut"],r:[["M. Weber","Clio IV · AB-412-ZK",70,"En cours"],["Mme Keller","Golf VII · CD-087-FG",100,"Prêt"],["S. Martin","308 · EF-559-LM",25,"Diagnostic"],["Transports Roth","Kangoo · GH-231-PQ",10,"Pièces en attente"],["L. Schmitt","Mégane · JK-904-RS",55,"En cours"]]},
+ cards:{t:"Mes prestations",i:[["Vidange complète","Huile, filtre à huile et contrôle des niveaux.","89 €"],["Freins avant","Plaquettes, disques et essai routier.","189 €"],["Entretien constructeur","Révision selon le carnet du véhicule.","249 €"],["Diagnostic électronique","Lecture des défauts et compte rendu.","49 €"]],ai:"Écrire un SMS « véhicule prêt » avec l'IA",txt:"SMS · Véhicule prêt\n\nBonjour M. Weber, votre Clio est prête : vidange et filtres effectués, niveaux contrôlés.\nVous pouvez la récupérer au garage jusqu'à 18 h, du lundi au samedi.\nLa facture détaillée est jointe. Merci de votre confiance."},
+ pay:[["Weber · vidange + filtres","145 €","Payé"],["Keller · freins avant","389 €","Payé"],["Roth · pneus ×4","520 €","En attente"],["Schmitt · révision","249 €","En attente"]]},
 gen:{name:"Nova",sub:"",th:{a:"#2f6bff",ad:"#dde7ff",bg:"#f5f7fb",sb:"#101828",sbi:"#eef2ff",card:"#ffffff",ink:"#101828",mut:"#667085",line:"#e4e7ec",serif:SANS,sans:SANS},
  nav:["Tableau de bord","Clients","Offres","Paiements"],add:"Ajouter un client",who:"Clients",
  kpis:[["Clients","24","+4"],["Demandes ouvertes","7","-2"],["Encaissé ce mois","2 180 €","+12 %"],["Satisfaction","4,8","+0,1"]],
@@ -483,93 +615,417 @@ gen:{name:"Nova",sub:"",th:{a:"#2f6bff",ad:"#dde7ff",bg:"#f5f7fb",sb:"#101828",s
 };
 var IC=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.900 6.500 5.500"/><path d="M16 4.500a3.500 3.500 0 010 7M21.500 20c-.3-2.300-1.500-3.900-3.300-4.700"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5" width="19" height="14" rx="3"/><path d="M2.500 10h19"/></svg>'];
 
-var DN={photo:["Types de séances",[["Mariage",40],["Famille",35],["Portrait",25]]],fleur:["Types de commandes",[["Bouquets",50],["Événements",30],["Abonnements",20]]],artisan:["Types d'interventions",[["Dépannage",45],["Rénovation",35],["Entretien",20]]],auto:["Types de leçons",[["Conduite",55],["Code",30],["Examens",15]]],animal:["Types de prestations",[["Toilettage",55],["Bains",30],["Pension",15]]],immo:["Types de mandats",[["Vente",55],["Location",30],["Gestion",15]]],boul:["Origine des ventes",[["Boutique",60],["Commandes",25],["Professionnels",15]]],spa:["Types de soins",[["Massages",55],["Visage",25],["Duo",20]]],mar:["Types d'événements",[["Mariages",60],["Anniversaires",25],["Entreprises",15]]],tatou:["Types de projets",[["Moyens",45],["Petits",35],["Grands",20]]],coach:["Types de séances",[["Musculation",45],["Cardio",30],["Mobilité",25]]],resto:["Origine des réservations",[["Téléphone",40],["Site web",35],["Sur place",25]]],profs:["Cours par matière",[["Maths",40],["Anglais",30],["Physique",30]]],coiff:["Prestations",[["Coupes",45],["Couleurs",35],["Soins",20]]],gen:["Répartition des offres",[["De base",50],["Complète",35],["Sur mesure",15]]]};
+var DN={meca:["Types d'interventions",[["Entretien",50],["Réparation",30],["Pneus",20]]],photo:["Types de séances",[["Mariage",40],["Famille",35],["Portrait",25]]],fleur:["Types de commandes",[["Bouquets",50],["Événements",30],["Abonnements",20]]],artisan:["Types d'interventions",[["Dépannage",45],["Rénovation",35],["Entretien",20]]],auto:["Types de leçons",[["Conduite",55],["Code",30],["Examens",15]]],animal:["Types de prestations",[["Toilettage",55],["Bains",30],["Pension",15]]],immo:["Types de mandats",[["Vente",55],["Location",30],["Gestion",15]]],boul:["Origine des ventes",[["Boutique",60],["Commandes",25],["Professionnels",15]]],spa:["Types de soins",[["Massages",55],["Visage",25],["Duo",20]]],mar:["Types d'événements",[["Mariages",60],["Anniversaires",25],["Entreprises",15]]],tatou:["Types de projets",[["Moyens",45],["Petits",35],["Grands",20]]],coach:["Types de séances",[["Musculation",45],["Cardio",30],["Mobilité",25]]],resto:["Origine des réservations",[["Téléphone",40],["Site web",35],["Sur place",25]]],profs:["Cours par matière",[["Maths",40],["Anglais",30],["Physique",30]]],coiff:["Prestations",[["Coupes",45],["Couleurs",35],["Soins",20]]],gen:["Répartition des offres",[["De base",50],["Complète",35],["Sur mesure",15]]]};
 var qv="";
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2200)}
 function spark(a,dn){var w=84,hh=32,mx=Math.max.apply(null,a),mn=Math.min.apply(null,a),pts=a.map(function(v,i){return[i*w/(a.length-1),hh-3-((v-mn)/(mx-mn||1))*(hh-8)]});var d="M"+pts.map(function(q){return q[0].toFixed(1)+" "+q[1].toFixed(1)}).join(" L");return'<svg class="sp" viewBox="0 0 '+w+' '+hh+'"><path d="'+d+' L'+w+' '+hh+' L0 '+hh+'Z" fill="'+(dn?'#c2492d':'var(--a)')+'" opacity=".12"/><path d="'+d+'" fill="none" stroke="'+(dn?'#c2492d':'var(--a)')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
-function donut(key){var d=DN[key],tot=0,C=2*Math.PI*42,off=0,arcs='',leg='',cols=['var(--a)','color-mix(in srgb,var(--a) 50%,var(--ink))','var(--mut)'];d[1].forEach(function(x){tot+=x[1]});
- d[1].forEach(function(x,i){var len=x[1]/tot*C;arcs+='<circle r="42" cx="60" cy="60" fill="none" stroke="'+cols[i]+'" stroke-width="16" stroke-dasharray="'+len.toFixed(1)+' '+(C-len).toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 60 60)"><title>'+esc(x[0])+' : '+x[1]+' %</title></circle>';off+=len;leg+='<div><i style="background:'+cols[i]+'"></i>'+esc(x[0])+'<b>'+x[1]+' %</b></div>'});
- return'<div class="dn-w"><svg viewBox="0 0 120 120">'+arcs+'<text x="60" y="63" text-anchor="middle" class="dn-c">'+d[1][0][1]+'%</text><text x="60" y="75" text-anchor="middle" class="dn-s">'+esc(d[1][0][0])+'</text></svg><div class="lg">'+leg+'</div></div>'}
+function donut(){var d=cur.dn,tot=0,C=2*Math.PI*42,off=0,arcs='',leg='',cols=['var(--a)','color-mix(in srgb,var(--a) 50%,var(--ink))','var(--mut)'];d[1].forEach(function(x){tot+=x[1]});tot=tot||1;
+ d[1].forEach(function(x,i){var len=x[1]/tot*C,pc=Math.round(x[1]/tot*100);arcs+='<circle r="42" cx="60" cy="60" fill="none" stroke="'+cols[i]+'" stroke-width="16" stroke-dasharray="'+len.toFixed(1)+' '+(C-len).toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 60 60)"><title>'+esc(x[0])+' : '+pc+' %</title></circle>';off+=len;leg+='<div><i style="background:'+cols[i]+'"></i>'+esc(x[0])+'<b>'+pc+' %</b></div>'});
+ return'<div class="dn-w"><svg viewBox="0 0 120 120">'+arcs+'<text x="60" y="63" text-anchor="middle" class="dn-c">'+Math.round(d[1][0][1]/tot*100)+'%</text><text x="60" y="75" text-anchor="middle" class="dn-s">'+esc(d[1][0][0])+'</text></svg><div class="lg">'+leg+'</div></div>'}
 function countUp(el){var t=el.dataset.cu,m=t.match(/^(\d{1,3}(?:[\s ]\d{3})*)(.*)$/);if(!m)return;var n=parseInt(m[1].replace(/[\s ]/g,'')),suf=m[2],s=null;function f(v){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
  (function st(ts){if(!s)s=ts;var k=Math.min(1,(ts-s)/900),e=1-Math.pow(1-k,3);el.textContent=f(n*e)+suf;if(k<1)requestAnimationFrame(st)})(performance.now())}
 var TIMES=["À l'instant","Il y a 12 min","Il y a 1 h","Hier"];
 function feed(n){return data.rows.slice(0,n).map(function(r,i){return'<div class="fd"><span class="avs">'+esc(r[0][0])+'</span><div><b>'+esc(r[0])+'</b> · '+esc(r[1])+'</div><small>'+TIMES[i]+'</small></div>'}).join('')}
 function pick(t){t=t.toLowerCase();
- var R=[["tatou",/tatou|tattoo/],["photo",/photo|vidéast|videast/],["fleur",/fleur|bouquet/],["artisan",/plomb|électric|electric|artisan|chantier|maçon|macon|peintre|bâtiment|batiment|menuis|couvreur|chauffag/],["auto",/auto-?école|auto-?ecole|permis|moniteur/],["animal",/vét|veto|chiens?\b|\bchats?\b|animal|animaux|toilett|pension|canin/],["immo",/immo|\bagent|locat|syndic/],["boul",/boulang|pâtiss|patiss|viennois|boucher|fournil/],["spa",/\bspa\b|massage|bien-?être|bien-?etre|sophro|relax|esthé|esthe|ongle/],["mar",/mariage|wedding|événement|evenement|organisat/],["resto",/resto|restaur|café|cafe|\bbar\b|brasserie|pizz|traiteur|cuisin/],["profs",/prof|cours|élève|eleve|soutien|leçon|lecon|tuteur|école|ecole/],["coiff",/coiff|barber|salon/],["coach",/coach|sport|fit|yoga|muscu|pilates|entraîn|entrain/]];
+ var R=[["tatou",/tatou|tattoo/],["photo",/photo|vidéast|videast/],["fleur",/fleur|bouquet/],["artisan",/plomb|électric|electric|artisan|chantier|maçon|macon|peintre|bâtiment|batiment|menuis|couvreur|chauffag/],["auto",/auto-?école|auto-?ecole|permis|moniteur/],["meca",/méca|meca|garag|carross|vidange|pneu|automobile|voiture|véhicule|vehicule|\bmotos?\b|concession/],["animal",/vét|veto|chiens?\b|\bchats?\b|animal|animaux|toilett|pension|canin/],["immo",/immo|\bagent|locat|syndic/],["boul",/boulang|pâtiss|patiss|viennois|boucher|fournil/],["spa",/\bspa\b|massage|bien-?être|bien-?etre|sophro|relax|esthé|esthe|ongle/],["mar",/mariage|wedding|événement|evenement|organisat/],["resto",/resto|restaur|café|cafe|\bbar\b|brasserie|pizz|traiteur|cuisin/],["profs",/prof|cours|élève|eleve|soutien|leçon|lecon|tuteur|école|ecole/],["coiff",/coiff|barber|barbi|salon/],["coach",/coach|sport|fit|yoga|muscu|pilates|entraîn|entrain/]];
  for(var i=0;i<R.length;i++)if(R[i][1].test(t))return R[i][0];
  return"gen"}
-var cur,view=0,data;
+var cur,view=0,data,lastV=-1,prevK=null,curK='',curN='',memD={},FM=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function build(key,niche){
- var p=JSON.parse(JSON.stringify(P[key]));p.key=key;
- if(key==="gen"){var w=niche.trim().split(/\s+/).slice(-1)[0]||"SaaS";p.sub=niche?"Pour : "+niche:"";p.name="Nova"}
- qv='';cur=p;data={rows:p.tab.r.slice(),pay:p.pay.map(function(a){return a.slice()}),done:{}};view=0;
+/* --- motifs : logo + décor propre à chaque niche --- */
+function gear(cx,cy,n,r1,r2){var s=2*Math.PI/n,d='';for(var i=0;i<n;i++){var a=i*s,pt=function(r,o){return[(cx+r*Math.cos(a+o*s)).toFixed(1),(cy+r*Math.sin(a+o*s)).toFixed(1)]};
+ d+=(i?'L':'M')+pt(r1,-.3).join(' ')+'L'+pt(r2,-.17).join(' ')+'L'+pt(r2,.17).join(' ')+'L'+pt(r1,.3).join(' ')+'A'+r1+' '+r1+' 0 0 1 '+pt(r1,.7).join(' ')}return d+'Z'}
+function petals(n,rx,ry,cy){var o='';for(var k=0;k<n;k++)o+='<ellipse cx="50" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+(k*360/n)+' 50 50)"/>';return o}
+function blades(){var o='',h='';for(var k=0;k<6;k++){var a=k*Math.PI/3,b=a+Math.PI/3;o+='M'+(50+38*Math.cos(a)).toFixed(1)+' '+(50+38*Math.sin(a)).toFixed(1)+'L'+(50+15*Math.cos(b)).toFixed(1)+' '+(50+15*Math.sin(b)).toFixed(1);h+=(k?'L':'M')+(50+15*Math.cos(b)).toFixed(1)+' '+(50+15*Math.sin(b)).toFixed(1)}return'<circle cx="50" cy="50" r="38"/><path d="'+o+'"/><path d="'+h+'Z"/>'}
+var MOT={
+ meca:function(){return'<path d="'+gear(50,50,10,31,41)+'"/><circle cx="50" cy="50" r="13"/>'},
+ coiff:function(){return'<circle cx="30" cy="76" r="11"/><circle cx="70" cy="76" r="11"/><path d="M36 67L66 14M64 67L34 14"/>'},
+ resto:function(){return'<circle cx="54" cy="50" r="30"/><circle cx="54" cy="50" r="19"/><path d="M10 16v22c0 5 3 8 7 8s7-3 7-8V16M17 46v38"/>'},
+ fleur:function(){return petals(6,9,19,29)+'<circle cx="50" cy="50" r="6"/>'},
+ photo:blades,
+ coach:function(){return'<path d="M26 50h48"/><rect x="18" y="34" width="9" height="32" rx="3"/><rect x="73" y="34" width="9" height="32" rx="3"/><rect x="8" y="41" width="9" height="18" rx="3"/><rect x="83" y="41" width="9" height="18" rx="3"/>'},
+ auto:function(){return'<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="9"/><path d="M12 50h29M59 50h29M50 59v29"/>'},
+ animal:function(){return'<ellipse cx="50" cy="68" rx="20" ry="16"/><circle cx="22" cy="46" r="8"/><circle cx="39" cy="28" r="8"/><circle cx="61" cy="28" r="8"/><circle cx="78" cy="46" r="8"/>'},
+ immo:function(){return'<path d="M12 48 50 16l38 32M22 40v44h56V40M42 84V62h16v22"/>'},
+ boul:function(){return'<path d="M12 64c0-24 18-38 38-38s38 14 38 38v8H12z"/><path d="M32 42l6 14M50 36l6 16M66 42l5 12"/>'},
+ spa:function(){return'<ellipse cx="50" cy="72" rx="32" ry="11"/><ellipse cx="50" cy="52" rx="23" ry="9"/><ellipse cx="50" cy="35" rx="14" ry="7"/>'},
+ mar:function(){return'<circle cx="38" cy="58" r="22"/><circle cx="62" cy="58" r="22"/><path d="M50 14l5 8-5 8-5-8z"/>'},
+ tatou:function(){return'<path d="M50 12C50 12 22 46 22 64a28 28 0 0056 0C78 46 50 12 50 12z"/><path d="M36 66a14 14 0 0014 14"/>'},
+ artisan:function(){return'<path d="M26 88L56 48"/><path d="M34 18l44 18-12 20-44-18z"/>'},
+ profs:function(){return'<path d="M50 24C38 17 22 17 12 22v56c10-4 26-4 38 2 12-6 28-6 38-2V22C78 17 62 17 50 24zM50 24v56"/>'},
+ cafe:function(){return'<path d="M16 38h54v22a22 22 0 01-22 22H38a22 22 0 01-22-22z"/><path d="M70 44h8a10 10 0 010 20h-8"/><path d="M32 24c0-5 6-5 6-12M48 24c0-5 6-5 6-12"/><path d="M12 92h62"/>'},
+ music:function(){return'<path d="M38 72V24l40-10v48"/><circle cx="28" cy="74" r="10"/><circle cx="68" cy="64" r="10"/><path d="M38 38l40-10"/>'},
+ velo:function(){return'<circle cx="24" cy="66" r="16"/><circle cx="76" cy="66" r="16"/><path d="M24 66L40 34h26l10 32M40 34l14 32H24M62 34l-4-12h10"/>'},
+ sante:function(){return'<circle cx="50" cy="50" r="38"/><path d="M50 30v40M30 50h40"/>'},
+ panier:function(){return'<path d="M8 18h14l10 44h46l8-32H28"/><circle cx="38" cy="78" r="6"/><circle cx="70" cy="78" r="6"/>'},
+ camion:function(){return'<path d="M8 28h50v40H8zM58 40h22l12 16v12H58z"/><circle cx="26" cy="72" r="8"/><circle cx="76" cy="72" r="8"/>'},
+ laptop:function(){return'<rect x="18" y="22" width="64" height="42" rx="5"/><path d="M8 76h84l-6 8H14zM42 36l-8 7 8 7M58 36l8 7-8 7"/>'},
+ gem:function(){return'<path d="M26 16h48l16 22-40 48L10 38z"/><path d="M10 38h80M36 38l14 48 14-48M36 38l-10-22M64 38l10-22M50 16l-14 22M50 16l14 22"/>'},
+ palette:function(){return'<path d="M50 12C26 12 10 30 10 50s16 38 36 38c8 0 10-6 6-12-4-6 0-12 8-12h14c12 0 16-8 16-18C90 26 74 12 50 12z"/><circle cx="32" cy="46" r="5"/><circle cx="46" cy="30" r="5"/><circle cx="66" cy="34" r="5"/>'},
+ ballon:function(){return'<circle cx="50" cy="50" r="38"/><path d="M50 12v76M12 50h76M22 22c14 12 14 44 0 56M78 22c-14 12-14 44 0 56"/>'},
+ cle:function(){return'<circle cx="32" cy="50" r="18"/><circle cx="32" cy="50" r="5"/><path d="M50 50h42M76 50v14M88 50v10"/>'},
+ feuille:function(){return'<path d="M16 84C16 44 40 16 86 14c0 44-26 70-62 66"/><path d="M16 84C32 60 50 44 70 32"/>'},
+ eclair:function(){return'<path d="M58 8L22 56h26l-6 36 36-50H52z"/>'},
+ etoile:function(){return'<path d="M50 10l12 26 28 4-20 20 5 28-25-14-25 14 5-28L10 40l28-4z"/>'},
+ coeur:function(){return'<path d="M50 86C14 60 10 32 28 22c12-6 22 0 22 10 0-10 10-16 22-10 18 10 14 38-22 64z"/>'},
+ bouclier:function(){return'<path d="M50 10l34 12v26c0 22-14 36-34 44C30 84 16 70 16 48V22z"/><path d="M36 50l10 10 18-20"/>'},
+ goutte:function(){return'<path d="M50 10C50 10 24 42 24 62a26 26 0 0052 0C76 42 50 10 50 10z"/>'},
+ gen:function(){return'<path d="M50 12l33 19v38L50 88 17 69V31z"/><circle cx="50" cy="50" r="9"/>'}};
+function mark(k){return'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">'+(MOT[k]||MOT.gen)()+'</svg>'}
+function deco(k,c){var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="'+c+'" stroke-opacity=".11" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">'+(MOT[k]||MOT.gen)()+'</svg>';return'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'}
+/* --- couleurs et thème automatique --- */
+function hx(c){c=c.replace('#','');return[parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)]}
+function rh(a){return'#'+a.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return(v<16?'0':'')+v.toString(16)}).join('')}
+function mixc(a,b,t){var x=hx(a),y=hx(b);return rh([0,1,2].map(function(i){return x[i]+(y[i]-x[i])*t}))}
+function lum(c){var v=hx(c).map(function(u){u/=255;return u<=.03928?u/12.92:Math.pow((u+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function cr(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function fixc(c,bg,min){var t=lum(bg)>.4?'#000000':'#ffffff',k=0;while(cr(c,bg)<min&&k<14){c=mixc(c,t,.12);k++}return c}
+function mkTheme(pal,style,font){var a=pal.accent,bg=pal.bg,card=pal.card,ink=pal.ink,sb=pal.sidebar,dk=lum(bg)<.3;
+ if(cr(ink,bg)<5)ink=dk?'#f2f3f5':'#14161a';
+ if(cr(ink,card)<4.5)card=dk?mixc(bg,'#ffffff',.06):'#ffffff';
+ a=fixc(a,bg,2.2);
+ var sbl=lum(sb)>.5,sbi=sbl?'#1b1b1d':'#f2f3f5',ab=dk?mixc(card,a,.16):mixc(a,'#ffffff',.86);
+ var ar=hx(a);
+ return{a:a,ad:dk?'rgba('+ar[0]+','+ar[1]+','+ar[2]+',.16)':ab,bg:bg,sb:sb,sbi:sbi,card:card,ink:ink,mut:fixc(mixc(ink,bg,.42),bg,3.4),line:mixc(bg,ink,dk?.15:.11),
+  serif:font==='serif'?SERIF:(font==='mono'?MONO:SANS),sans:SANS,st:style,sbl:sbl,dk:dk,bt:cr('#ffffff',a)>=cr('#16110b',a)?'#ffffff':'#16110b',at:fixc(a,ab,4.5)}}
+var PAL=[{a:'#2f6bff',bg:'#f5f7fb',card:'#ffffff',ink:'#101828',sb:'#101828'},{a:'#0f9d7a',bg:'#f2f8f6',card:'#ffffff',ink:'#10261f',sb:'#0f2d25'},{a:'#e4572e',bg:'#fbf5f1',card:'#ffffff',ink:'#2a1a14',sb:'#2a1a14'},{a:'#8b5cf6',bg:'#f7f5fd',card:'#ffffff',ink:'#1e1537',sb:'#1e1537'},{a:'#d4a017',bg:'#faf7ee',card:'#ffffff',ink:'#2a2410',sb:'#2a2410'},
+ {a:'#22d3ee',bg:'#0b1418',card:'#12202a',ink:'#e8f4f8',sb:'#081014'},{a:'#f472b6',bg:'#150d14',card:'#211522',ink:'#fbeaf4',sb:'#0f090f'},{a:'#a3e635',bg:'#0f130b',card:'#182012',ink:'#eef7e0',sb:'#0b0e08'},
+ {a:'#e11d48',bg:'#fff5f6',card:'#ffffff',ink:'#3a0d17',sb:'#3a0d17'},{a:'#1e3a8a',bg:'#f6f6f3',card:'#ffffff',ink:'#0f172a',sb:'#0f172a'},{a:'#0ea5e9',bg:'#f0f7fb',card:'#ffffff',ink:'#0b2233',sb:'#0b2233'},{a:'#ff6fa5',bg:'#fff6fa',card:'#ffffff',ink:'#3a1a2a',sb:'#3a1a2a'}];
+function hsh(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h}
+/* mots de la niche -> dessin et couleurs qui lui ressemblent (sans IA) */
+var XM=[['music',/music|dj\b|concert|chant|guitare|piano|studio|son\b/],['velo',/\bv[ée]lo(?!pp)|cycl/],['sante',/santé|sante|kiné|kine|osté|oste|dentist|infirm|médec|medec|pharma|psy|diét|diet|nutri|orthop|opti/],['panier',/boutique|magasin|commerce|vente|dropship|épicerie|epicerie|shop|marché|marche|stock/],['camion',/transport|livraison|déménag|demenag|logisti|taxi|vtc|chauffeur|coursier/],['laptop',/dev\b|web|freelance|informat|site|graphis|community|seo|marketing|réseaux|digital|agence|consult|logiciel|appli/],['gem',/bijou|joaill|luxe|montre|diamant|bague|prestige/],['palette',/\bart\b|artiste|peint|dessin|illustr|déco|deco|architect|tapiss|cérami|cerami|créati|creati/],['ballon',/foot|basket|rugby|tennis|handball|volley|golf|natation|club|équipe|equipe/],['cafe',/torréf|torref|thé\b|coffee/],
+ ['feuille',/bio\b|écolog|ecolog|nature|plante|jardin|vert|local|paysan|ferme|herbe/],['bouclier',/sécurité|securite|assurance|protection|garde|surveill|juridique|avocat/],['etoile',/jeu|game|gaming|esport|vidéo|video|youtub|tiktok|stream|influen|voyage|touris|évén|even/],['coeur',/enfant|bébé|bebe|famille|maman|crèche|creche|senior|association|bénévol|benevol|solidar/],['cle',/clé|cle\b|serrur|location|louer|gîte|gite/],['eclair',/électri|electri|énergie|energie|solaire|borne|batterie|photovolta|vape/],['goutte',/eau\b|piscine|lavage|nettoy|ménage|menage|pressing|laverie|plomb/]];
+function extraMotif(t){for(var i=0;i<XM.length;i++)if(XM[i][1].test(t))return XM[i][0];return'gen'}
+var HP=[[/bio\b|nature|plante|jardin|écolog|ecolog|vert|santé|sante|local/,1],[/luxe|bijou|prestige|vin\b|premium|haut de gamme/,4],[/musique|nuit|club|gaming|jeu|esport|stream|techno|crypto|vape/,6],[/enfant|bébé|bebe|famille|crèche|creche|jouet/,11],[/sport|énergie|energie|fitness|action|vitesse|course/,2],[/droit|avocat|finance|banque|assurance|compta|conseil|expert/,9],[/eau|mer|plage|piscine|bateau|voyage|nettoy|lavage/,10],[/beauté|beaute|mode|mariage|fleur|cosmét|cosmet|maquill|esthét/,3],[/informat|numérique|numerique|tech\b|digital|web|logiciel|appli|data|ia\b/,5],[/association|solidar|bénévol|benevol|humanitaire/,8],[/cuisine|food|pâtiss|patiss|restaur|bar\b|boisson|burger|pizza/,2]];
+function localGen(p,niche){var n=(niche||'').toLowerCase().trim(),h=hsh(n),pi=h%PAL.length;for(var i=0;i<HP.length;i++)if(HP[i][0].test(n)){pi=HP[i][1];break}
+ var pl=PAL[pi],dk=lum(pl.bg)<.3,sts=dk?['glass','tech']:['soft','sharp','pill','edit','bold'],st=sts[(h>>>5)%sts.length],fo=st==='tech'?'mono':((st==='edit'||(h>>>7)%3===0)?'serif':'sans');
+ p.name=['Nova','Atlas','Orbit','Lumo','Sora','Vega','Kiwi','Pixel'][(h>>>3)%8];p.sub=niche?'Pour : '+niche:'';p.th=mkTheme({accent:pl.a,bg:pl.bg,card:pl.card,ink:pl.ink,sidebar:pl.sb},st,fo);p.mk=extraMotif(n)}
+/* --- JSON de l'IA : on ne fait confiance à rien, on nettoie tout --- */
+var STY=['soft','sharp','glass','pill','tech'],FNT=['sans','serif','mono'];
+function own(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+function Sx(x,n,d){if(typeof x!=='string')return d===undefined?null:d;x=x.replace(/[\u0000-\u001f\u007f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);return x||(d===undefined?null:d)}
+function Tx(x,n){if(typeof x!=='string')return null;x=x.replace(/[\u0000-\u0009\u000b-\u001f\u007f<>]/g,' ').replace(/[ \t]+/g,' ').trim().slice(0,n);return x||null}
+function Hx(x){return typeof x==='string'&&/^#[0-9a-fA-F]{6}$/.test(x)?x.toLowerCase():null}
+function Nx(x,lo,hi){if(typeof x==='string')x=parseFloat(x.replace(',','.'));return typeof x==='number'&&isFinite(x)?Math.min(hi,Math.max(lo,x)):null}
+function arr(a,mn,mx,f){if(!Array.isArray(a))return null;var o=[];for(var i=0;i<a.length&&o.length<mx;i++){var v=f(a[i]);if(v)o.push(v)}return o.length>=mn?o:null}
+function clean(j){try{
+ if(!j||typeof j!=='object'||Array.isArray(j)||j.refus)return null;
+ var o={};o.name=Sx(j.name,14);if(!o.name)return null;o.sub=Sx(j.sub,50,'');
+ o.style=STY.indexOf(j.style)>-1?j.style:'soft';o.font=FNT.indexOf(j.font)>-1?j.font:'sans';o.motif=(typeof j.motif==='string'&&own(MOT,j.motif))?j.motif:'gen';o.list=j.list==='board'?'board':'table';
+ var p=j.palette||j.pal;if(!p||typeof p!=='object')return null;var pal={accent:Hx(p.accent),bg:Hx(p.bg),card:Hx(p.card),ink:Hx(p.ink),sidebar:Hx(p.sidebar)};
+ if(!pal.accent||!pal.bg||!pal.ink||!pal.sidebar)return null;if(!pal.card)pal.card=lum(pal.bg)<.3?mixc(pal.bg,'#ffffff',.06):'#ffffff';o.pal=pal;
+ o.nav=arr(j.nav,4,4,function(x){return Sx(x,22)});o.add=Sx(j.add,40);if(!o.nav||!o.add)return null;
+ o.kpis=arr(j.kpis,4,4,function(k){if(!Array.isArray(k))return null;var l=Sx(k[0],34),v=Sx(k[1],14),d=Sx(k[2],10,'');if(!l||!v)return null;return k[3]?[l,v,d,1]:[l,v,d]});if(!o.kpis)return null;
+ var c=j.chart;if(!c||typeof c!=='object')return null;var d=arr(c.d,4,8,function(x){return Nx(x,0,10000000)}),l=arr(c.l,4,8,function(x){return Sx(x,10)});
+ if(!d||!l||l.length<d.length)return null;var u=typeof c.u==='string'?c.u.slice(0,4).replace(/[^\s€%a-zA-Z]/g,''):'';
+ o.chart={t:Sx(c.t,36),s:Sx(c.s,30,''),d:d,l:l.slice(0,d.length),u:u};if(!o.chart.t)return null;
+ var t=j.today;if(!t||typeof t!=='object')return null;var ti=arr(t.i,3,5,function(x){if(!Array.isArray(x))return null;var a=Sx(x[0],44);return a?[a,Sx(x[1],12,'')]:null});o.today={t:Sx(t.t,30),i:ti};if(!ti||!o.today.t)return null;
+ var b=j.tab;if(!b||typeof b!=='object')return null;var bc=arr(b.c,4,4,function(x){return Sx(x,22)}),br=arr(b.r,4,7,function(x){if(!Array.isArray(x))return null;var a=Sx(x[0],30),e=Sx(x[2+1],24),g=Nx(x[2],0,100);return(a&&e&&g!==null)?[a,Sx(x[1],44,'—'),Math.round(g),e]:null});
+ o.tab={t:Sx(b.t,40),c:bc,r:br};if(!bc||!br||!o.tab.t)return null;
+ var k=j.cards;if(!k||typeof k!=='object')return null;var ki=arr(k.i,3,5,function(x){if(!Array.isArray(x))return null;var a=Sx(x[0],36);return a?[a,Sx(x[1],100,'—'),Sx(x[2],16,'—')]:null});
+ o.cards={t:Sx(k.t,30),i:ki,ai:Sx(k.ai,56),txt:Tx(k.txt,500)};if(!ki||!o.cards.t||!o.cards.ai||!o.cards.txt)return null;
+ o.pay=arr(j.pay,3,5,function(x){if(!Array.isArray(x))return null;var a=Sx(x[0],44),m=Nx(String(x[1]).replace(/[\s  ]/g,''),0,10000000);return(a&&m!==null)?[a,fmtN(m)+' €',/pay/i.test(String(x[2]))&&!/attente/i.test(String(x[2]))?'Payé':'En attente']:null});if(!o.pay)return null;
+ var dn=j.donut;if(!Array.isArray(dn))return null;var dd=arr(dn[1],3,3,function(x){if(!Array.isArray(x))return null;var a=Sx(x[0],22),v=Nx(x[1],1,1000);return(a&&v!==null)?[a,v]:null});var dt=Sx(dn[0],34);if(!dd||!dt)return null;o.donut=[dt,dd];
+ return o}catch(e){return null}}
+function toPreset(o){return{name:o.name,sub:o.sub,list:o.list,th:mkTheme(o.pal,o.style,o.font),nav:o.nav,add:o.add,kpis:o.kpis,chart:o.chart,today:o.today,tab:o.tab,cards:o.cards,pay:o.pay,dn:o.donut,mk:o.motif,ai:1}}
+function askAI(niche){if(!CFG.api||!window.fetch)return Promise.resolve(null);var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},24000);
+ return fetch(CFG.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({niche:niche}),signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(to);return r.ok?r.json():null}).then(function(d){return d&&d.saas?d.saas:null}).catch(function(){clearTimeout(to);return null})}
+/* --- familles de niches : le site « analyse » les mots tapés et choisit le bon univers (sans IA, sans coût) --- */
+var FN=['Léa','Hugo','Inès','Tom','Maya','Noah','Zoé','Lucas','Emma','Nina','Sacha','Jade','Eliott','Lola','Adam','Rose'];
+var FAM=[
+{id:'sante',re:/kiné|kine\b|kinési|ostéo|osteo|dentist|chirurgien|infirm|médecin|medecin|généraliste|pharmac|opticien|orthophon|podolog|sage-femme|psycho|\bpsy\b|thérap|therap|diététic|dietet|audioprothés|santé|sante|cabinet médical/,
+ nm:["Soin","Clair","Aura","Équilibre"],sub:"Pour les cabinets de santé",mk:"sante",st:"soft",fo:"sans",pal:["#0e9f8e","#f1f8f7","#ffffff","#0f2a27","#0f3d38"],ls:"table",nav:["Cabinet","Patients","Soins","Facturation"],add:"Ajouter un patient",c:["Patient","Motif","Suivi","Statut"],
+ det:["Douleur lombaire","Suivi post-opératoire","Bilan annuel","Rééducation épaule","Première consultation"],sts:["En suivi","!À planifier","Terminé"],k:["Patients suivis","Séances cette semaine","Encaissé ce mois","Dossiers à compléter"],ch:"Chiffre d'affaires",
+ td:["Planning du jour",["Consultation · {n0}","Bilan · {n1}","Rééducation · {n2}","Première visite · {n3}"]],tb:"Mes patients",
+ cat:["Mes soins",[["Consultation","Examen et conseils personnalisés.","45 €"],["Séance de rééducation","Soin guidé de 30 minutes.","55 €"],["Bilan complet","Évaluation détaillée et compte rendu.","70 €"]],"Écrire un rappel de rendez-vous avec l'IA","SMS · Rappel de rendez-vous\n\nBonjour {n0}, rappel : votre rendez-vous est demain à 10 h au cabinet.\nMerci de venir 5 minutes en avance.\nBesoin de décaler ? Répondez à ce message."],dn:["Types de consultations",["Consultations","Rééducation","Bilans"]]},
+{id:'club',pri:1,re:/salle (de |d')?(sport|fitness|musculation|crossfit|escalade|danse|boxe)|escalade|crossfit|boxe|karaté|karate|judo|taekwondo|arts? martiaux|danse|natation|gymnas|club de (sport|fitness)|\bgym\b|fitness|padel|squash/,
+ nm:["Impulse","Rythme","Vertige","Allure"],sub:"Pour les salles et clubs de sport",mk:"coach",st:"sharp",fo:"sans",pal:["#e63946","#f4f2ef","#ffffff","#1a1a1d","#1a1a1d"],ls:"table",nav:["Club","Adhérents","Abonnements","Caisse"],add:"Ajouter un adhérent",c:["Adhérent","Formule","Assiduité","Statut"],
+ det:["Abonnement annuel","Carte 10 entrées","Cours collectifs","Abonnement mensuel","Séance d'essai"],sts:["Abonné","Séance d'essai","!Renouvellement à faire"],k:["Adhérents actifs","Entrées cette semaine","Encaissé ce mois","Abonnements à renouveler"],ch:"Chiffre d'affaires",
+ td:["Planning de la salle",["Cours collectif · 18 h","Accueil · {n0}","Séance d'essai · {n1}","Cours débutants · 19 h"]],tb:"Mes adhérents",
+ cat:["Mes formules",[["Séance à l'unité","Accès à la journée.","12 €"],["Carte 10 entrées","Valable 1 an.","100 €"],["Abonnement mensuel","Accès illimité, sans engagement.","39 €"]],"Écrire un message de bienvenue avec l'IA","E-mail · Bienvenue\n\nBonjour {n0}, bienvenue au club !\nTon premier cours est jeudi à 18 h : pense à ta bouteille d'eau.\nÀ très vite."],dn:["Types d'accès",["Abonnements","Cartes","Séances à l'unité"]]},
+{id:'dev',re:/développeur|developpeur|\bdev\b|freelance|web ?design|webdesign|graphiste|designer|agence (web|digitale|de com)|community manager|\bseo\b|marketing digital|monteur vidéo|rédacteur|consultant (web|digital)|site (web|internet)|no-?code|motion design/,
+ nm:["Octet","Pixelier","Jalon","Sprint"],sub:"Pour les freelances et agences du web",mk:"laptop",st:"tech",fo:"mono",pal:["#5eead4","#0c1117","#141b24","#e6edf3","#090d12"],ls:"board",nav:["Studio","Projets","Offres","Facturation"],add:"Ajouter un projet",c:["Client","Projet","Avancement","Statut"],
+ det:["Site vitrine","Refonte e-commerce","Identité visuelle","Application mobile","Maintenance mensuelle"],sts:["!Brief reçu","En cours","!En relecture","Livré"],k:["Projets en cours","Devis envoyés","Encaissé ce mois","Factures en retard"],ch:"Chiffre d'affaires",
+ td:["Planning de la semaine",["Appel client · {n0}","Maquette · {n1}","Livraison · {n2}","Relance devis · {n3}"]],tb:"Mes projets",
+ cat:["Mes offres",[["Site vitrine","5 pages, responsive, formulaire.","1 200 €"],["Maintenance","Mises à jour et sauvegardes.","90 €"],["Identité visuelle","Logo, couleurs et charte.","650 €"]],"Rédiger un devis avec l'IA","Devis · Site vitrine\n\nPérimètre : 5 pages, formulaire de contact, hébergement inclus la 1re année.\nDélai : 3 semaines après validation de la maquette.\nTotal : 1 200 € (acompte de 30 %)."],dn:["Types de missions",["Sites","Identité","Maintenance"]]},
+{id:'boutique',re:/boutique|e-?commerce|vente en ligne|dropship|épicerie|epicerie|magasin|concept store|friperie|vinted|revend|marketplace|commerçant|commercant|\bshop\b|brocante|librairie/,
+ nm:["Panier","Étal","Vitrine","Caddie"],sub:"Pour les boutiques et vendeurs en ligne",mk:"panier",st:"bold",fo:"sans",pal:["#ff6a3d","#fbf6f1","#ffffff","#2b1b14","#2b1b14"],ls:"board",nav:["Boutique","Commandes","Produits","Paiements"],add:"Ajouter une commande",c:["Client","Commande","Préparation","Statut"],
+ det:["2 articles","Pack découverte","Commande cadeau","1 article","3 articles"],sts:["!À préparer","En préparation","Expédiée","Livrée"],k:["Commandes à traiter","Articles en stock","Encaissé ce mois","Retours en cours"],ch:"Chiffre d'affaires",
+ td:["À faire aujourd'hui",["Préparer le colis · {n0}","Répondre à {n1}","Réassort · best-seller","Photographier les nouveautés"]],tb:"Mes commandes",
+ cat:["Mes produits",[["Produit phare","Le plus vendu du mois.","29 €"],["Pack duo","Deux articles, un prix.","49 €"],["Coffret cadeau","Emballage inclus.","39 €"]],"Écrire une fiche produit avec l'IA","Fiche produit · Coffret cadeau\n\nUn coffret prêt à offrir, emballé à la main.\n• Livraison en 48 h\n• Retour gratuit sous 14 jours\nPrix : 39 €"],dn:["Origine des ventes",["Site","Réseaux sociaux","Marchés"]]},
+{id:'transport',re:/transport|livraison|livreur|déménag|demenag|logisti|taxi|\bvtc\b|chauffeur|coursier|messagerie|ambulanc|fret|camion/,
+ nm:["Cap","Relais","Tournée","Convoi"],sub:"Pour les transporteurs et livreurs",mk:"camion",st:"sharp",fo:"sans",pal:["#f5a524","#f3f4f6","#ffffff","#111827","#111827"],ls:"board",nav:["Exploitation","Courses","Tarifs","Facturation"],add:"Ajouter une course",c:["Client","Trajet","Avancement","Statut"],
+ det:["Strasbourg → Colmar","Saverne → Nancy","Mulhouse → Bâle","Haguenau → Karlsruhe","Colmar → Dijon"],sts:["!À planifier","En route","Livrée"],k:["Courses du jour","Kilomètres cette semaine","Encaissé ce mois","Retards"],ch:"Chiffre d'affaires",
+ td:["Tournée du jour",["Chargement · {n0}","Livraison · {n1}","Enlèvement · {n2}","Facturation · {n3}"]],tb:"Mes courses",
+ cat:["Mes tarifs",[["Course locale","Jusqu'à 30 km.","45 €"],["Course longue distance","Au-delà de 100 km.","190 €"],["Déménagement 1 pièce","Chargement inclus.","260 €"]],"Écrire un message de livraison avec l'IA","SMS · Livraison\n\nBonjour {n0}, votre colis arrive entre 14 h et 15 h.\nLe chauffeur vous appellera 10 minutes avant.\nMerci de prévoir une pièce d'identité."],dn:["Types de courses",["Locales","Longue distance","Déménagements"]]},
+{id:'musique',re:/musicien|musique|\bdj\b|concert|groupe de|guitar|chanteu|studio d'enreg|beatmak|producteur|\bsono\b|label/,
+ nm:["Tempo","Refrain","Octave","Studio B"],sub:"Pour les musiciens et DJ",mk:"music",st:"glass",fo:"sans",pal:["#c084fc","#100c1a","#1a1426","#f2e9ff","#0a0712"],ls:"board",nav:["Scène","Dates","Prestations","Cachets"],add:"Ajouter une date",c:["Organisateur","Événement","Préparation","Statut"],
+ det:["Soirée privée","Bar · live acoustique","Festival d'été","Anniversaire","Soirée d'entreprise"],sts:["!Demande reçue","Confirmé","Contrat signé","Joué"],k:["Dates à venir","Demandes en attente","Encaissé ce mois","Contrats à signer"],ch:"Cachets",
+ td:["À préparer",["Répétition · 18 h","Envoyer le devis · {n0}","Régler la sono","Poster le teaser"]],tb:"Mes dates",
+ cat:["Mes prestations",[["Soirée DJ 4 h","Matériel son et lumière inclus.","450 €"],["Concert acoustique","Set de 1 h 30.","380 €"],["Animation de mariage","Cérémonie et soirée.","900 €"]],"Écrire une réponse à une demande avec l'IA","E-mail · Votre soirée\n\nBonjour {n0}, merci pour votre demande !\nJe suis disponible à cette date pour 450 €, matériel inclus.\nJe vous envoie le contrat dès votre accord."],dn:["Types de dates",["Soirées privées","Bars et clubs","Festivals"]]},
+{id:'velo',pri:1,re:/\bv[ée]lo(?!pp)|cycliste|cyclisme|\bbike\b/,
+ nm:["Pédale","Rayon","Guidon","Chaîne"],sub:"Pour les ateliers et boutiques de vélos",mk:"velo",st:"bold",fo:"sans",pal:["#16a34a","#f2f7f1","#ffffff","#14261a","#14261a"],ls:"table",nav:["Atelier","Vélos","Prestations","Caisse"],add:"Ajouter un vélo",c:["Client","Vélo","Avancement","Statut"],
+ det:["VTT · révision","Vélo de ville · freins","Vélo électrique · batterie","Gravel · transmission","Vélo enfant · pneus"],sts:["!Déposé","En réparation","Prêt"],k:["Vélos à l'atelier","Révisions cette semaine","Encaissé ce mois","Pièces en commande"],ch:"Chiffre d'affaires",
+ td:["Atelier du jour",["Révision complète · {n0}","Changer les freins · {n1}","Commande de pièces","Essai · {n2}"]],tb:"Vélos à l'atelier",
+ cat:["Mes prestations",[["Révision complète","Contrôle, réglages et graissage.","79 €"],["Changement de freins","Plaquettes et réglage.","45 €"],["Diagnostic vélo électrique","Batterie et moteur.","35 €"]],"Écrire un SMS « vélo prêt » avec l'IA","SMS · Vélo prêt\n\nBonjour {n0}, votre vélo est prêt : freins changés et transmission réglée.\nVous pouvez passer le récupérer jusqu'à 18 h."],dn:["Types d'interventions",["Révisions","Réparations","Électrique"]]},
+{id:'bijou',re:/bijou|joaill|montre|horlog|diamant|bague|orfèvr|orfevr/,
+ nm:["Éclat","Filigrane","Carat","Orée"],sub:"Pour les créateurs de bijoux",mk:"gem",st:"glass",fo:"serif",pal:["#d6b36a","#0e0d0b","#191714","#f3ecdc","#090807"],ls:"board",nav:["Atelier","Commandes","Collection","Paiements"],add:"Ajouter une commande",c:["Client","Pièce","Avancement","Statut"],
+ det:["Bague sur mesure","Alliance en or","Pendentif gravé","Boucles d'oreilles","Bracelet argent"],sts:["!Devis envoyé","En création","Prête","Remise"],k:["Commandes en cours","Pièces en vente","Encaissé ce mois","Retouches en attente"],ch:"Chiffre d'affaires",
+ td:["Atelier du jour",["Sertissage · {n0}","Gravure · {n1}","Photos de la collection","Livraison · {n2}"]],tb:"Mes commandes",
+ cat:["Ma collection",[["Bague solitaire","Or 18 carats, pierre au choix.","890 €"],["Pendentif gravé","Argent massif, gravure incluse.","120 €"],["Alliance sur mesure","Fabriquée à la main.","640 €"]],"Écrire une fiche pièce avec l'IA","Fiche · Pendentif gravé\n\nArgent massif, gravure personnalisée (12 caractères).\nFabriqué à la main dans l'atelier, livré en écrin.\nPrix : 120 €"],dn:["Types de pièces",["Bagues","Pendentifs","Sur mesure"]]},
+{id:'art',re:/artiste|peintre|peinture|dessin|illustrat|décorat|decorat|architecte d'intérieur|architecte d'interieur|tapiss|cérami|cerami|sculpt|galerie|calligraph|tableaux/,
+ nm:["Toile","Palette","Aplat","Pastel"],sub:"Pour les artistes et décorateurs",mk:"palette",st:"edit",fo:"serif",pal:["#d9552b","#faf4ee","#ffffff","#2a1d17","#2a1d17"],ls:"board",nav:["Atelier","Commandes","Œuvres","Paiements"],add:"Ajouter une commande",c:["Client","Projet","Avancement","Statut"],
+ det:["Portrait sur toile","Fresque murale","Illustration de livre","Décoration d'une chambre","Vase en céramique"],sts:["!Devis demandé","En création","Terminée","Livrée"],k:["Commandes en cours","Œuvres en vente","Encaissé ce mois","Devis en attente"],ch:"Chiffre d'affaires",
+ td:["Dans l'atelier",["Esquisse · {n0}","Peinture · {n1}","Photographier une œuvre","Emballage · {n2}"]],tb:"Mes commandes",
+ cat:["Mes œuvres et prestations",[["Portrait sur toile","Format 50 × 70 cm.","320 €"],["Illustration sur mesure","Fichier haute définition.","180 €"],["Fresque murale","Devis selon la surface.","450 €"]],"Écrire une présentation d'œuvre avec l'IA","Cartel · Portrait sur toile\n\nHuile sur toile, 50 × 70 cm, réalisée d'après photo.\nSignée et livrée avec un certificat d'authenticité.\nPrix : 320 €"],dn:["Types de travaux",["Portraits","Illustrations","Décoration"]]},
+{id:'collectif',re:/football|\bfoot\b|basket|rugby|tennis|handball|volley|\bgolf\b|club de (foot|basket|rugby|tennis|hand|volley)|licenci/,
+ nm:["Maillot","Coup d'envoi","Mêlée","Tribune"],sub:"Pour les clubs sportifs",mk:"ballon",st:"bold",fo:"sans",pal:["#16a34a","#f3f7f3","#ffffff","#0f2415","#0f2415"],ls:"table",nav:["Club","Licenciés","Matchs","Cotisations"],add:"Ajouter un licencié",c:["Licencié","Catégorie","Présence","Statut"],
+ det:["U11 · attaquant","U13 · gardien","Seniors · défenseur","U15 · milieu","Vétérans"],sts:["À jour","!Cotisation à régler","!Certificat manquant"],k:["Licenciés","Matchs ce mois","Encaissé ce mois","Certificats manquants"],ch:"Cotisations encaissées",
+ td:["Cette semaine",["Entraînement U11 · 17 h","Match · samedi 15 h","Réunion des parents","Commande des maillots"]],tb:"Mes licenciés",
+ cat:["Mes cotisations",[["Licence jeune","Assurance et équipement.","120 €"],["Licence senior","Saison complète.","180 €"],["Stage vacances","Une semaine.","85 €"]],"Écrire une convocation avec l'IA","Convocation · Match de samedi\n\nBonjour {n0}, rendez-vous samedi à 13 h 30 au stade.\nPrévoir la tenue complète et une gourde.\nMerci de confirmer ta présence avant jeudi."],dn:["Catégories",["Jeunes","Seniors","Vétérans"]]},
+{id:'loc',pri:1,re:/location (de |d')?(voiture|vélo|velo|matériel|materiel|van|camping|bateau|scooter|trottinette|robe|costume|salle|vaisselle|outil|engin|remorque)|loueur|gîte|gite|airbnb|conciergerie|chambre d'hôte|camping-car/,
+ nm:["Séjour","Escale","Réserve","Clé en main"],sub:"Pour les loueurs et gîtes",mk:"cle",st:"soft",fo:"sans",pal:["#0ea5e9","#f0f7fb","#ffffff","#0b2233","#0b2233"],ls:"board",nav:["Planning","Réservations","Tarifs","Paiements"],add:"Ajouter une réservation",c:["Client","Bien ou matériel","Séjour","Statut"],
+ det:["Week-end · 2 nuits","Semaine complète","Journée","3 jours","Week-end prolongé"],sts:["!Demande","Confirmée","En cours","Terminée"],k:["Réservations à venir","Arrivées cette semaine","Encaissé ce mois","Cautions à rendre"],ch:"Chiffre d'affaires",
+ td:["Aujourd'hui",["Arrivée · {n0}","Remise des clés · {n1}","Ménage et état des lieux","Départ · {n2}"]],tb:"Mes réservations",
+ cat:["Mes tarifs",[["Nuit en semaine","Draps et ménage inclus.","85 €"],["Week-end","2 nuits, arrivée libre.","180 €"],["Semaine","7 nuits, tarif dégressif.","520 €"]],"Écrire un message d'arrivée avec l'IA","Message · Arrivée\n\nBonjour {n0}, tout est prêt pour votre arrivée !\nLes clés sont dans la boîte à code, instructions jointes.\nBon séjour, appelez-moi au moindre souci."],dn:["Origine des réservations",["Site","Plateformes","Bouche à oreille"]]},
+{id:'nett',re:/nettoyage|ménage|menage|pressing|laverie|vitrier|lavage|désinfect|desinfect|femme de ménage|aide à domicile|aide a domicile|service à la personne/,
+ nm:["Éclair","Brillance","Pur","Reflet"],sub:"Pour les services de nettoyage",mk:"goutte",st:"pill",fo:"sans",pal:["#14b8a6","#f0f9f8","#ffffff","#0f2e2b","#0f2e2b"],ls:"table",nav:["Planning","Clients","Prestations","Facturation"],add:"Ajouter un client",c:["Client","Prestation","Régularité","Statut"],
+ det:["Ménage hebdo","Vitres · mensuel","Fin de bail","Bureaux · 3×/semaine","Repassage"],sts:["Actif","!Devis à envoyer","!À reprogrammer"],k:["Clients réguliers","Interventions cette semaine","Encaissé ce mois","Interventions à reprogrammer"],ch:"Chiffre d'affaires",
+ td:["Tournée du jour",["Ménage · {n0}","Vitres · {n1}","Fin de bail · {n2}","Devis · {n3}"]],tb:"Mes clients",
+ cat:["Mes prestations",[["Ménage 2 h","Logement jusqu'à 60 m².","45 €"],["Nettoyage de vitres","Intérieur et extérieur.","60 €"],["Fin de bail","Remise en état complète.","180 €"]],"Écrire une confirmation de passage avec l'IA","SMS · Passage confirmé\n\nBonjour {n0}, nous passons demain à 9 h pour le ménage.\nMerci de laisser l'accès libre. À demain !"],dn:["Types de prestations",["Ménage","Vitres","Fin de bail"]]},
+{id:'jardin',re:/jardin|paysagis|élagage|elagage|tondeuse|pépinière|pepiniere|horticult|piscin|arrosage|espaces verts/,
+ nm:["Sève","Verger","Pousse","Haie"],sub:"Pour les jardiniers et paysagistes",mk:"feuille",st:"soft",fo:"serif",pal:["#4d9a3a","#f4f8f0","#ffffff","#17270f","#17270f"],ls:"table",nav:["Chantiers","Clients","Prestations","Paiements"],add:"Ajouter un chantier",c:["Client","Chantier","Avancement","Statut"],
+ det:["Taille de haies","Tonte · mensuelle","Création de massif","Élagage","Entretien annuel"],sts:["En cours","!Devis envoyé","Terminé"],k:["Chantiers en cours","Devis envoyés","Encaissé ce mois","Passages à reprogrammer"],ch:"Chiffre d'affaires",
+ td:["Programme du jour",["Taille de haies · {n0}","Tonte · {n1}","Devis · {n2}","Entretien du matériel"]],tb:"Mes chantiers",
+ cat:["Mes prestations",[["Tonte et bordures","Jardin jusqu'à 500 m².","60 €"],["Taille de haies","Évacuation incluse.","120 €"],["Création de massif","Plantes et paillage.","350 €"]],"Écrire un devis avec l'IA","Devis · Taille de haies\n\nTaille de 25 m de haie, évacuation des déchets incluse.\nIntervention : une demi-journée.\nTotal : 120 €."],dn:["Types de chantiers",["Entretien","Taille","Création"]]},
+{id:'conseil',re:/avocat|notaire|juridique|comptab|expert-?comptable|assurance|assureur|courtier|banque|conseiller|cabinet de conseil|consultant|gestion de patrimoine|huissier|fiscal/,
+ nm:["Cadre","Mandat","Équerre","Dossier"],sub:"Pour les cabinets de conseil",mk:"bouclier",st:"edit",fo:"serif",pal:["#1e3a8a","#f6f6f3","#ffffff","#0f172a","#0f172a"],ls:"board",nav:["Cabinet","Dossiers","Honoraires","Facturation"],add:"Ouvrir un dossier",c:["Client","Dossier","Avancement","Statut"],
+ det:["Création de société","Déclaration annuelle","Contrat de travail","Bilan patrimonial","Litige commercial"],sts:["!À ouvrir","En cours","!En attente de pièces","Clôturé"],k:["Dossiers ouverts","Rendez-vous cette semaine","Honoraires encaissés","Pièces manquantes"],ch:"Honoraires",
+ td:["Agenda",["Rendez-vous · {n0}","Relecture · {n1}","Relancer les pièces","Appel · {n2}"]],tb:"Mes dossiers",
+ cat:["Mes honoraires",[["Consultation initiale","Premier rendez-vous d'une heure.","90 €"],["Rédaction d'acte","Document sur mesure.","350 €"],["Suivi annuel","Forfait mensuel.","120 €"]],"Écrire un courrier de relance avec l'IA","Courrier · Pièces manquantes\n\nBonjour {n0}, pour avancer sur votre dossier, il nous manque deux documents.\nMerci de les transmettre avant vendredi.\nCordialement."],dn:["Types de dossiers",["Création","Gestion","Conseil"]]},
+{id:'enfants',re:/crèche|creche|assistante maternelle|nounou|baby-?sitt|garderie|centre de loisirs|halte-garderie|périscolaire|periscolaire|puéricult/,
+ nm:["Câlin","Ribambelle","Chou","Pomme"],sub:"Pour les crèches et gardes d'enfants",mk:"coeur",st:"pill",fo:"sans",pal:["#ff6fa5","#fff6fa","#ffffff","#3a1a2a","#3a1a2a"],ls:"table",nav:["Journée","Enfants","Tarifs","Paiements"],add:"Ajouter un enfant",c:["Enfant","Famille","Présence","Statut"],
+ det:["Famille Roth","Famille Keller","Famille Weber","Famille Martin","Famille Schmitt"],sts:["Présent","!Absent","!Dossier incomplet"],k:["Enfants inscrits","Présents aujourd'hui","Encaissé ce mois","Dossiers incomplets"],ch:"Chiffre d'affaires",
+ td:["Programme du jour",["Accueil · 8 h","Activité peinture","Sieste · 13 h","Goûter · 16 h"]],tb:"Mes enfants",
+ cat:["Mes tarifs",[["Journée complète","Repas et goûter inclus.","45 €"],["Demi-journée","Matin ou après-midi.","28 €"],["Garde du soir","De 17 h à 19 h.","18 €"]],"Écrire un message aux parents avec l'IA","Message · Aux parents\n\nBonjour, {n0} a passé une belle journée : peinture, jeux dehors et une bonne sieste.\nÀ demain !"],dn:["Types de gardes",["Journée","Demi-journée","Soir"]]},
+{id:'formation',re:/formation|organisme de formation|e-?learning|webinaire|bootcamp|académie|academie|formateur|masterclass/,
+ nm:["Savoir","Cursus","Maîtrise","Module"],sub:"Pour les formateurs et organismes",mk:"profs",st:"soft",fo:"sans",pal:["#4f46e5","#f5f5fd","#ffffff","#1e1b4b","#1e1b4b"],ls:"table",nav:["Sessions","Apprenants","Formations","Paiements"],add:"Inscrire un apprenant",c:["Apprenant","Formation","Progression","Statut"],
+ det:["Initiation","Perfectionnement","Certification","Atelier de groupe","Parcours complet"],sts:["En formation","!Inscription à valider","Diplômé"],k:["Apprenants actifs","Sessions ce mois","Encaissé ce mois","Inscriptions à valider"],ch:"Chiffre d'affaires",
+ td:["Cette semaine",["Session · initiation","Corriger les exercices","Relancer {n0}","Préparer la certification"]],tb:"Mes apprenants",
+ cat:["Mes formations",[["Initiation · 2 jours","Les bases, en petit groupe.","290 €"],["Parcours complet","6 semaines avec suivi.","890 €"],["Coaching individuel","1 heure en visio.","75 €"]],"Écrire un e-mail de bienvenue avec l'IA","E-mail · Bienvenue\n\nBonjour {n0}, bienvenue dans la formation !\nVoici le programme et le lien de la première session.\nN'hésite pas à poser tes questions."],dn:["Types de formations",["Initiation","Parcours","Coaching"]]},
+{id:'terroir',re:/viticult|vigner|vignoble|\bcave\b|caviste|brasseur|\bferme\b|producteur|maraîch|maraich|fromag|apicult|\bmiel\b|élevage|elevage|cidre|distill|oléicult|safran/,
+ nm:["Cuvée","Terroir","Récolte","Ruche"],sub:"Pour les producteurs locaux",mk:"feuille",st:"edit",fo:"serif",pal:["#7a8f2b","#f7f5ec","#ffffff","#26300d","#26300d"],ls:"board",nav:["Domaine","Commandes","Produits","Paiements"],add:"Ajouter une commande",c:["Client","Commande","Préparation","Statut"],
+ det:["6 bouteilles","Panier de saison","Caisse de 12","Coffret dégustation","Commande pro"],sts:["!À préparer","Prête","Retirée"],k:["Commandes à préparer","Produits en stock","Encaissé ce mois","Retraits prévus"],ch:"Chiffre d'affaires",
+ td:["Cette semaine",["Préparer les paniers","Marché · samedi matin","Livraison · {n0}","Mise en bouteilles"]],tb:"Mes commandes",
+ cat:["Mes produits",[["Panier de saison","Légumes frais de la semaine.","22 €"],["Coffret dégustation","3 produits du domaine.","38 €"],["Caisse de 6","Sélection du producteur.","54 €"]],"Écrire une newsletter avec l'IA","Newsletter · Cette semaine\n\nLa récolte est belle ! Les paniers de saison sont ouverts jusqu'à jeudi.\nRetrait au domaine ou livraison à domicile."],dn:["Canaux de vente",["Marchés","Commandes en ligne","Professionnels"]]},
+{id:'couture',re:/couture|couturi|retouche|styliste|prêt-à-porter|pret-a-porter|tailleur|maroquin|créateur de mode|createur de mode/,
+ nm:["Aiguille","Patron","Ourlet","Fil d'or"],sub:"Pour les couturiers et créateurs de mode",mk:"coiff",st:"edit",fo:"serif",pal:["#d6336c","#fdf5f8","#ffffff","#3a1226","#3a1226"],ls:"board",nav:["Atelier","Commandes","Créations","Paiements"],add:"Ajouter une commande",c:["Client","Pièce","Avancement","Statut"],
+ det:["Robe de soirée","Ourlet de pantalon","Costume sur mesure","Retouche de veste","Jupe plissée"],sts:["!À mesurer","En confection","Essayage","Livrée"],k:["Commandes en cours","Essayages cette semaine","Encaissé ce mois","Retouches en attente"],ch:"Chiffre d'affaires",
+ td:["Atelier du jour",["Essayage · {n0}","Coupe · {n1}","Couture · {n2}","Livraison · {n3}"]],tb:"Mes commandes",
+ cat:["Mes prestations",[["Ourlet","Pantalon ou jupe.","15 €"],["Retouche de veste","Ajustement aux mesures.","45 €"],["Pièce sur mesure","Patron et confection.","280 €"]],"Écrire un SMS d'essayage avec l'IA","SMS · Essayage\n\nBonjour {n0}, votre pièce est prête pour l'essayage jeudi à 17 h.\nPensez à apporter les chaussures assorties."],dn:["Types de travaux",["Retouches","Sur mesure","Créations"]]},
+{id:'tourisme',re:/guide (touristique|de|nature)|touris|voyage|hôtel|hotel|excursion|randonn|croisière|croisiere|visite guidée|visite guidee|auberge|séjour|sejour|accompagnateur/,
+ nm:["Boussole","Escale","Cap Nord","Sentier"],sub:"Pour les guides et activités touristiques",mk:"etoile",st:"bold",fo:"sans",pal:["#0284c7","#f0f8fc","#ffffff","#0b2a3d","#0b2a3d"],ls:"board",nav:["Programme","Réservations","Excursions","Paiements"],add:"Ajouter une réservation",c:["Voyageur","Excursion","Remplissage","Statut"],
+ det:["Randonnée · 2 pers.","Visite guidée · 4 pers.","Journée nature · 6 pers.","Dégustation · 2 pers.","Balade en bateau · 3 pers."],sts:["!Demande","Confirmée","Terminée"],k:["Réservations à venir","Voyageurs cette semaine","Encaissé ce mois","Demandes en attente"],ch:"Chiffre d'affaires",
+ td:["Programme du jour",["Départ · 9 h","Accueil du groupe · {n0}","Pause déjeuner","Retour · 16 h"]],tb:"Mes réservations",
+ cat:["Mes excursions",[["Randonnée à la journée","Guide, pique-nique inclus.","65 €"],["Visite guidée","2 heures en petit groupe.","25 €"],["Séjour 3 jours","Hébergement et repas.","320 €"]],"Écrire une confirmation avec l'IA","E-mail · Réservation confirmée\n\nBonjour {n0}, votre excursion est confirmée samedi à 9 h.\nRendez-vous au point de départ, prévoir de bonnes chaussures et de l'eau."],dn:["Types d'excursions",["Randonnées","Visites","Séjours"]]},
+{id:'asso',re:/association|\basso\b|bénévol|benevol|\bong\b|fondation|collecte de dons|solidarité|solidarite|club de lecture|amicale/,
+ nm:["Lien","Élan","Entraide","Ensemble"],sub:"Pour les associations",mk:"coeur",st:"soft",fo:"sans",pal:["#e11d48","#fff5f6","#ffffff","#3a0d17","#3a0d17"],ls:"table",nav:["Association","Membres","Événements","Dons"],add:"Ajouter un membre",c:["Membre","Rôle","Participation","Statut"],
+ det:["Bénévole · accueil","Trésorier","Bénévole · événements","Membre actif","Donateur"],sts:["À jour","!Cotisation à renouveler","!À relancer"],k:["Membres","Bénévoles actifs","Dons encaissés","Cotisations à renouveler"],ch:"Dons encaissés",
+ td:["Cette semaine",["Réunion du bureau","Préparer la collecte","Remercier {n0}","Publier le compte rendu"]],tb:"Mes membres",
+ cat:["Mes cotisations",[["Adhésion simple","Valable un an.","15 €"],["Adhésion famille","Jusqu'à 4 personnes.","30 €"],["Don libre","Montant au choix.","20 €"]],"Écrire un message de remerciement avec l'IA","Message · Merci !\n\nBonjour {n0}, un grand merci pour votre soutien : grâce à vous, la collecte a dépassé son objectif.\nÀ bientôt lors de notre prochain événement."],dn:["Origine des fonds",["Cotisations","Dons","Événements"]]},
+{id:'createur',re:/youtub|tiktok|streamer|twitch|influenc|créateur de contenu|createur de contenu|podcast|blogueu|blogger|content creator|instagram|réseaux sociaux|reseaux sociaux/,
+ nm:["Viral","Clip","Direct","Abonné"],sub:"Pour les créateurs de contenu",mk:"etoile",st:"glass",fo:"sans",pal:["#f43f5e","#0f0a0c","#1c1417","#fbeff1","#090607"],ls:"board",nav:["Studio","Contenus","Collaborations","Revenus"],add:"Ajouter un contenu",c:["Contenu","Plateforme","Avancement","Statut"],
+ det:["YouTube · long format","TikTok · court","Instagram · reel","Podcast","Twitch · live"],rn:["Vlog de la semaine","Tuto en 60 secondes","Reel coulisses","Épisode 12","Live du dimanche"],sts:["!Idée","En tournage","Montage","Publié"],k:["Contenus en cours","Vidéos publiées ce mois","Revenus encaissés","Collaborations en attente"],ch:"Revenus",
+ td:["Planning de la semaine",["Tournage · 10 h","Montage · après-midi","Publication · 18 h","Répondre aux commentaires"]],tb:"Mes contenus",
+ cat:["Mes collaborations",[["Placement de produit","Mention dans une vidéo.","400 €"],["Vidéo dédiée","Création complète.","1 200 €"],["Pack stories","3 stories avec lien.","150 €"]],"Écrire une proposition de partenariat avec l'IA","E-mail · Proposition\n\nBonjour, je crée du contenu pour une communauté engagée autour de votre univers.\nJe vous propose une vidéo dédiée pour 1 200 €.\nJe vous envoie mon dossier de présentation."],dn:["Plateformes",["YouTube","TikTok","Instagram"]]},
+{id:'repar',re:/répar(ation|ateur)? (de |d')?(téléphone|telephone|smartphone|ordinateur|\bpc\b|console|écran|ecran|électro)|informatique|dépannage informatique|reconditionn|réparateur/,
+ nm:["Diag","Octet","Patch","Atelier Tech"],sub:"Pour les réparateurs de téléphones et d'ordinateurs",mk:"laptop",st:"tech",fo:"mono",pal:["#38bdf8","#0b1620","#122130","#e6f4fb","#08101a"],ls:"table",nav:["Atelier","Appareils","Tarifs","Caisse"],add:"Ajouter un appareil",c:["Client","Appareil","Avancement","Statut"],
+ det:["Smartphone · écran cassé","PC portable · lent","Console · HDMI","Tablette · batterie","Ordinateur · virus"],sts:["!Diagnostic","!Pièce commandée","En réparation","Prêt"],k:["Appareils à l'atelier","Réparations cette semaine","Encaissé ce mois","Pièces en commande"],ch:"Chiffre d'affaires",
+ td:["Atelier du jour",["Diagnostic · {n0}","Remplacement d'écran · {n1}","Commande de pièces","Appel client · {n2}"]],tb:"Appareils à l'atelier",
+ cat:["Mes tarifs",[["Remplacement d'écran","Pièce et main-d'œuvre.","89 €"],["Nettoyage et optimisation","PC portable ou fixe.","49 €"],["Remplacement de batterie","Smartphone ou tablette.","59 €"]],"Écrire un SMS « appareil prêt » avec l'IA","SMS · Appareil prêt\n\nBonjour {n0}, votre appareil est réparé et testé.\nVous pouvez le récupérer à l'atelier jusqu'à 18 h."],dn:["Types de réparations",["Écrans","Batteries","Logiciel"]]}
+];
+var FAMS={};FAM.forEach(function(f){FAMS[f.id]=f});
+function famBuild(f,niche){var h=hsh((niche||'')+f.id),R=function(lo,hi,i){return lo+((h>>>(i*2))%(hi-lo+1))},nm=[],i;
+ for(i=0;i<5;i++)nm.push(FN[(h%FN.length+i*3)%FN.length]);
+ var fill=function(t){return t.replace(/\{n(\d)\}/g,function(m,k){return nm[+k]})},prices=f.cat[1].map(function(x){return money(x[2])}),avg=prices.reduce(function(a,b){return a+b},0)/prices.length;
+ var sts=f.sts.map(function(x){return x.replace(/^!/,'')}),warn=f.sts.filter(function(x){return x.charAt(0)==='!'}).map(function(x){return x.slice(1)});
+ var prog=[100,70,45,20,85],off=h%5,dof=(h>>>2)%f.det.length,sof=(h>>>3)%sts.length,rows=[];
+ for(i=0;i<5;i++)rows.push([f.rn?f.rn[i]:nm[i]+' '+String.fromCharCode(65+(h>>>(i+2))%26)+'.',f.det[(i+dof)%f.det.length],prog[(i+off)%5],sts[(i+sof)%sts.length]]);
+ var base=Math.max(20,avg*R(2,5,9)),money0=Math.round(avg*R(18,60,7)/10)*10;
+ return{name:f.nm[(h>>>4)%f.nm.length],sub:f.sub,list:f.ls,mk:f.mk,fam:f.id,sts:sts,warn:warn,
+  th:mkTheme({accent:f.pal[0],bg:f.pal[1],card:f.pal[2],ink:f.pal[3],sidebar:f.pal[4]},f.st,f.fo),nav:f.nav,add:f.add,
+  kpis:[[f.k[0],String(R(12,48,1)),'+'+R(2,9,5)],[f.k[1],String(R(6,40,2)),'+'+R(2,9,6)],[f.k[2],fmtN(money0)+' €','+'+R(6,19,8)+' %'],[f.k[3],String(R(2,9,4)),'-'+R(1,3,3),1]],
+  chart:{t:f.ch,s:'Cette semaine',d:[1,1.25,1.1,1.7,1.95,2.3].map(function(m){return Math.round(base*m/10)*10}),l:['Lun','Mar','Mer','Jeu','Ven','Sam'],u:' €'},
+  today:{t:f.td[0],i:f.td[1].map(function(t,k){return[fill(t),['9:00','10:30','14:00','16:30'][k]]})},
+  tab:{t:f.tb,c:f.c,r:rows},
+  cards:{t:f.cat[0],i:f.cat[1],ai:f.cat[2],txt:fill(f.cat[3])},
+  pay:[0,1,2,3].map(function(k){var it=f.cat[1][k%f.cat[1].length];return[(f.rn?f.rn[k]:nm[k])+' · '+it[0].toLowerCase(),it[2],k<2?'Payé':'En attente']}),
+  dn:[f.dn[0],f.dn[1].map(function(l,k){return[l,[50,30,20][k]]})]}}
+function srcOf(key,niche){if(P[key])return P[key];if(typeof key==='string'&&key.indexOf('f:')===0&&FAMS[key.slice(2)])return famBuild(FAMS[key.slice(2)],niche);return null}
+/* le « cerveau » : quels mots la niche contient -> quel univers */
+function route(t){t=(t||'').toLowerCase();var i;
+ for(i=0;i<FAM.length;i++)if(FAM[i].pri&&FAM[i].re.test(t))return'f:'+FAM[i].id;
+ var k=pick(t);if(k!=='gen')return k;
+ for(i=0;i<FAM.length;i++)if(!FAM[i].pri&&FAM[i].re.test(t))return'f:'+FAM[i].id;
+ return'gen'}
+var ICE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.800 2.800 0 00-4-4L4 16z"/></svg>',ICX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+/* --- calculs vivants --- */
+function money(s){var m=String(s).replace(/[\s  ]/g,'').replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):0}
+function fmtN(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function paidSum(a){return a.reduce(function(t,r){return t+(r[2]==='Payé'?money(r[1]):0)},0)}
+function mdelta(){return cur.chart.u.indexOf('€')>-1?paidSum(data.pay)-paidSum(cur.pay):0}
+function cd(){var d=cur.chart.d.slice(),n=d.length-1;d[n]=Math.max(0,d[n]+mdelta());return d}
+function kv(i){var x=cur.kpis[i],v=x[1];
+ if(/€\s*$/.test(v)&&/encaiss|honorair|acompte|chiffre|revenu/i.test(x[0]))return fmtN(Math.max(0,money(v)+paidSum(data.pay)-paidSum(cur.pay)))+' €';
+ if(i===0&&/^\d+$/.test(v))return String(Math.max(0,+v+data.rows.length-cur.tab.r.length));
+ return v}
+function stat(){if(cur.sts)return cur.sts.slice();var a=[];cur.tab.r.forEach(function(r){if(a.indexOf(r[3])<0)a.push(r[3])});if(a.indexOf('Nouveau')<0&&!(cur.ai&&a.some(function(x){return /nouve|demande|prospect|confirmer|traiter/i.test(x)})))a.unshift('Nouveau');return a}
+function okS(s){if(cur&&cur.warn)return cur.warn.indexOf(s)<0;if(cur&&cur.ai)return !/attente|retard|annul|impay|brouillon|faire|relanc|devis|diagnostic|pause|refus|bloqu/i.test(s);return /jour|Confirm|Nouveau|Livr|Payé|Actif|Termin|En cours|prépar|En vente|Loué|Offre|Examen|Prêt|Réalis/.test(s)}
+function fmtCell(s){return esc(s).replace(/([A-Z]{2}-\d{3}-[A-Z]{2})/,'<span class="plate">$1</span>')}
+/* --- sauvegarde dans le navigateur (par SaaS) --- */
+function dkey(){return'forge_d:'+curK+':'+curN.toLowerCase()}
+function saveD(){var o={r:data.rows,p:data.pay,d:data.done,c:cur.chart.d,n:cur.dn[1],cd:cur.cards.i,t:cur.today.i};try{localStorage.setItem(dkey(),JSON.stringify(o))}catch(e){memD[dkey()]=JSON.parse(JSON.stringify(o))}}
+function isA(a,n,f){return Array.isArray(a)&&a.length<=300&&(n==null||a.length===n)&&a.every(f)}
+function loadD(){var o=null;try{var s=localStorage.getItem(dkey());if(s)o=JSON.parse(s)}catch(e){}if(!o&&memD[dkey()])o=memD[dkey()];if(!o||typeof o!=='object')return;
+ var S=function(x){return typeof x==='string'&&x.length<200},N=function(x){return typeof x==='number'&&isFinite(x)},T=function(a,k){return isA(a,k,S)};
+ if(isA(o.r,null,function(r){return Array.isArray(r)&&r.length===4&&S(r[0])&&S(r[1])&&N(r[2])&&S(r[3])}))data.rows=o.r;
+ if(isA(o.p,null,function(r){return Array.isArray(r)&&r.length===3&&T(r,3)}))data.pay=o.p;
+ if(o.d&&typeof o.d==='object'&&!Array.isArray(o.d))data.done=o.d;
+ if(isA(o.c,cur.chart.d.length,N))cur.chart.d=o.c;
+ if(isA(o.n,cur.dn[1].length,function(x,i){return Array.isArray(x)&&S(x[0])&&N(x[1])}))cur.dn[1]=o.n;
+ if(isA(o.cd,null,function(r){return Array.isArray(r)&&r.length===3&&T(r,3)}))cur.cards.i=o.cd;
+ if(isA(o.t,null,function(r){return Array.isArray(r)&&r.length===2&&T(r,2)}))cur.today.i=o.t}
+function forgetD(x){var k='forge_d:'+x.k+':'+x.nich.toLowerCase();try{localStorage.removeItem(k)}catch(e){}delete memD[k]}
+function build(key,niche,fresh,o){
+ var p=JSON.parse(JSON.stringify(o?toPreset(o):srcOf(key,niche)));p.key=key;p.mk=p.mk||key;
+ if(key==="gen")localGen(p,niche);
+ p.dn=p.dn||JSON.parse(JSON.stringify(DN[key]));
+ qv='';cur=p;curK=key;curN=niche||'';data={rows:p.tab.r.map(function(r){return r.slice()}),pay:p.pay.map(function(a){return a.slice()}),done:{}};view=0;lastV=-1;prevK=null;
  var th=p.th,s=$('app').style;
- s.setProperty('--a',th.a);s.setProperty('--ad',th.ad);s.setProperty('--bg',th.bg);s.setProperty('--sb',th.sb);s.setProperty('--sbi',th.sbi);s.setProperty('--card',th.card);s.setProperty('--ink',th.ink);s.setProperty('--mut',th.mut);s.setProperty('--line',th.line);s.setProperty('--serif',th.serif);s.setProperty('--sans',th.sans);s.setProperty('--bt',th.bt||'#fff');s.setProperty('--at',th.at||th.a);var A=$('app');A.setAttribute('data-st',th.st||'soft');A.setAttribute('data-sb',th.sbl?'light':'dark');if(th.dk)A.setAttribute('data-dk','1');else A.removeAttribute('data-dk');
+ s.setProperty('--a',th.a);s.setProperty('--ad',th.ad);s.setProperty('--bg',th.bg);s.setProperty('--sb',th.sb);s.setProperty('--sbi',th.sbi);s.setProperty('--card',th.card);s.setProperty('--ink',th.ink);s.setProperty('--mut',th.mut);s.setProperty('--line',th.line);s.setProperty('--serif',th.serif);s.setProperty('--sans',th.sans);s.setProperty('--bt',th.bt||'#fff');s.setProperty('--at',th.at||th.a);s.setProperty('--deco',deco(p.mk,th.a));var A=$('app');A.setAttribute('data-st',th.st||'soft');A.setAttribute('data-sb',th.sbl?'light':'dark');if(th.dk)A.setAttribute('data-dk','1');else A.removeAttribute('data-dk');
+ if(!fresh)loadD();
  render()}
-function render(){var p=cur;
- $('sb').innerHTML='<div class="logo"><i>'+esc(p.name[0])+'</i>'+esc(p.name)+'</div>'+p.nav.map(function(n,i){return'<button class="nv'+(i===view?' on':'')+'" data-v="'+i+'">'+IC[i]+'<span>'+esc(n)+'</span></button>'}).join('')+'<div class="sbf"><div class="av">'+esc(p.name[0])+'</div><div><b>'+esc(p.name)+' Pro</b><small style="opacity:.7">'+esc(p.sub||'Ton espace de travail')+'</small></div></div>';
+function render(mode){var p=cur,nav=mode==='nav'||(mode===undefined&&view!==lastV),dir=view>=lastV?1:-1;
+ $('sb').innerHTML='<div class="logo"><i>'+mark(p.mk)+'</i>'+esc(p.name)+'</div>'+p.nav.map(function(n,i){return'<button class="nv'+(i===view?' on':'')+'" data-v="'+i+'">'+IC[i]+'<span>'+esc(n)+'</span></button>'}).join('')+'<div class="sbf"><div class="av">'+esc(p.name[0])+'</div><div><b>'+esc(p.name)+' Pro</b><small style="opacity:.7">'+esc(p.sub||'Ton espace de travail')+'</small>'+(p.ai?'<small class="aib">✦ Aperçu généré par IA</small>':'')+'</div></div>';
  var body=[dash,clients,cards,pays][view]();
- $('main').innerHTML='<div class="top"><h2>'+esc(p.nav[view])+'</h2><input class="search" id="q" placeholder="Rechercher un client…" value="'+esc(qv)+'" autocomplete="off"><span class="kbd">⌘K</span><button class="bell" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><i></i></button><button class="btn" id="add">+ '+esc(p.add)+'</button><div class="av">'+esc(p.name[0])+'</div></div><div id="nt"><h4>Notifications</h4>'+feed(3)+'</div>'+body;
- bind();bind2()}
-function chart(c){var W=620,H=210,pad=26,m=Math.max.apply(null,c.d)*1.15,n=c.d.length,xs=[],ys=[];
+ $('main').innerHTML='<div class="top"><h2'+(nav?' class="sw"':'')+'>'+esc(p.nav[view])+'</h2><input class="search" id="q" placeholder="Rechercher…" value="'+esc(qv)+'" autocomplete="off"><span class="kbd">⌘K</span><button class="bell" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><i></i></button><button class="btn" id="add">+ '+esc(p.add)+'</button><div class="av">'+esc(p.name[0])+'</div></div><div id="nt"><h4>Notifications</h4>'+feed(3)+'</div><div class="vw'+(nav?' go':' na')+'" style="--dx:'+(dir*26)+'px">'+body+'<div class="foot">Aperçu : tes modifications sont enregistrées dans ce navigateur. <button class="lnk" id="rst">Remettre les données d\'exemple</button></div></div>';
+ if(nav)$('main').scrollTop=0;
+ lastV=view;bind();bind2(nav)}
+function chart(c){var W=620,H=210,pad=26,m=Math.max.apply(null,c.d)*1.15||1,n=c.d.length,xs=[],ys=[];
  for(var i=0;i<n;i++){xs.push(pad+i*(W-2*pad)/(n-1));ys.push(H-28-(c.d[i]/m)*(H-50))}
  var d="M"+xs[0]+" "+ys[0];for(i=1;i<n;i++){var cx=(xs[i-1]+xs[i])/2;d+=" C"+cx+" "+ys[i-1]+" "+cx+" "+ys[i]+" "+xs[i]+" "+ys[i]}
  var area=d+" L"+xs[n-1]+" "+(H-28)+" L"+xs[0]+" "+(H-28)+" Z",g="";
  for(i=0;i<4;i++){var gy=H-28-i*(H-50)/3;g+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)" stroke-dasharray="3 5"/>'}
  var dots=xs.map(function(x,i){return'<circle class="dot" data-i="'+i+'" cx="'+x+'" cy="'+ys[i]+'" r="5" fill="var(--card)" stroke="var(--a)" stroke-width="2.500"/><rect class="hit" data-i="'+i+'" x="'+(x-30)+'" y="0" width="60" height="'+H+'" fill="transparent"/><text x="'+x+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="var(--mut)">'+c.l[i]+'</text>'}).join('');
  return'<div class="chart" id="ch" data-xs="'+xs.join(',')+'" data-ys="'+ys.join(',')+'" data-w="'+W+'"><svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a)" stop-opacity=".3"/><stop offset="1" stop-color="var(--a)" stop-opacity="0"/></linearGradient></defs>'+g+'<path class="ar" d="'+area+'" fill="url(#gr)"/><path class="ln" pathLength="1" d="'+d+'" fill="none" stroke="var(--a)" stroke-width="3" stroke-linecap="round"/>'+dots+'</svg><div class="tip" id="tip"></div></div>'}
-function dash(){var p=cur;
+function dash(){var p=cur,KV=p.kpis.map(function(x,i){return kv(i)}),dc=cd();
  var SP=[[4,5,4,6,7,6,9],[3,4,6,5,7,8,9],[5,4,6,7,6,8,10],[9,8,8,6,7,5,4]];
- var k='<div class="kp">'+p.kpis.map(function(x,i){return'<div class="card rise" style="--i:'+i+'">'+spark(SP[i],x[3])+'<small>'+esc(x[0])+'</small><b data-cu="'+esc(x[1])+'">'+esc(x[1])+'</b><span class="dl'+(x[3]?' dn':'')+'">'+(x[3]?'↘ ':'↗ ')+esc(x[2])+'</span></div>'}).join('')+'</div>';
- var t=p.today.i.map(function(x,i){return'<div class="td'+(data.done[i]?' done':'')+'" data-t="'+i+'"><div class="ck">✓</div><span>'+esc(x[0])+'</span><small>'+esc(x[1])+'</small></div>'}).join('');
- return k+'<div class="row2"><div class="card rise" style="--i:4"><h3>'+esc(p.chart.t)+'</h3><div class="sub">'+esc(p.chart.s)+'</div>'+chart(p.chart)+'</div><div class="card rise" style="--i:5"><h3>'+esc(p.today.t)+'</h3><div class="sub">Clique pour cocher</div>'+t+'</div></div>'
- +'<div class="row3"><div class="card rise" style="--i:6"><h3>'+esc(DN[p.key][0])+'</h3><div class="sub">Répartition du mois</div>'+donut(p.key)+'</div><div class="card rise" style="--i:7"><h3>Activité récente</h3><div class="sub">Ce qui vient de se passer</div>'+feed(4)+'</div></div>'}
+ var k='<div class="kp">'+p.kpis.map(function(x,i){return'<div class="card rise'+(prevK&&prevK[i]!==KV[i]?' bump':'')+'" style="--i:'+i+'">'+spark(SP[i],x[3])+'<small>'+esc(x[0])+'</small><b data-cu="'+esc(KV[i])+'">'+esc(KV[i])+'</b><span class="dl'+(x[3]?' dn':'')+'">'+(x[3]?'↘ ':'↗ ')+esc(x[2])+'</span></div>'}).join('')+'</div>';
+ prevK=KV;
+ var t=p.today.i.map(function(x,i){return'<div class="td'+(data.done[i]?' done':'')+'" data-t="'+i+'"><div class="ck">✓</div><span>'+esc(x[0])+'</span><small>'+esc(x[1])+'</small><button class="ib x" data-tx="'+i+'" title="Retirer">×</button></div>'}).join('')+'<form class="tadd" id="tf"><input id="ti" placeholder="Ajouter une tâche…" maxlength="60" autocomplete="off"><button class="ib" title="Ajouter">＋</button></form>';
+ return k+'<div class="row2"><div class="card rise" style="--i:4"><div class="hd"><div><h3>'+esc(p.chart.t)+'</h3><div class="sub">'+esc(p.chart.s)+'</div></div><button class="ib txt" data-ec="c">✎ Modifier</button></div>'+chart({d:dc,l:p.chart.l})+'</div><div class="card rise" style="--i:5"><h3>'+esc(p.today.t)+'</h3><div class="sub">Clique pour cocher</div>'+t+'</div></div>'
+ +'<div class="row3"><div class="card rise" style="--i:6"><div class="hd"><div><h3>'+esc(p.dn[0])+'</h3><div class="sub">Répartition du mois</div></div><button class="ib txt" data-ec="d">✎ Modifier</button></div>'+donut()+'</div><div class="card rise" style="--i:7"><h3>Activité récente</h3><div class="sub">Ce qui vient de se passer</div>'+feed(4)+'</div></div>'}
+function board(rows){var p=cur,S=stat();
+ var cols=S.map(function(st){var items=rows.filter(function(x){return x[0][3]===st}).map(function(x){var r=x[0],i=x[1];return'<div class="bk"><b>'+esc(r[0])+'</b><span>'+fmtCell(r[1])+'</span><div class="pb" data-pb="'+i+'" title="Clique pour changer"><i style="width:'+r[2]+'%"></i></div><div class="bka"><button class="ib txt" data-s="'+i+'" title="Passer au statut suivant">Avancer →</button><button class="ib" data-e="'+i+'" title="Modifier">'+ICE+'</button><button class="ib" data-x="'+i+'" title="Supprimer">'+ICX+'</button></div></div>'}).join('');
+  return'<div class="bc"><h4><span class="pill '+(okS(st)?'ok':'wa')+'">'+esc(st)+'</span><i>'+rows.filter(function(x){return x[0][3]===st}).length+'</i></h4>'+(items||'<div class="bke">—</div>')+'</div>'}).join('');
+ return'<div class="card rise"><h3>'+esc(p.tab.t)+'</h3><div class="sub">'+data.rows.length+' au total'+(qv?' · filtre : « '+esc(qv)+' »':'')+' · avance chaque fiche d\'un clic</div><div class="kb" style="--n:'+S.length+'">'+cols+'</div></div>'}
 function clients(){var p=cur;
- var rows=data.rows.filter(function(r){return !qv||r.join(' ').toLowerCase().indexOf(qv.toLowerCase())>-1}).map(function(r){var ok=/jour|Confirm|Nouveau|Livr|Payé|Actif|Termin|En cours|prépar|En vente|Loué|Offre|Examen/.test(r[3]);return'<tr><td><span class="avs">'+esc(r[0][0])+'</span>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><div class="pb"><i style="width:'+r[2]+'%"></i></div></td><td><span class="pill'+(ok?' ok':' wa')+'">'+esc(r[3])+'</span></td></tr>'}).join('');
- return'<div class="card"><h3>'+esc(p.tab.t)+'</h3><div class="sub">'+data.rows.length+' au total'+(qv?' · filtre : « '+esc(qv)+' »':'')+'</div><table><thead><tr>'+p.tab.c.map(function(c){return'<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'}
+ if(p.list==='board'&&stat().length<=5){return board(data.rows.map(function(r,i){return[r,i]}).filter(function(x){return !qv||x[0].join(' ').toLowerCase().indexOf(qv.toLowerCase())>-1}))}
+ var rows=data.rows.map(function(r,i){return[r,i]}).filter(function(x){return !qv||x[0].join(' ').toLowerCase().indexOf(qv.toLowerCase())>-1}).map(function(x){var r=x[0],i=x[1];return'<tr><td><span class="avs">'+esc(r[0].charAt(0)||'?')+'</span>'+esc(r[0])+'</td><td>'+fmtCell(r[1])+'</td><td><div class="pb" data-pb="'+i+'" title="Clique pour changer"><i style="width:'+r[2]+'%"></i></div></td><td><button class="pill st'+(okS(r[3])?' ok':' wa')+'" data-s="'+i+'" title="Clique pour changer le statut">'+esc(r[3])+'</button></td><td class="ac"><button class="ib" data-e="'+i+'" title="Modifier">'+ICE+'</button><button class="ib" data-x="'+i+'" title="Supprimer">'+ICX+'</button></td></tr>'}).join('')||'<tr><td colspan="5" class="emp">Rien à afficher. Ajoute une ligne avec le bouton en haut.</td></tr>';
+ return'<div class="card rise"><h3>'+esc(p.tab.t)+'</h3><div class="sub">'+data.rows.length+' au total'+(qv?' · filtre : « '+esc(qv)+' »':'')+' · clique sur un statut ou une barre pour les changer</div><div class="tw"><table class="rc"><thead><tr>'+p.tab.c.map(function(c){return'<th>'+esc(c)+'</th>'}).join('')+'<th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'}
 function cards(){var p=cur;
- return'<div class="cards3">'+p.cards.i.map(function(c){return'<div class="card pc"><span class="tg">'+esc(c[2])+'</span><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div>'}).join('')+'</div><div class="card ai"><div><h3>Assistant IA</h3><div class="sub">Un brouillon en quelques secondes, à ajuster.</div></div><div id="aiout"></div><div><button class="btn" id="aib">✦ '+esc(p.cards.ai)+'</button></div></div>'}
-function pays(){var tot=0;
- var rows=data.pay.map(function(r,i){var ok=r[2]==="Payé";return'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><span class="pill'+(ok?' ok':' wa')+'">'+esc(r[2])+'</span></td><td style="text-align:right">'+(ok?'':'<button class="btn pay" data-p="'+i+'" style="padding:6px 12px;font-size:.8rem">Marquer payé</button>')+'</td></tr>'}).join('');
- return'<div class="card"><h3>Paiements</h3><div class="sub">Suivi des encaissements</div><table><thead><tr><th>Désignation</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'}
+ return'<div class="cards3">'+p.cards.i.map(function(c,i){return'<div class="card pc rise" style="--i:'+i+'" data-ce="'+i+'"><span class="pe">✎</span><span class="tg">'+esc(c[2])+'</span><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div>'}).join('')+'<button class="card pc newc rise" style="--i:'+p.cards.i.length+'" id="cadd">＋ Ajouter</button></div><div class="card ai rise" style="--i:6"><div><h3>Assistant IA</h3><div class="sub">Un brouillon en quelques secondes, à ajuster.</div></div><div id="aiout"></div><div><button class="btn" id="aib">✦ '+esc(p.cards.ai)+'</button></div></div>'}
+function pays(){var pd=paidSum(data.pay),tt=data.pay.reduce(function(t,r){return t+money(r[1])},0);
+ var rows=data.pay.map(function(r,i){var ok=r[2]==="Payé";return'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><span class="pill'+(ok?' ok':' wa')+'">'+esc(r[2])+'</span></td><td class="ac">'+(ok?'':'<button class="btn pay" data-p="'+i+'" style="padding:6px 12px;font-size:.8rem">Marquer payé</button>')+'<button class="ib" data-pe="'+i+'" title="Modifier">'+ICE+'</button><button class="ib" data-px="'+i+'" title="Supprimer">'+ICX+'</button></td></tr>'}).join('')||'<tr><td colspan="4" class="emp">Aucun paiement. Ajoutes-en un.</td></tr>';
+ return'<div class="card rise"><div class="hd"><div><h3>Paiements</h3><div class="sub">Encaissé : '+fmtN(pd)+' € · En attente : '+fmtN(tt-pd)+' €</div></div><button class="ib txt" id="padd">＋ Ajouter un paiement</button></div><div class="tw"><table class="rp"><thead><tr><th>Désignation</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'}
 
-function bind2(){
- [].forEach.call(document.querySelectorAll('[data-cu]'),countUp);
+function bind2(nav){
+ if(nav)[].forEach.call(document.querySelectorAll('[data-cu]'),countUp);
  var q=$('q');if(q){q.oninput=function(){qv=q.value;var pos=q.selectionStart;if(view!==1){view=1}render();var n=$('q');n.focus();n.setSelectionRange(pos,pos)}}
  var b=$('bell');if(b)b.onclick=function(e){e.stopPropagation();$('nt').classList.toggle('on');var i=b.querySelector('i');if(i)i.style.display='none'};
 }
 document.addEventListener('click',function(){var n=$('nt');if(n)n.classList.remove('on')});
 document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){var q=$('q');if(q){e.preventDefault();q.focus()}}});
+function commit(m){saveD();render();if(m)toast(m)}
+function sure(b,fn){if(b.classList.contains('sure')){fn();return}b.classList.add('sure');var o=b.innerHTML;b.textContent='Sûr ?';setTimeout(function(){if(b.isConnected&&b.classList.contains('sure')){b.classList.remove('sure');b.innerHTML=o}},2600)}
 function bind(){
- [].forEach.call(document.querySelectorAll('.nv'),function(b){b.onclick=function(){view=+b.dataset.v;render()}});
- $('add').onclick=function(){$('mt').textContent=cur.add;$('mi').value='';$('mod').classList.add('show');setTimeout(function(){$('mi').focus()},50)};
- [].forEach.call(document.querySelectorAll('.td'),function(t){t.onclick=function(){var i=t.dataset.t;data.done[i]=!data.done[i];t.classList.toggle('done')}});
- [].forEach.call(document.querySelectorAll('.pay'),function(b){b.onclick=function(){data.pay[+b.dataset.p][2]="Payé";render();toast("Paiement enregistré ✓")}});
+ [].forEach.call(document.querySelectorAll('.nv'),function(b){b.onclick=function(){if(+b.dataset.v===view)return;view=+b.dataset.v;render('nav')}});
+ $('add').onclick=function(){rowForm(null)};
  var ab=$('aib');if(ab)ab.onclick=function(){var o=$('aiout'),t=cur.cards.txt,i=0;o.textContent='';ab.disabled=true;(function ty(){i+=3;o.textContent=t.slice(0,i);if(i<t.length)setTimeout(ty,18);else{ab.disabled=false;toast('Brouillon généré ✦')}})()};
- var ch=$('ch');if(ch){var xs=ch.dataset.xs.split(',').map(Number),ys=ch.dataset.ys.split(',').map(Number),W=+ch.dataset.w,tip=$('tip');
-  [].forEach.call(ch.querySelectorAll('.hit'),function(h){h.onmouseenter=function(){var i=+h.dataset.i;tip.textContent=cur.chart.l[i]+" : "+cur.chart.d[i]+cur.chart.u;tip.style.left=(xs[i]/W*100)+'%';tip.style.top=(ys[i]/210*ch.querySelector('svg').getBoundingClientRect().height)+'px';tip.style.opacity=1};h.onmouseleave=function(){tip.style.opacity=0}})}}
-$('mc').onclick=function(){$('mod').classList.remove('show')};
-$('mf').onsubmit=function(e){e.preventDefault();var n=$('mi').value.trim();if(!n)return;data.rows.unshift([n,"Nouveau",0,"Nouveau"]);$('mod').classList.remove('show');view=1;qv='';render();toast(n+' ajouté ✓')};
+ var ch=$('ch');if(ch){var xs=ch.dataset.xs.split(',').map(Number),ys=ch.dataset.ys.split(',').map(Number),W=+ch.dataset.w,tip=$('tip'),dc=cd();
+  [].forEach.call(ch.querySelectorAll('.hit'),function(h){h.onmouseenter=function(){var i=+h.dataset.i;tip.textContent=cur.chart.l[i]+" : "+fmtN(dc[i])+cur.chart.u;tip.style.left=(xs[i]/W*100)+'%';tip.style.top=(ys[i]/210*ch.querySelector('svg').getBoundingClientRect().height)+'px';tip.style.opacity=1};h.onmouseleave=function(){tip.style.opacity=0}})}}
+/* --- formulaires (ajouter / modifier / supprimer) --- */
+function openForm(o){FM=o;$('mt').textContent=o.title;
+ $('mfl').innerHTML=o.fields.map(function(f,i){var id='ff'+i,h;
+  if(f.t==='select'){if(f.opts.indexOf(f.v)<0)f.opts.unshift(f.v);h='<select id="'+id+'">'+f.opts.map(function(x){return'<option'+(x===f.v?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>'}
+  else if(f.t==='range')h='<div class="rg"><input id="'+id+'" type="range" min="0" max="100" step="5" value="'+f.v+'"><output id="'+id+'o">'+f.v+' %</output></div>';
+  else h='<input id="'+id+'" type="'+(f.t==='number'?'number':'text')+'" value="'+esc(f.v==null?'':f.v)+'"'+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+(f.req?' required':'')+(f.t==='number'?' step="any" min="0"':' maxlength="60"')+' autocomplete="off">';
+  return'<label'+(f.half?' class="half"':'')+'>'+esc(f.l)+h+'</label>'}).join('');
+ o.fields.forEach(function(f,i){if(f.t==='range'){var r=$('ff'+i);r.oninput=function(){$('ff'+i+'o').textContent=r.value+' %'}}});
+ var d=$('mdel');d.style.display=o.del?'':'none';d.classList.remove('sure');d.textContent='Supprimer';
+ $('mod').classList.add('show');setTimeout(function(){var f=$('ff0');if(f&&f.type!=='range')f.focus()},60)}
+function closeForm(){FM=null;$('mod').classList.remove('show')}
+$('mc').onclick=closeForm;
+$('mod').addEventListener('click',function(e){if(e.target===$('mod'))closeForm()});
+$('mdel').onclick=function(){var b=this,o=FM;if(!o||!o.del)return;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Sûr ?';setTimeout(function(){if(b.classList.contains('sure')){b.classList.remove('sure');b.textContent='Supprimer'}},2600);return}closeForm();o.del()};
+$('mf').onsubmit=function(e){e.preventDefault();var o=FM;if(!o)return;var v=[];
+ for(var i=0;i<o.fields.length;i++){var f=o.fields[i],el=$('ff'+i),x=el.value.trim();
+  if(f.t==='number'||f.t==='range'){x=parseFloat(x.replace(',','.'));if(!isFinite(x)||x<0)x=0}else if(f.req&&!x){el.focus();return}
+  v.push(x)}
+ closeForm();o.save(v)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&FM){e.stopPropagation();closeForm()}},true);
+function rowForm(i){var r=i==null?null:data.rows[i],p=cur;
+ openForm({title:r?'Modifier':p.add,fields:[{l:p.tab.c[0],v:r?r[0]:'',req:1,ph:'Nom'},{l:p.tab.c[1],v:r?r[1]:'',ph:'Ex. '+p.tab.r[0][1].replace(/ · .*$/,'')},{l:p.tab.c[2],t:'range',v:r?r[2]:0},{l:p.tab.c[3],t:'select',opts:stat(),v:r?r[3]:stat()[0]}],
+  save:function(v){var row=[v[0],v[1]||'À préciser',Math.round(v[2]),v[3]];if(r)data.rows[i]=row;else{data.rows.unshift(row);view=1;qv=''}commit(r?'Modifié ✓':v[0]+' ajouté ✓')},
+  del:r?function(){data.rows.splice(i,1);commit('Supprimé')}:null})}
+function payForm(i){var r=i==null?null:data.pay[i];
+ openForm({title:r?'Modifier le paiement':'Ajouter un paiement',fields:[{l:'Désignation',v:r?r[0]:'',req:1,ph:'Ex. '+cur.pay[0][0]},{l:'Montant (€)',t:'number',v:r?money(r[1]):'',half:1},{l:'Statut',t:'select',opts:['Payé','En attente'],v:r?r[2]:'En attente',half:1}],
+  save:function(v){var row=[v[0],fmtN(v[1])+' €',v[2]];if(r)data.pay[i]=row;else data.pay.unshift(row);commit(r?'Modifié ✓':'Paiement ajouté ✓')},
+  del:r?function(){data.pay.splice(i,1);commit('Supprimé')}:null})}
+function cardForm(i){var c=i==null?null:cur.cards.i[i];
+ openForm({title:c?'Modifier':'Ajouter',fields:[{l:'Nom',v:c?c[0]:'',req:1,ph:'Ex. '+cur.cards.i[0][0]},{l:'Description',v:c?c[1]:'',ph:'Une phrase courte'},{l:'Prix',v:c?c[2]:'',ph:'Ex. '+cur.cards.i[0][2]}],
+  save:function(v){var row=[v[0],v[1]||'—',v[2]||'—'];if(c)cur.cards.i[i]=row;else cur.cards.i.push(row);commit(c?'Modifié ✓':'Ajouté ✓')},
+  del:c?function(){cur.cards.i.splice(i,1);commit('Supprimé')}:null})}
+function numForm(kind){var c=kind==='c',n=c?cur.chart.l.length:cur.dn[1].length,vals=c?cd():cur.dn[1].map(function(x){return x[1]});
+ openForm({title:c?cur.chart.t:cur.dn[0],fields:vals.map(function(v,i){return{l:c?cur.chart.l[i]+' ('+cur.chart.u.trim()+')':cur.dn[1][i][0],t:'number',v:v,half:1}}),
+  save:function(v){if(c){var dl=mdelta();v.forEach(function(x,i){cur.chart.d[i]=i===n-1?x-dl:x})}else v.forEach(function(x,i){cur.dn[1][i][1]=x});commit('Graphique mis à jour ✓')}})}
+$('main').addEventListener('click',function(e){var t=e.target,b;
+ if(b=t.closest('[data-tx]')){e.stopPropagation();var j=+b.dataset.tx,nd={};cur.today.i.splice(j,1);Object.keys(data.done).forEach(function(k){k=+k;if(data.done[k]){if(k<j)nd[k]=1;else if(k>j)nd[k-1]=1}});data.done=nd;commit();return}
+ if(b=t.closest('.td')){var i=b.dataset.t;data.done[i]=!data.done[i];b.classList.toggle('done');saveD();return}
+ if(b=t.closest('[data-s]')){var i=+b.dataset.s,S=stat(),k=S.indexOf(data.rows[i][3]);data.rows[i][3]=S[(k+1)%S.length];commit();return}
+ if(b=t.closest('[data-pb]')){var i=+b.dataset.pb,rc=b.getBoundingClientRect();if(!rc.width)return;data.rows[i][2]=Math.max(0,Math.min(100,Math.round((e.clientX-rc.left)/rc.width*20)*5));commit();return}
+ if(b=t.closest('[data-e]')){rowForm(+b.dataset.e);return}
+ if(b=t.closest('[data-x]')){var i=+b.dataset.x;sure(b,function(){data.rows.splice(i,1);commit('Supprimé')});return}
+ if(b=t.closest('.pay')){var i=+b.dataset.p;data.pay[i][2]='Payé';commit('Paiement enregistré ✓');return}
+ if(b=t.closest('[data-pe]')){payForm(+b.dataset.pe);return}
+ if(b=t.closest('[data-px]')){var i=+b.dataset.px;sure(b,function(){data.pay.splice(i,1);commit('Supprimé')});return}
+ if(t.closest('#padd')){payForm(null);return}
+ if(t.closest('#cadd')){cardForm(null);return}
+ if(b=t.closest('[data-ce]')){cardForm(+b.dataset.ce);return}
+ if(b=t.closest('[data-ec]')){numForm(b.dataset.ec);return}
+ if(b=t.closest('#rst')){sure(b,function(){forgetD({k:curK,nich:curN});build(curK,curN,true);toast("Données d'exemple remises")})}});
+$('main').addEventListener('submit',function(e){if(e.target.id!=='tf')return;e.preventDefault();var inp=$('ti'),v=inp.value.trim();if(!v)return;cur.today.i.push([v,'À faire']);commit()});
 
 /* ---------- séquence Forge → app, bibliothèque, offre ---------- */
-var CFG={mail:"vogeljules7@gmail.com",ep:"https://formspree.io/f/xaeoglle",delai:"7 jours",max:5,pay:{"19":"","29":""}};
+var CFG={api:"",mail:"vogeljules7@gmail.com",ep:"https://formspree.io/f/xaeoglle",delai:"7 jours",max:5,pay:{"19":"","29":""}};
 var DEF="suivi d'abonnés pour coachs sportifs";
 var QS=new URLSearchParams(location.search);
 var META={idee:"forge",video:QS.get("v")||"direct",source:QS.get("utm_source")||"direct"};
 var steps=document.querySelectorAll('#steps div');
 var busy=false,tok=0,lastNiche=DEF,mem=null;
-var CH=[["Coachs","suivi d'abonnés pour coachs sportifs"],["Restaurants","réservations pour restaurants"],["Profs","planning pour profs particuliers"],["Coiffeurs","rendez-vous pour salons de coiffure"],["Photographes","séances et galeries pour photographes"],["Fleuristes","commandes pour fleuristes"],["Artisans","devis et chantiers pour artisans"],["Auto-écoles","planning pour auto-écoles"],["Toiletteurs","rendez-vous pour toiletteurs canins"],["Immobilier","suivi de biens pour agents immobiliers"],["Boulangeries","précommandes pour boulangeries"],["Bien-être","réservations pour spas et massages"],["Mariages","organisation de mariages"],["Tatoueurs","rendez-vous pour tatoueurs"]];
+var CH=[["Coachs","suivi d'abonnés pour coachs sportifs"],["Restaurants","réservations pour restaurants"],["Profs","planning pour profs particuliers"],["Coiffeurs","rendez-vous pour salons de coiffure"],["Photographes","séances et galeries pour photographes"],["Fleuristes","commandes pour fleuristes"],["Artisans","devis et chantiers pour artisans"],["Auto-écoles","planning pour auto-écoles"],["Toiletteurs","rendez-vous pour toiletteurs canins"],["Immobilier","suivi de biens pour agents immobiliers"],["Boulangeries","précommandes pour boulangeries"],["Bien-être","réservations pour spas et massages"],["Mariages","organisation de mariages"],["Tatoueurs","rendez-vous pour tatoueurs"],["Garagistes","atelier et véhicules pour garages et mécaniciens"],["Kinés et santé","patients et rendez-vous pour kinésithérapeutes"],["Salles de sport","adhérents et abonnements pour salles de sport"],["Freelances web","projets et devis pour développeurs freelance"],["Boutiques","commandes et stock pour boutiques en ligne"],["Musiciens et DJ","dates et cachets pour musiciens et DJ"],["Bijoutiers","commandes sur mesure pour créateurs de bijoux"],["Gîtes et locations","réservations pour gîtes et locations"],["Créateurs de contenu","contenus et collaborations pour créateurs de contenu"],["Associations","membres et dons pour associations"],["Clubs de foot","licenciés et cotisations pour clubs de football"]];
 
 function ft(m){var t=$('ft');t.textContent=m;t.classList.add('on');clearTimeout(ft.h);ft.h=setTimeout(function(){t.classList.remove('on')},2200)}
 
 /* --- stockage de la bibliothèque (navigateur) --- */
-function load(){try{var v=JSON.parse(localStorage.getItem('forge_lib')||'[]');return Array.isArray(v)?v.filter(function(x){return x&&P[x.k]&&typeof x.nich==='string'}):[]}catch(e){return mem||[]}}
+function load(){try{var v=JSON.parse(localStorage.getItem('forge_lib')||'[]');return Array.isArray(v)?v.filter(function(x){if(!x||typeof x.nich!=='string')return false;if(x.k==='ai'){var c=clean(x.j);if(!c)return false;x.j=c;return true}return !!srcOf(x.k,x.nich)}):[]}catch(e){return mem||[]}}
 var lib=load();
 function save(){try{localStorage.setItem('forge_lib',JSON.stringify(lib))}catch(e){mem=lib.slice()}}
 function find(n){n=n.toLowerCase();for(var i=0;i<lib.length;i++)if(lib[i].nich.toLowerCase()===n)return lib[i];return null}
 function count(){$('nc').textContent=lib.length;$('dn').textContent=lib.length}
-function addLib(k,n){if(find(n))return;lib.push({id:Date.now().toString(36)+lib.length,k:k,nich:n,t:Date.now()});save();count()}
+function addLib(k,n,o){if(find(n))return;var it={id:Date.now().toString(36)+lib.length,k:k,nich:n,t:Date.now()};if(o)it.j=o;lib.push(it);save();count()}
+function pOf(x){return x.k==='ai'?toPreset(x.j):srcOf(x.k,x.nich)}
+function mkOf(x){return x.k==='ai'?x.j.motif:(pOf(x).mk||x.k)}
 
 /* --- affichage app / menu --- */
 function showApp(){var a=$('app');a.style.display='block';void a.offsetWidth;a.classList.add('show');$('dock').style.display='flex'}
@@ -578,39 +1034,40 @@ function resetGen(){$('niche').style.display='block';$('lbl').textContent='Décr
 function closeLib(){$('lib').style.display='none'}
 function closeOm(){$('om').style.display='none'}
 function goMenu(){tok++;busy=false;closeLib();closeOm();$('xm').style.display='none';$('mod').classList.remove('show');hideApp();resetGen();$('forge').scrollTo({top:0,behavior:'instant'})}
-function openSaaS(x){lastNiche=x.nich;build(x.k,x.nich);closeLib();showApp()}
+function openSaaS(x){lastNiche=x.nich;build(x.k,x.nich,false,x.k==='ai'?x.j:null);closeLib();showApp()}
 
 /* --- génération --- */
 function start(){if(busy)return;
  var niche=$('niche').value.trim()||DEF,ex=find(niche);
  if(ex){openSaaS(ex);return}
  if(lib.length>=CFG.max){openOffer('Tu as '+CFG.max+' SaaS',"La formule Départ est limitée à "+CFG.max+" SaaS en même temps. Passe à l'Illimité pour en créer autant que tu veux.");return}
- busy=true;var my=++tok;
+ busy=true;var my=++tok,ai=askAI(niche),got=false;ai.then(function(){got=true});
  $('niche').style.display='none';$('lbl').textContent='Génération pour : '+niche;$('bar').style.display='none';$('steps').style.display='block';$('pg').style.display='block';
  var p=$('pg').firstElementChild;p.style.transition='none';p.style.width='0';void p.offsetWidth;p.style.transition='width 4s linear';p.style.width='100%';
  [].forEach.call(steps,function(d,k){setTimeout(function(){if(my===tok)d.classList.add('on')},400+k*950)});
- setTimeout(function(){if(my!==tok)return;var k=pick(niche);lastNiche=niche;build(k,niche);addLib(k,niche);busy=false;showApp();setTimeout(function(){if(my===tok)resetGen()},900)},4600)}
+ setTimeout(function(){if(my!==tok)return;if(!got)$('lbl').textContent='Dernières retouches pour : '+niche;
+  ai.then(function(j){if(my!==tok)return;var o=clean(j);lastNiche=niche;if(o){build('ai',niche,false,o);addLib('ai',niche,o)}else{var k=route(niche);build(k,niche);addLib(k,niche)}busy=false;showApp();setTimeout(function(){if(my===tok)resetGen()},900)})},4600)}
 
 /* --- bibliothèque --- */
 function fmt(t){try{return new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}catch(e){return''}}
-function shareUrl(x){return location.href.split('?')[0].split('#')[0]+'?s='+encodeURIComponent(x.k)+'&n='+encodeURIComponent(x.nich)}
+function shareUrl(x){return location.href.split('?')[0].split('#')[0]+(x.k==='ai'?'?g=':'?s='+encodeURIComponent(x.k)+'&n=')+encodeURIComponent(x.nich)}
 function fb(t){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');document.body.removeChild(a);return ok}catch(e){return false}}
 function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).then(function(){return true},function(){return fb(t)})}return Promise.resolve(fb(t))}
 function libR(){var g=$('lgrid');$('lsub').textContent=lib.length+' / '+CFG.max+' SaaS · formule Départ · illimité avec l\'abonnement';
  if(!lib.length){g.innerHTML='<div class="le">Ta bibliothèque est vide. Génère ton premier SaaS depuis le menu.<br><button class="ess" id="lnew">Générer un SaaS</button></div>';$('lnew').onclick=function(){goMenu();$('niche').focus()};return}
- g.innerHTML=lib.map(function(x,i){var p=P[x.k];return'<div class="lc"><div class="lt" style="background:'+p.th.a+';color:'+(p.th.bt||'#fff')+'">'+esc(p.name.charAt(0))+'</div><div class="lbd"><b>'+esc(p.name)+'</b><span>'+esc(x.nich)+'</span><small>Créé le '+fmt(x.t)+'</small></div><div class="la"><button data-a="open" data-i="'+i+'">Ouvrir</button><button data-a="link" data-i="'+i+'">Copier le lien</button><button data-a="zip" data-i="'+i+'">Code</button><button data-a="del" data-i="'+i+'">Supprimer</button></div></div>'}).join('')}
+ g.innerHTML=lib.map(function(x,i){var p=pOf(x);return'<div class="lc"><div class="lt" style="background:'+p.th.a+';color:'+(p.th.bt||'#fff')+'">'+mark(mkOf(x))+'</div><div class="lbd"><b>'+esc(p.name)+'</b><span>'+esc(x.nich)+'</span><small>Créé le '+fmt(x.t)+'</small></div><div class="la"><button data-a="open" data-i="'+i+'">Ouvrir</button><button data-a="link" data-i="'+i+'">Copier le lien</button><button data-a="zip" data-i="'+i+'">Code</button><button data-a="del" data-i="'+i+'">Supprimer</button></div></div>'}).join('')}
 function openLib(){libR();$('lib').style.display='block'}
 $('lgrid').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var x=lib[+b.dataset.i];if(!x)return;var a=b.dataset.a;
  if(a==='open')openSaaS(x);
  else if(a==='link')copy(shareUrl(x)).then(function(ok){ft(ok?'Lien copié ✓':'Copie impossible : sélectionne le lien dans la barre d\'adresse')});
- else if(a==='zip')openZip(x.k);
+ else if(a==='zip')openZip(pOf(x).name);
  else if(a==='del'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Confirmer ?';setTimeout(function(){if(b.isConnected){b.classList.remove('sure');b.textContent='Supprimer'}},3000);return}
-  lib.splice(+b.dataset.i,1);save();count();libR();ft('SaaS supprimé')}});
+  forgetD(x);lib.splice(+b.dataset.i,1);save();count();libR();ft('SaaS supprimé')}});
 $('nlib').onclick=openLib;$('dLib').onclick=openLib;$('lclose').onclick=closeLib;$('lmenu').onclick=goMenu;
 
 /* --- export (aperçu du moment « aha ») --- */
-function openZip(k){var nm=(P[k]?P[k].name:'mon-saas').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')+'.zip';$('xn').textContent=nm;$('xb').style.width='0';$('xm').style.display='flex';setTimeout(function(){$('xb').style.width='100%'},60)}
-$('dEx').onclick=function(){openZip(cur?cur.key:'gen')};
+function openZip(nme){var nm=(nme||'mon-saas').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')+'.zip';$('xn').textContent=nm;$('xb').style.width='0';$('xm').style.display='flex';setTimeout(function(){$('xb').style.width='100%'},60)}
+$('dEx').onclick=function(){openZip(cur?cur.name:'mon-saas')};
 $('xx').onclick=function(){$('xm').style.display='none'};
 $('xg').onclick=function(){$('xm').style.display='none';openOffer('Reçois le code de ton SaaS','Choisis ta formule et paie en ligne : le code et le guide te sont livrés.')};
 
@@ -634,14 +1091,15 @@ var chW=$('chips'),more=false;
 function chips(){chW.innerHTML=CH.map(function(c,i){return'<button class="chip'+(i>3&&!more?' hid':'')+'" data-n="'+esc(c[1])+'">'+esc(c[0])+'</button>'}).join('')+'<button class="chip" id="mo">'+(more?'Moins −':'Plus +')+'</button>';
  [].forEach.call(chW.querySelectorAll('.chip[data-n]'),function(c){c.onclick=function(){$('niche').value=c.dataset.n;$('niche').focus()}});$('mo').onclick=function(){more=!more;chips()}}
 chips();
-$('exg').innerHTML=CH.map(function(c){var p=P[pick(c[1])];return'<button class="et" data-n="'+esc(c[1])+'"><i style="background:'+p.th.a+'"></i><b>'+esc(c[0])+'</b><span>Aperçu : '+esc(p.name)+'</span></button>'}).join('');
+$('exg').innerHTML=CH.map(function(c){var p=srcOf(route(c[1]),c[1]);return'<button class="et" data-n="'+esc(c[1])+'"><i style="background:'+p.th.a+'"></i><b>'+esc(c[0])+'</b><span>Aperçu : '+esc(p.name)+'</span></button>'}).join('');
 $('exg').addEventListener('click',function(e){var b=e.target.closest('.et');if(!b)return;$('niche').value=b.dataset.n;$('forge').scrollTo({top:0,behavior:'smooth'});setTimeout(start,450)});
 [].forEach.call(document.querySelectorAll('.dlai'),function(s){s.textContent=CFG.delai});
 $('fmail').href='mailto:'+CFG.mail;
 count();
 
 /* --- ouverture directe : lien partagé (?s=clé&n=niche) ou test (?demo=clé&view=n) --- */
-(function(){var s=QS.get('s'),d=QS.get('demo'),k=(s&&P[s])?s:((d&&P[d])?d:null);if(!k)return;
+(function(){var g=QS.get('g');if(g&&!QS.get('s')&&!QS.get('demo')){$('niche').value=g.slice(0,80);setTimeout(start,500);return}
+ var s=QS.get('s'),d=QS.get('demo'),k=(s&&srcOf(s,''))?s:((d&&srcOf(d,''))?d:null);if(!k)return;
  lastNiche=QS.get('n')||'';build(k,lastNiche);if(d&&QS.get('view')){view=+QS.get('view');render()}
  var a=$('app');a.style.transition='none';showApp();setTimeout(function(){a.style.transition=''},80);if(QS.get('modal'))$('add').click()})();
 </script></body></html>
