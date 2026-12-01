@@ -1007,7 +1007,7 @@ $('main').addEventListener('click',function(e){var t=e.target,b;
 $('main').addEventListener('submit',function(e){if(e.target.id!=='tf')return;e.preventDefault();var inp=$('ti'),v=inp.value.trim();if(!v)return;cur.today.i.push([v,'À faire']);commit()});
 
 /* ---------- séquence Forge → app, bibliothèque, offre ---------- */
-var CFG={api:"",mail:"vogeljules7@gmail.com",ep:"https://formspree.io/f/xaeoglle",delai:"7 jours",max:5,pay:{"19":"","29":""}};
+var CFG={api:"",mail:"vogeljules7@gmail.com",ep:"https://formspree.io/f/xaeoglle",delai:"7 jours",max:5,pay:{"19":"https://buy.stripe.com/4gM6oAgaW3XbapR65A6J200","29":"https://buy.stripe.com/bJecMYf6S3Xb69B65A6J201"}};
 var DEF="suivi d'abonnés pour coachs sportifs";
 var QS=new URLSearchParams(location.search);
 var META={idee:"forge",video:QS.get("v")||"direct",source:QS.get("utm_source")||"direct"};
